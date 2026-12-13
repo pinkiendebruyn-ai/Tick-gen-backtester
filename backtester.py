@@ -5,7 +5,8 @@ import pandas as pd
 def run_backtest(bars: pd.DataFrame, strategy, timeframe: str = "1min",
                  leverage: float = 1.0, commission_per_unit: float = 0.02,
                  slippage_ticks: float = 0.01, risk_per_trade: float = 0.01,
-                 initial_capital: float = 100000.0):
+                 initial_capital: float = 100000.0, asset=None,
+                 session_hours=(9, 16), overnight_swap_pct: float = 0.0):
     sig_df = strategy.generate_signals(bars)
     work = bars.copy()
     work["signal"] = sig_df["signal"].values
@@ -16,6 +17,7 @@ def run_backtest(bars: pd.DataFrame, strategy, timeframe: str = "1min",
     equity = [capital]
     trades = []
     in_pos = False
+    last_swap_date = None
     side = 0  # 1 long, -1 short
     entry_price = 0.0
     entry_idx = None
@@ -46,6 +48,11 @@ def run_backtest(bars: pd.DataFrame, strategy, timeframe: str = "1min",
             if not pd.isna(tpv):
                 tp = float(tpv)
 
+            # overnight swap deduction on session/day rollover
+            if last_swap_date is not None and row.name.date() > last_swap_date:
+                swap_cost = overnight_swap_pct * abs(units) * price_close
+                capital -= swap_cost
+                last_swap_date = row.name.date()
             exit_price = None
             if side == 1:
                 exec_px = bid_close - slippage_ticks
@@ -78,6 +85,10 @@ def run_backtest(bars: pd.DataFrame, strategy, timeframe: str = "1min",
                 side = 0
 
         if not in_pos and sig != 0:
+            avg_spread = float(row["avg_spread"]) if "avg_spread" in work.columns and not pd.isna(row["avg_spread"]) else 0.0
+            atr_val = float(row["atr_14"]) if not pd.isna(row["atr_14"]) else 0.0
+            if atr_val <= 0 or (avg_spread + slippage_ticks * 2.0) > 0.25 * atr_val:
+                continue
             if sig == 1:
                 entry_price = ask_close + slippage_ticks
                 if pd.isna(sl) or pd.isna(tpv):
@@ -110,6 +121,7 @@ def run_backtest(bars: pd.DataFrame, strategy, timeframe: str = "1min",
             in_pos = True
             side = sig
             entry_idx = i
+            last_swap_date = work.index[i].date()
             entry_capital = capital
 
     # close open position at last bar if any
@@ -164,6 +176,7 @@ def run_backtest(bars: pd.DataFrame, strategy, timeframe: str = "1min",
     net_return = (capital / initial_capital - 1.0) * 100.0
 
     metrics = {
+        "asset": asset if asset is not None else "NA",
         "strategy": strategy.__class__.__name__,
         "timeframe": timeframe,
         "leverage": leverage,

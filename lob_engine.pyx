@@ -5,7 +5,8 @@ from libc.math cimport exp, log, sqrt, fabs
 from libc.stdlib cimport rand, srand, RAND_MAX
 
 def generate_synthetic_ticks(long n_ticks, double start_price=150.0, double tick_size=0.01,
-                            double base_intensity=1.5, double alpha=0.65, double beta=1.8):
+                            double base_intensity=1.5, double alpha=0.65, double beta=1.8,
+                            int session_start_hour=9, int session_end_hour=16):
     cdef cnp.ndarray[cnp.float64_t, ndim=2] out = np.empty((n_ticks, 9), dtype=np.float64)
     cdef double[:, :] v = out
     cdef long i
@@ -13,6 +14,9 @@ def generate_synthetic_ticks(long n_ticks, double start_price=150.0, double tick
     cdef double price = start_price
     cdef int regime = 0
     cdef double lam = base_intensity
+    cdef double eff_base = base_intensity
+    cdef int hour = 0
+    cdef int in_session = 1
     cdef double dt, u, r
     cdef double drift, vol, spread_mult, liq
     cdef double bid, ask, half, spread
@@ -23,6 +27,15 @@ def generate_synthetic_ticks(long n_ticks, double start_price=150.0, double tick
     srand(12345)
     with nogil:
         for i in range(n_ticks):
+            hour = <int>((ts / 3600000.0)) % 24
+            if session_start_hour < session_end_hour:
+                in_session = 1 if (hour >= session_start_hour and hour < session_end_hour) else 0
+            else:
+                in_session = 1 if (hour >= session_start_hour or hour < session_end_hour) else 0
+            if in_session:
+                eff_base = base_intensity
+            else:
+                eff_base = base_intensity * 0.4
             r = rand() / (<double>RAND_MAX)
             if regime == 0:
                 if r < 0.0005:
@@ -53,6 +66,8 @@ def generate_synthetic_ticks(long n_ticks, double start_price=150.0, double tick
                 vol = 0.00025
                 spread_mult = 2.2
 
+            if not in_session:
+                spread_mult = spread_mult * 2.0
             u = rand() / (<double>RAND_MAX)
             if u < 1e-12:
                 u = 1e-12
@@ -63,11 +78,12 @@ def generate_synthetic_ticks(long n_ticks, double start_price=150.0, double tick
                 dt = 2.0
             ts += dt * 1000.0
 
-            lam = base_intensity + (lam - base_intensity) * exp(-beta * dt)
-            if lam < 0.1:
+            lam = eff_base + (lam - eff_base) * exp(-beta * dt)
+            if lam < 0.1 * eff_base:
+                lam = 0.1 * eff_base
                 lam = 0.1
 
-            liq = 1.0 / (1.0 + (lam - base_intensity) * 0.6)
+            liq = 1.0 / (1.0 + (lam - eff_base) * 0.6)
             if liq < 0.2:
                 liq = 0.2
             bid_size = (100.0 + (50.0 if regime == 1 else 0.0)) * liq * (0.7 + 0.6 * (rand() / (<double>RAND_MAX)))

@@ -3517,12 +3517,18 @@ __pyx_memoryview_copy_new_contig(const __Pyx_memviewslice *from_mvs,
 /* CIntFromPy.proto */
 static CYTHON_INLINE long __Pyx_PyLong_As_long(PyObject *);
 
+/* CIntFromPy.proto */
+static CYTHON_INLINE int __Pyx_PyLong_As_int(PyObject *);
+
 /* PyObjectVectorcallMethodKwds.proto (used by CIntToPy) */
 #if CYTHON_VECTORCALL
 #define __Pyx_Object_VectorcallMethodKwds PyObject_VectorcallMethod
 #else
 static PyObject *__Pyx_Object_VectorcallMethodKwds(PyObject *name, PyObject *const *args, size_t nargsf, PyObject *kwnames);
 #endif
+
+/* CIntToPy.proto */
+static CYTHON_INLINE PyObject* __Pyx_PyLong_From_int(int value);
 
 /* CIntToPy.proto */
 static CYTHON_INLINE PyObject* __Pyx_PyLong_From_long(long value);
@@ -3538,12 +3544,6 @@ static void __Pyx_RaiseUnpickleChecksumError(long checksum, long checksum1, long
 
 /* CheckUnpickleChecksum.proto */
 static CYTHON_INLINE int __Pyx_CheckUnpickleChecksum(long checksum, long checksum1, long checksum2, long checksum3, const char *members);
-
-/* CIntFromPy.proto */
-static CYTHON_INLINE int __Pyx_PyLong_As_int(PyObject *);
-
-/* CIntToPy.proto */
-static CYTHON_INLINE PyObject* __Pyx_PyLong_From_int(int value);
 
 /* CIntFromPy.proto */
 static CYTHON_INLINE char __Pyx_PyLong_As_char(PyObject *);
@@ -3827,7 +3827,7 @@ static void __pyx_memoryviewslice___pyx_pf_15View_dot_MemoryView_16_memoryviewsl
 static PyObject *__pyx_pf___pyx_memoryviewslice___reduce_cython__(CYTHON_UNUSED struct __pyx_memoryviewslice_obj *__pyx_v_self); /* proto */
 static PyObject *__pyx_pf___pyx_memoryviewslice_2__setstate_cython__(CYTHON_UNUSED struct __pyx_memoryviewslice_obj *__pyx_v_self, CYTHON_UNUSED PyObject *__pyx_v___pyx_state); /* proto */
 static PyObject *__pyx_pf_15View_dot_MemoryView___pyx_unpickle_Enum(CYTHON_UNUSED PyObject *__pyx_self, PyObject *__pyx_v___pyx_type, long __pyx_v___pyx_checksum, PyObject *__pyx_v___pyx_state); /* proto */
-static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED PyObject *__pyx_self, long __pyx_v_n_ticks, double __pyx_v_start_price, double __pyx_v_tick_size, double __pyx_v_base_intensity, double __pyx_v_alpha, double __pyx_v_beta); /* proto */
+static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED PyObject *__pyx_self, long __pyx_v_n_ticks, double __pyx_v_start_price, double __pyx_v_tick_size, double __pyx_v_base_intensity, double __pyx_v_alpha, double __pyx_v_beta, int __pyx_v_session_start_hour, int __pyx_v_session_end_hour); /* proto */
 static PyObject *__pyx_tp_new__initialisation_array(PyObject *o, 
 #if CYTHON_VECTORCALL_TPNEW
     PyObject *const *args, Py_ssize_t nargs, PyObject *kwnames
@@ -3979,7 +3979,7 @@ namespace {
     PyObject *__pyx_slice[1];
     PyObject *__pyx_tuple[3];
     PyObject *__pyx_codeobj_tab[1];
-    PyObject *__pyx_string_tab[137];
+    PyObject *__pyx_string_tab[142];
     PyObject *__pyx_number_tab[4];
 /* #### Code section: module_state_contents ### */
 /* PyFrozenDict.module_state_decls */
@@ -4107,65 +4107,70 @@ static __pyx_mstatetype * const __pyx_mstate_global = &__pyx_mstate_global_stati
 #define __pyx_n_u_dt __pyx_string_tab[75]
 #define __pyx_n_u_dtype __pyx_string_tab[76]
 #define __pyx_n_u_dtype_is_object __pyx_string_tab[77]
-#define __pyx_n_u_empty __pyx_string_tab[78]
-#define __pyx_n_u_encode __pyx_string_tab[79]
-#define __pyx_n_u_enumerate __pyx_string_tab[80]
-#define __pyx_n_u_error __pyx_string_tab[81]
-#define __pyx_n_u_flags __pyx_string_tab[82]
-#define __pyx_n_u_float64 __pyx_string_tab[83]
-#define __pyx_n_u_format __pyx_string_tab[84]
-#define __pyx_n_u_fortran __pyx_string_tab[85]
-#define __pyx_n_u_generate_synthetic_ticks __pyx_string_tab[86]
-#define __pyx_n_u_half __pyx_string_tab[87]
-#define __pyx_n_u_i __pyx_string_tab[88]
-#define __pyx_n_u_id __pyx_string_tab[89]
-#define __pyx_n_u_index __pyx_string_tab[90]
-#define __pyx_n_u_items __pyx_string_tab[91]
-#define __pyx_n_u_itemsize __pyx_string_tab[92]
-#define __pyx_n_u_lam __pyx_string_tab[93]
-#define __pyx_n_u_liq __pyx_string_tab[94]
-#define __pyx_n_u_lob_engine __pyx_string_tab[95]
-#define __pyx_n_u_memview __pyx_string_tab[96]
-#define __pyx_n_u_mid_impact __pyx_string_tab[97]
-#define __pyx_n_u_mid_price __pyx_string_tab[98]
-#define __pyx_n_u_mode __pyx_string_tab[99]
-#define __pyx_n_u_n_ticks __pyx_string_tab[100]
-#define __pyx_n_u_name __pyx_string_tab[101]
-#define __pyx_n_u_ndim __pyx_string_tab[102]
-#define __pyx_n_u_np __pyx_string_tab[103]
-#define __pyx_n_u_numpy __pyx_string_tab[104]
-#define __pyx_n_u_obi __pyx_string_tab[105]
-#define __pyx_n_u_obj __pyx_string_tab[106]
-#define __pyx_n_u_out __pyx_string_tab[107]
-#define __pyx_n_u_p_buy __pyx_string_tab[108]
-#define __pyx_n_u_pack __pyx_string_tab[109]
-#define __pyx_n_u_pop __pyx_string_tab[110]
-#define __pyx_n_u_price __pyx_string_tab[111]
-#define __pyx_n_u_r __pyx_string_tab[112]
-#define __pyx_n_u_regime __pyx_string_tab[113]
-#define __pyx_n_u_register __pyx_string_tab[114]
-#define __pyx_n_u_sell_vol __pyx_string_tab[115]
-#define __pyx_n_u_setdefault __pyx_string_tab[116]
-#define __pyx_n_u_shape __pyx_string_tab[117]
-#define __pyx_n_u_size __pyx_string_tab[118]
-#define __pyx_n_u_spread __pyx_string_tab[119]
-#define __pyx_n_u_spread_mult __pyx_string_tab[120]
-#define __pyx_n_u_start __pyx_string_tab[121]
-#define __pyx_n_u_start_price __pyx_string_tab[122]
-#define __pyx_n_u_step __pyx_string_tab[123]
-#define __pyx_n_u_stop __pyx_string_tab[124]
-#define __pyx_n_u_struct __pyx_string_tab[125]
-#define __pyx_n_u_tick_size __pyx_string_tab[126]
-#define __pyx_n_u_ts __pyx_string_tab[127]
-#define __pyx_n_u_u __pyx_string_tab[128]
-#define __pyx_n_u_unpack __pyx_string_tab[129]
-#define __pyx_n_u_update __pyx_string_tab[130]
-#define __pyx_n_u_v __pyx_string_tab[131]
-#define __pyx_n_u_values __pyx_string_tab[132]
-#define __pyx_n_u_vol __pyx_string_tab[133]
-#define __pyx_n_u_x __pyx_string_tab[134]
-#define __pyx_n_b_O __pyx_string_tab[135]
-#define __pyx_kp_b_iso88591_EQ_77J_2_F_IT_rQR_Q_a_a_E_aq_Cs __pyx_string_tab[136]
+#define __pyx_n_u_eff_base __pyx_string_tab[78]
+#define __pyx_n_u_empty __pyx_string_tab[79]
+#define __pyx_n_u_encode __pyx_string_tab[80]
+#define __pyx_n_u_enumerate __pyx_string_tab[81]
+#define __pyx_n_u_error __pyx_string_tab[82]
+#define __pyx_n_u_flags __pyx_string_tab[83]
+#define __pyx_n_u_float64 __pyx_string_tab[84]
+#define __pyx_n_u_format __pyx_string_tab[85]
+#define __pyx_n_u_fortran __pyx_string_tab[86]
+#define __pyx_n_u_generate_synthetic_ticks __pyx_string_tab[87]
+#define __pyx_n_u_half __pyx_string_tab[88]
+#define __pyx_n_u_hour __pyx_string_tab[89]
+#define __pyx_n_u_i __pyx_string_tab[90]
+#define __pyx_n_u_id __pyx_string_tab[91]
+#define __pyx_n_u_in_session __pyx_string_tab[92]
+#define __pyx_n_u_index __pyx_string_tab[93]
+#define __pyx_n_u_items __pyx_string_tab[94]
+#define __pyx_n_u_itemsize __pyx_string_tab[95]
+#define __pyx_n_u_lam __pyx_string_tab[96]
+#define __pyx_n_u_liq __pyx_string_tab[97]
+#define __pyx_n_u_lob_engine __pyx_string_tab[98]
+#define __pyx_n_u_memview __pyx_string_tab[99]
+#define __pyx_n_u_mid_impact __pyx_string_tab[100]
+#define __pyx_n_u_mid_price __pyx_string_tab[101]
+#define __pyx_n_u_mode __pyx_string_tab[102]
+#define __pyx_n_u_n_ticks __pyx_string_tab[103]
+#define __pyx_n_u_name __pyx_string_tab[104]
+#define __pyx_n_u_ndim __pyx_string_tab[105]
+#define __pyx_n_u_np __pyx_string_tab[106]
+#define __pyx_n_u_numpy __pyx_string_tab[107]
+#define __pyx_n_u_obi __pyx_string_tab[108]
+#define __pyx_n_u_obj __pyx_string_tab[109]
+#define __pyx_n_u_out __pyx_string_tab[110]
+#define __pyx_n_u_p_buy __pyx_string_tab[111]
+#define __pyx_n_u_pack __pyx_string_tab[112]
+#define __pyx_n_u_pop __pyx_string_tab[113]
+#define __pyx_n_u_price __pyx_string_tab[114]
+#define __pyx_n_u_r __pyx_string_tab[115]
+#define __pyx_n_u_regime __pyx_string_tab[116]
+#define __pyx_n_u_register __pyx_string_tab[117]
+#define __pyx_n_u_sell_vol __pyx_string_tab[118]
+#define __pyx_n_u_session_end_hour __pyx_string_tab[119]
+#define __pyx_n_u_session_start_hour __pyx_string_tab[120]
+#define __pyx_n_u_setdefault __pyx_string_tab[121]
+#define __pyx_n_u_shape __pyx_string_tab[122]
+#define __pyx_n_u_size __pyx_string_tab[123]
+#define __pyx_n_u_spread __pyx_string_tab[124]
+#define __pyx_n_u_spread_mult __pyx_string_tab[125]
+#define __pyx_n_u_start __pyx_string_tab[126]
+#define __pyx_n_u_start_price __pyx_string_tab[127]
+#define __pyx_n_u_step __pyx_string_tab[128]
+#define __pyx_n_u_stop __pyx_string_tab[129]
+#define __pyx_n_u_struct __pyx_string_tab[130]
+#define __pyx_n_u_tick_size __pyx_string_tab[131]
+#define __pyx_n_u_ts __pyx_string_tab[132]
+#define __pyx_n_u_u __pyx_string_tab[133]
+#define __pyx_n_u_unpack __pyx_string_tab[134]
+#define __pyx_n_u_update __pyx_string_tab[135]
+#define __pyx_n_u_v __pyx_string_tab[136]
+#define __pyx_n_u_values __pyx_string_tab[137]
+#define __pyx_n_u_vol __pyx_string_tab[138]
+#define __pyx_n_u_x __pyx_string_tab[139]
+#define __pyx_n_b_O __pyx_string_tab[140]
+#define __pyx_kp_b_iso88591_EQ_77J_6a_2_F_IT_rQR_Q_a_a_1_A __pyx_string_tab[141]
 #define __pyx_int_0 __pyx_number_tab[0]
 #define __pyx_int_neg_1 __pyx_number_tab[1]
 #define __pyx_int_9 __pyx_number_tab[2]
@@ -4214,7 +4219,7 @@ static CYTHON_SMALL_CODE int __pyx_m_clear(PyObject *m) {
   for (int i=0; i<1; ++i) { Py_CLEAR(clear_module_state->__pyx_slice[i]); }
   for (int i=0; i<3; ++i) { Py_CLEAR(clear_module_state->__pyx_tuple[i]); }
   for (int i=0; i<1; ++i) { Py_CLEAR(clear_module_state->__pyx_codeobj_tab[i]); }
-  for (int i=0; i<137; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
+  for (int i=0; i<142; ++i) { Py_CLEAR(clear_module_state->__pyx_string_tab[i]); }
   for (int i=0; i<4; ++i) { Py_CLEAR(clear_module_state->__pyx_number_tab[i]); }
 /* #### Code section: module_state_clear_contents ### */
 /* CommonTypesMetaclass.module_state_clear */
@@ -4268,7 +4273,7 @@ static CYTHON_SMALL_CODE int __pyx_m_traverse(PyObject *m, visitproc visit, void
   for (int i=0; i<1; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_slice[i]); }
   for (int i=0; i<3; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_tuple[i]); }
   for (int i=0; i<1; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_codeobj_tab[i]); }
-  for (int i=0; i<137; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
+  for (int i=0; i<142; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_string_tab[i]); }
   for (int i=0; i<4; ++i) { __Pyx_VISIT_CONST(traverse_module_state->__pyx_number_tab[i]); }
 /* #### Code section: module_state_traverse_contents ### */
 /* CommonTypesMetaclass.module_state_traverse */
@@ -20929,8 +20934,8 @@ static CYTHON_INLINE NPY_DATETIMEUNIT __pyx_f_5numpy_get_datetime64_unit(PyObjec
  * from libc.stdlib cimport rand, srand, RAND_MAX
  * 
  * def generate_synthetic_ticks(long n_ticks, double start_price=150.0, double tick_size=0.01,             # <<<<<<<<<<<<<<
- *                             double base_intensity=1.5, double alpha=0.65, double beta=1.8):
- *     cdef cnp.ndarray[cnp.float64_t, ndim=2] out = np.empty((n_ticks, 9), dtype=np.float64)
+ *                             double base_intensity=1.5, double alpha=0.65, double beta=1.8,
+ *                             int session_start_hour=9, int session_end_hour=16):
 */
 
 /* Python wrapper */
@@ -20955,11 +20960,13 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   double __pyx_v_base_intensity;
   double __pyx_v_alpha;
   double __pyx_v_beta;
+  int __pyx_v_session_start_hour;
+  int __pyx_v_session_end_hour;
   #if !CYTHON_VECTORCALL
   CYTHON_UNUSED Py_ssize_t __pyx_nargs;
   #endif
   CYTHON_UNUSED PyObject *const *__pyx_kwvalues;
-  PyObject* values[6] = {0,0,0,0,0,0};
+  PyObject* values[8] = {0,0,0,0,0,0,0,0};
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
@@ -20975,11 +20982,19 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   #endif
   __pyx_kwvalues = __Pyx_KwValues_FASTCALL(__pyx_args, __pyx_nargs);
   {
-    PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_n_ticks,&__pyx_mstate_global->__pyx_n_u_start_price,&__pyx_mstate_global->__pyx_n_u_tick_size,&__pyx_mstate_global->__pyx_n_u_base_intensity,&__pyx_mstate_global->__pyx_n_u_alpha,&__pyx_mstate_global->__pyx_n_u_beta,0};
+    PyObject ** const __pyx_pyargnames[] = {&__pyx_mstate_global->__pyx_n_u_n_ticks,&__pyx_mstate_global->__pyx_n_u_start_price,&__pyx_mstate_global->__pyx_n_u_tick_size,&__pyx_mstate_global->__pyx_n_u_base_intensity,&__pyx_mstate_global->__pyx_n_u_alpha,&__pyx_mstate_global->__pyx_n_u_beta,&__pyx_mstate_global->__pyx_n_u_session_start_hour,&__pyx_mstate_global->__pyx_n_u_session_end_hour,0};
     const Py_ssize_t __pyx_kwds_len = (__pyx_kwds) ? __Pyx_NumKwargs_FASTCALL(__pyx_kwds) : 0;
     if (unlikely(__pyx_kwds_len < 0)) __PYX_ERR(0, 7, __pyx_L3_error)
     if (__pyx_kwds_len > 0) {
       switch (__pyx_nargs) {
+        case  8:
+        values[7] = __Pyx_ArgRef_FASTCALL(__pyx_args, 7);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[7])) __PYX_ERR(0, 7, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  7:
+        values[6] = __Pyx_ArgRef_FASTCALL(__pyx_args, 6);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[6])) __PYX_ERR(0, 7, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
         case  6:
         values[5] = __Pyx_ArgRef_FASTCALL(__pyx_args, 5);
         if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 7, __pyx_L3_error)
@@ -21010,10 +21025,18 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
       const Py_ssize_t kwd_pos_args = __pyx_nargs;
       if (__Pyx_ParseKeywords(__pyx_kwds, __pyx_kwvalues, __pyx_pyargnames, 0, values, kwd_pos_args, __pyx_kwds_len, "generate_synthetic_ticks", 0) < (0)) __PYX_ERR(0, 7, __pyx_L3_error)
       for (Py_ssize_t i = __pyx_nargs; i < 1; i++) {
-        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("generate_synthetic_ticks", 0, 1, 6, i); __PYX_ERR(0, 7, __pyx_L3_error) }
+        if (unlikely(!values[i])) { __Pyx_RaiseArgtupleInvalid("generate_synthetic_ticks", 0, 1, 8, i); __PYX_ERR(0, 7, __pyx_L3_error) }
       }
     } else {
       switch (__pyx_nargs) {
+        case  8:
+        values[7] = __Pyx_ArgRef_FASTCALL(__pyx_args, 7);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[7])) __PYX_ERR(0, 7, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
+        case  7:
+        values[6] = __Pyx_ArgRef_FASTCALL(__pyx_args, 6);
+        if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[6])) __PYX_ERR(0, 7, __pyx_L3_error)
+        CYTHON_FALLTHROUGH;
         case  6:
         values[5] = __Pyx_ArgRef_FASTCALL(__pyx_args, 5);
         if (!CYTHON_ASSUME_SAFE_MACROS && unlikely(!values[5])) __PYX_ERR(0, 7, __pyx_L3_error)
@@ -21067,10 +21090,20 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
     } else {
       __pyx_v_beta = ((double)((double)1.8));
     }
+    if (values[6]) {
+      __pyx_v_session_start_hour = __Pyx_PyLong_As_int(values[6]); if (unlikely((__pyx_v_session_start_hour == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 9, __pyx_L3_error)
+    } else {
+      __pyx_v_session_start_hour = ((int)((int)9));
+    }
+    if (values[7]) {
+      __pyx_v_session_end_hour = __Pyx_PyLong_As_int(values[7]); if (unlikely((__pyx_v_session_end_hour == (int)-1) && PyErr_Occurred())) __PYX_ERR(0, 9, __pyx_L3_error)
+    } else {
+      __pyx_v_session_end_hour = ((int)((int)16));
+    }
   }
   goto __pyx_L6_skip;
   __pyx_L5_argtuple_error:;
-  __Pyx_RaiseArgtupleInvalid("generate_synthetic_ticks", 0, 1, 6, __pyx_nargs); __PYX_ERR(0, 7, __pyx_L3_error)
+  __Pyx_RaiseArgtupleInvalid("generate_synthetic_ticks", 0, 1, 8, __pyx_nargs); __PYX_ERR(0, 7, __pyx_L3_error)
   __pyx_L6_skip:;
   goto __pyx_L4_argument_unpacking_done;
   __pyx_L3_error:;
@@ -21081,7 +21114,7 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
   __Pyx_RefNannyFinishContext();
   return NULL;
   __pyx_L4_argument_unpacking_done:;
-  __pyx_r = __pyx_pf_10lob_engine_generate_synthetic_ticks(__pyx_self, __pyx_v_n_ticks, __pyx_v_start_price, __pyx_v_tick_size, __pyx_v_base_intensity, __pyx_v_alpha, __pyx_v_beta);
+  __pyx_r = __pyx_pf_10lob_engine_generate_synthetic_ticks(__pyx_self, __pyx_v_n_ticks, __pyx_v_start_price, __pyx_v_tick_size, __pyx_v_base_intensity, __pyx_v_alpha, __pyx_v_beta, __pyx_v_session_start_hour, __pyx_v_session_end_hour);
 
   /* function exit code */
   for (Py_ssize_t __pyx_temp=0; __pyx_temp < (Py_ssize_t)(sizeof(values)/sizeof(values[0])); ++__pyx_temp) {
@@ -21093,11 +21126,13 @@ PyObject *__pyx_args, PyObject *__pyx_kwds
 
 
 
+
+
   __Pyx_RefNannyFinishContext();
   return __pyx_r;
 }
 
-static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED PyObject *__pyx_self, long __pyx_v_n_ticks, double __pyx_v_start_price, double __pyx_v_tick_size, double __pyx_v_base_intensity, double __pyx_v_alpha, double __pyx_v_beta) {
+static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED PyObject *__pyx_self, long __pyx_v_n_ticks, double __pyx_v_start_price, double __pyx_v_tick_size, double __pyx_v_base_intensity, double __pyx_v_alpha, double __pyx_v_beta, int __pyx_v_session_start_hour, int __pyx_v_session_end_hour) {
   PyArrayObject *__pyx_v_out = 0;
   __Pyx_memviewslice __pyx_v_v = { 0, 0, { 0 }, { 0 }, { 0 } };
   long __pyx_v_i;
@@ -21105,6 +21140,9 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
   double __pyx_v_price;
   int __pyx_v_regime;
   double __pyx_v_lam;
+  double __pyx_v_eff_base;
+  int __pyx_v_hour;
+  int __pyx_v_in_session;
   double __pyx_v_dt;
   double __pyx_v_u;
   double __pyx_v_r;
@@ -21142,9 +21180,11 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
   long __pyx_t_10;
   long __pyx_t_11;
   int __pyx_t_12;
-  double __pyx_t_13;
-  Py_ssize_t __pyx_t_14;
-  Py_ssize_t __pyx_t_15;
+  int __pyx_t_13;
+  int __pyx_t_14;
+  double __pyx_t_15;
+  Py_ssize_t __pyx_t_16;
+  Py_ssize_t __pyx_t_17;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
@@ -21154,32 +21194,32 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
   __pyx_pybuffernd_out.data = NULL;
   __pyx_pybuffernd_out.rcbuffer = &__pyx_pybuffer_out;
 
-  /* "lob_engine.pyx":9
- * def generate_synthetic_ticks(long n_ticks, double start_price=150.0, double tick_size=0.01,
- *                             double base_intensity=1.5, double alpha=0.65, double beta=1.8):
+  /* "lob_engine.pyx":10
+ *                             double base_intensity=1.5, double alpha=0.65, double beta=1.8,
+ *                             int session_start_hour=9, int session_end_hour=16):
  *     cdef cnp.ndarray[cnp.float64_t, ndim=2] out = np.empty((n_ticks, 9), dtype=np.float64)             # <<<<<<<<<<<<<<
  *     cdef double[:, :] v = out
  *     cdef long i
 */
   __pyx_t_2 = NULL;
-  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 9, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 10, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_empty); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 9, __pyx_L1_error)
+  __pyx_t_4 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_empty); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 10, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
-  __pyx_t_3 = __Pyx_PyLong_From_long(__pyx_v_n_ticks); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 9, __pyx_L1_error)
+  __pyx_t_3 = __Pyx_PyLong_From_long(__pyx_v_n_ticks); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 10, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_5 = PyTuple_New(2); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 9, __pyx_L1_error)
+  __pyx_t_5 = PyTuple_New(2); if (unlikely(!__pyx_t_5)) __PYX_ERR(0, 10, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_5);
   __Pyx_GIVEREF(__pyx_t_3);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_5, 0, __pyx_t_3) != (0)) __PYX_ERR(0, 9, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_5, 0, __pyx_t_3) != (0)) __PYX_ERR(0, 10, __pyx_L1_error);
   __Pyx_INCREF(__pyx_mstate_global->__pyx_int_9);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_int_9);
-  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_5, 1, __pyx_mstate_global->__pyx_int_9) != (0)) __PYX_ERR(0, 9, __pyx_L1_error);
+  if (__Pyx_PyTuple_SET_ITEM(__pyx_t_5, 1, __pyx_mstate_global->__pyx_int_9) != (0)) __PYX_ERR(0, 10, __pyx_L1_error);
   __pyx_t_3 = 0;
-  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 9, __pyx_L1_error)
+  __Pyx_GetModuleGlobalName(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_np); if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 10, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_3);
-  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_float64); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 9, __pyx_L1_error)
+  __pyx_t_6 = __Pyx_PyObject_GetAttrStr(__pyx_t_3, __pyx_mstate_global->__pyx_n_u_float64); if (unlikely(!__pyx_t_6)) __PYX_ERR(0, 10, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_6);
   __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
   #if CYTHON_VECTORCALL
@@ -21200,13 +21240,13 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
     PyObject *__pyx_callargs[3] = {__pyx_t_2, __pyx_t_5, __pyx_t_6};
     #if CYTHON_VECTORCALL
     __pyx_t_3 = __pyx_mstate_global->__pyx_tuple[2];
-    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 9, __pyx_L1_error)
+    if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 10, __pyx_L1_error)
     __Pyx_INCREF(__pyx_t_3);
     #else
     {
       PyObject *__pyx_temp[1] = {__pyx_mstate_global->__pyx_n_u_dtype};
       __pyx_t_3 = __Pyx_MakeKwargDict(__pyx_temp, __pyx_callargs+2, 1);
-      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 9, __pyx_L1_error)
+      if (unlikely(!__pyx_t_3)) __PYX_ERR(0, 10, __pyx_L1_error)
       __Pyx_GOTREF(__pyx_t_3);
     }
     #endif
@@ -21218,34 +21258,34 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
     __Pyx_DECREF(__pyx_t_6); __pyx_t_6 = 0;
     __Pyx_DECREF(__pyx_t_3); __pyx_t_3 = 0;
     __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
-    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 9, __pyx_L1_error)
+    if (unlikely(!__pyx_t_1)) __PYX_ERR(0, 10, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_t_1);
   }
-  if (!(likely(((__pyx_t_1) == Py_None) || likely(__Pyx_TypeTest(__pyx_t_1, __pyx_mstate_global->__pyx_ptype_5numpy_ndarray))))) __PYX_ERR(0, 9, __pyx_L1_error)
+  if (!(likely(((__pyx_t_1) == Py_None) || likely(__Pyx_TypeTest(__pyx_t_1, __pyx_mstate_global->__pyx_ptype_5numpy_ndarray))))) __PYX_ERR(0, 10, __pyx_L1_error)
   {
     __Pyx_BufFmt_StackElem __pyx_stack[1];
     if (unlikely(__Pyx_GetBufferAndValidate(&__pyx_pybuffernd_out.rcbuffer->pybuffer, (PyObject*)((PyArrayObject *)__pyx_t_1), &__Pyx_TypeInfo_nn___pyx_t_5numpy_float64_t, PyBUF_FORMAT| PyBUF_STRIDES, 2, 0, __pyx_stack) == -1)) {
       __pyx_v_out = ((PyArrayObject *)Py_None); __Pyx_INCREF(Py_None); __pyx_pybuffernd_out.rcbuffer->pybuffer.buf = NULL;
-      __PYX_ERR(0, 9, __pyx_L1_error)
+      __PYX_ERR(0, 10, __pyx_L1_error)
     } else {__pyx_pybuffernd_out.diminfo[0].strides = __pyx_pybuffernd_out.rcbuffer->pybuffer.strides[0]; __pyx_pybuffernd_out.diminfo[0].shape = __pyx_pybuffernd_out.rcbuffer->pybuffer.shape[0]; __pyx_pybuffernd_out.diminfo[1].strides = __pyx_pybuffernd_out.rcbuffer->pybuffer.strides[1]; __pyx_pybuffernd_out.diminfo[1].shape = __pyx_pybuffernd_out.rcbuffer->pybuffer.shape[1];
     }
   }
   __pyx_v_out = ((PyArrayObject *)__pyx_t_1);
   __pyx_t_1 = 0;
 
-  /* "lob_engine.pyx":10
- *                             double base_intensity=1.5, double alpha=0.65, double beta=1.8):
+  /* "lob_engine.pyx":11
+ *                             int session_start_hour=9, int session_end_hour=16):
  *     cdef cnp.ndarray[cnp.float64_t, ndim=2] out = np.empty((n_ticks, 9), dtype=np.float64)
  *     cdef double[:, :] v = out             # <<<<<<<<<<<<<<
  *     cdef long i
  *     cdef double ts = 0.0
 */
-  __pyx_t_8 = __Pyx_PyObject_to_MemoryviewSlice_dsds_double(((PyObject *)__pyx_v_out), PyBUF_WRITABLE); if (unlikely(!__pyx_t_8.memview)) __PYX_ERR(0, 10, __pyx_L1_error)
+  __pyx_t_8 = __Pyx_PyObject_to_MemoryviewSlice_dsds_double(((PyObject *)__pyx_v_out), PyBUF_WRITABLE); if (unlikely(!__pyx_t_8.memview)) __PYX_ERR(0, 11, __pyx_L1_error)
   __pyx_v_v = __pyx_t_8;
   __pyx_t_8.memview = NULL;
   __pyx_t_8.data = NULL;
 
-  /* "lob_engine.pyx":12
+  /* "lob_engine.pyx":13
  *     cdef double[:, :] v = out
  *     cdef long i
  *     cdef double ts = 0.0             # <<<<<<<<<<<<<<
@@ -21254,7 +21294,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
   __pyx_v_ts = 0.0;
 
-  /* "lob_engine.pyx":13
+  /* "lob_engine.pyx":14
  *     cdef long i
  *     cdef double ts = 0.0
  *     cdef double price = start_price             # <<<<<<<<<<<<<<
@@ -21263,25 +21303,52 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
   __pyx_v_price = __pyx_v_start_price;
 
-  /* "lob_engine.pyx":14
+  /* "lob_engine.pyx":15
  *     cdef double ts = 0.0
  *     cdef double price = start_price
  *     cdef int regime = 0             # <<<<<<<<<<<<<<
  *     cdef double lam = base_intensity
- *     cdef double dt, u, r
+ *     cdef double eff_base = base_intensity
 */
   __pyx_v_regime = 0;
 
-  /* "lob_engine.pyx":15
+  /* "lob_engine.pyx":16
  *     cdef double price = start_price
  *     cdef int regime = 0
  *     cdef double lam = base_intensity             # <<<<<<<<<<<<<<
- *     cdef double dt, u, r
- *     cdef double drift, vol, spread_mult, liq
+ *     cdef double eff_base = base_intensity
+ *     cdef int hour = 0
 */
   __pyx_v_lam = __pyx_v_base_intensity;
 
-  /* "lob_engine.pyx":23
+  /* "lob_engine.pyx":17
+ *     cdef int regime = 0
+ *     cdef double lam = base_intensity
+ *     cdef double eff_base = base_intensity             # <<<<<<<<<<<<<<
+ *     cdef int hour = 0
+ *     cdef int in_session = 1
+*/
+  __pyx_v_eff_base = __pyx_v_base_intensity;
+
+  /* "lob_engine.pyx":18
+ *     cdef double lam = base_intensity
+ *     cdef double eff_base = base_intensity
+ *     cdef int hour = 0             # <<<<<<<<<<<<<<
+ *     cdef int in_session = 1
+ *     cdef double dt, u, r
+*/
+  __pyx_v_hour = 0;
+
+  /* "lob_engine.pyx":19
+ *     cdef double eff_base = base_intensity
+ *     cdef int hour = 0
+ *     cdef int in_session = 1             # <<<<<<<<<<<<<<
+ *     cdef double dt, u, r
+ *     cdef double drift, vol, spread_mult, liq
+*/
+  __pyx_v_in_session = 1;
+
+  /* "lob_engine.pyx":27
  *     cdef double buy_vol, sell_vol
  *     cdef double mid_impact
  *     srand(12345)             # <<<<<<<<<<<<<<
@@ -21290,12 +21357,12 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
   srand(0x3039);
 
-  /* "lob_engine.pyx":24
+  /* "lob_engine.pyx":28
  *     cdef double mid_impact
  *     srand(12345)
  *     with nogil:             # <<<<<<<<<<<<<<
  *         for i in range(n_ticks):
- *             r = rand() / (<double>RAND_MAX)
+ *             hour = <int>((ts / 3600000.0)) % 24
 */
   {
       PyThreadState * _save;
@@ -21303,12 +21370,12 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
       __Pyx_FastGIL_Remember();
       /*try:*/ {
 
-        /* "lob_engine.pyx":25
+        /* "lob_engine.pyx":29
  *     srand(12345)
  *     with nogil:
  *         for i in range(n_ticks):             # <<<<<<<<<<<<<<
- *             r = rand() / (<double>RAND_MAX)
- *             if regime == 0:
+ *             hour = <int>((ts / 3600000.0)) % 24
+ *             if session_start_hour < session_end_hour:
 */
 
         __pyx_t_9 = __pyx_v_n_ticks;
@@ -21317,17 +21384,160 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
         for (__pyx_t_11 = 0; __pyx_t_11 < __pyx_t_10; __pyx_t_11+=1) {
           __pyx_v_i = __pyx_t_11;
 
-          /* "lob_engine.pyx":26
+          /* "lob_engine.pyx":30
  *     with nogil:
  *         for i in range(n_ticks):
+ *             hour = <int>((ts / 3600000.0)) % 24             # <<<<<<<<<<<<<<
+ *             if session_start_hour < session_end_hour:
+ *                 in_session = 1 if (hour >= session_start_hour and hour < session_end_hour) else 0
+*/
+          __pyx_v_hour = (((int)(__pyx_v_ts / 3600000.0)) % 24);
+
+          /* "lob_engine.pyx":31
+ *         for i in range(n_ticks):
+ *             hour = <int>((ts / 3600000.0)) % 24
+ *             if session_start_hour < session_end_hour:             # <<<<<<<<<<<<<<
+ *                 in_session = 1 if (hour >= session_start_hour and hour < session_end_hour) else 0
+ *             else:
+*/
+          __pyx_t_12 = (__pyx_v_session_start_hour < __pyx_v_session_end_hour);
+
+          if (__pyx_t_12) {
+
+
+            /* "lob_engine.pyx":32
+ *             hour = <int>((ts / 3600000.0)) % 24
+ *             if session_start_hour < session_end_hour:
+ *                 in_session = 1 if (hour >= session_start_hour and hour < session_end_hour) else 0             # <<<<<<<<<<<<<<
+ *             else:
+ *                 in_session = 1 if (hour >= session_start_hour or hour < session_end_hour) else 0
+*/
+            __pyx_t_14 = (__pyx_v_hour >= __pyx_v_session_start_hour);
+
+            if (__pyx_t_14) {
+
+            } else {
+
+              __pyx_t_12 = __pyx_t_14;
+
+              goto __pyx_L9_bool_binop_done;
+            }
+            __pyx_t_14 = (__pyx_v_hour < __pyx_v_session_end_hour);
+
+
+            __pyx_t_12 = __pyx_t_14;
+
+            __pyx_L9_bool_binop_done:;
+            if (__pyx_t_12) {
+
+              __pyx_t_13 = 1;
+            } else {
+
+              __pyx_t_13 = 0;
+            }
+
+            __pyx_v_in_session = __pyx_t_13;
+
+            /* "lob_engine.pyx":31
+ *         for i in range(n_ticks):
+ *             hour = <int>((ts / 3600000.0)) % 24
+ *             if session_start_hour < session_end_hour:             # <<<<<<<<<<<<<<
+ *                 in_session = 1 if (hour >= session_start_hour and hour < session_end_hour) else 0
+ *             else:
+*/
+            goto __pyx_L8;
+          }
+
+          /* "lob_engine.pyx":34
+ *                 in_session = 1 if (hour >= session_start_hour and hour < session_end_hour) else 0
+ *             else:
+ *                 in_session = 1 if (hour >= session_start_hour or hour < session_end_hour) else 0             # <<<<<<<<<<<<<<
+ *             if in_session:
+ *                 eff_base = base_intensity
+*/
+          /*else*/ {
+            __pyx_t_14 = (__pyx_v_hour >= __pyx_v_session_start_hour);
+
+            if (!__pyx_t_14) {
+
+            } else {
+
+              __pyx_t_12 = __pyx_t_14;
+
+              goto __pyx_L11_bool_binop_done;
+            }
+            __pyx_t_14 = (__pyx_v_hour < __pyx_v_session_end_hour);
+
+
+            __pyx_t_12 = __pyx_t_14;
+
+            __pyx_L11_bool_binop_done:;
+            if (__pyx_t_12) {
+
+              __pyx_t_13 = 1;
+            } else {
+
+              __pyx_t_13 = 0;
+            }
+
+            __pyx_v_in_session = __pyx_t_13;
+          }
+          __pyx_L8:;
+
+          /* "lob_engine.pyx":35
+ *             else:
+ *                 in_session = 1 if (hour >= session_start_hour or hour < session_end_hour) else 0
+ *             if in_session:             # <<<<<<<<<<<<<<
+ *                 eff_base = base_intensity
+ *             else:
+*/
+          __pyx_t_12 = (__pyx_v_in_session != 0);
+
+          if (__pyx_t_12) {
+
+
+            /* "lob_engine.pyx":36
+ *                 in_session = 1 if (hour >= session_start_hour or hour < session_end_hour) else 0
+ *             if in_session:
+ *                 eff_base = base_intensity             # <<<<<<<<<<<<<<
+ *             else:
+ *                 eff_base = base_intensity * 0.4
+*/
+            __pyx_v_eff_base = __pyx_v_base_intensity;
+
+            /* "lob_engine.pyx":35
+ *             else:
+ *                 in_session = 1 if (hour >= session_start_hour or hour < session_end_hour) else 0
+ *             if in_session:             # <<<<<<<<<<<<<<
+ *                 eff_base = base_intensity
+ *             else:
+*/
+            goto __pyx_L13;
+          }
+
+          /* "lob_engine.pyx":38
+ *                 eff_base = base_intensity
+ *             else:
+ *                 eff_base = base_intensity * 0.4             # <<<<<<<<<<<<<<
+ *             r = rand() / (<double>RAND_MAX)
+ *             if regime == 0:
+*/
+          /*else*/ {
+            __pyx_v_eff_base = (__pyx_v_base_intensity * 0.4);
+          }
+          __pyx_L13:;
+
+          /* "lob_engine.pyx":39
+ *             else:
+ *                 eff_base = base_intensity * 0.4
  *             r = rand() / (<double>RAND_MAX)             # <<<<<<<<<<<<<<
  *             if regime == 0:
  *                 if r < 0.0005:
 */
           __pyx_v_r = (((double)rand()) / ((double)RAND_MAX));
 
-          /* "lob_engine.pyx":27
- *         for i in range(n_ticks):
+          /* "lob_engine.pyx":40
+ *                 eff_base = base_intensity * 0.4
  *             r = rand() / (<double>RAND_MAX)
  *             if regime == 0:             # <<<<<<<<<<<<<<
  *                 if r < 0.0005:
@@ -21336,7 +21546,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
           switch (__pyx_v_regime) {
             case 0:
 
-            /* "lob_engine.pyx":28
+            /* "lob_engine.pyx":41
  *             r = rand() / (<double>RAND_MAX)
  *             if regime == 0:
  *                 if r < 0.0005:             # <<<<<<<<<<<<<<
@@ -21348,7 +21558,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             if (__pyx_t_12) {
 
 
-              /* "lob_engine.pyx":29
+              /* "lob_engine.pyx":42
  *             if regime == 0:
  *                 if r < 0.0005:
  *                     regime = 1             # <<<<<<<<<<<<<<
@@ -21357,17 +21567,17 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
               __pyx_v_regime = 1;
 
-              /* "lob_engine.pyx":28
+              /* "lob_engine.pyx":41
  *             r = rand() / (<double>RAND_MAX)
  *             if regime == 0:
  *                 if r < 0.0005:             # <<<<<<<<<<<<<<
  *                     regime = 1
  *                 elif r < 0.0010:
 */
-              goto __pyx_L8;
+              goto __pyx_L14;
             }
 
-            /* "lob_engine.pyx":30
+            /* "lob_engine.pyx":43
  *                 if r < 0.0005:
  *                     regime = 1
  *                 elif r < 0.0010:             # <<<<<<<<<<<<<<
@@ -21379,7 +21589,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             if (__pyx_t_12) {
 
 
-              /* "lob_engine.pyx":31
+              /* "lob_engine.pyx":44
  *                     regime = 1
  *                 elif r < 0.0010:
  *                     regime = 2             # <<<<<<<<<<<<<<
@@ -21388,7 +21598,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
               __pyx_v_regime = 2;
 
-              /* "lob_engine.pyx":30
+              /* "lob_engine.pyx":43
  *                 if r < 0.0005:
  *                     regime = 1
  *                 elif r < 0.0010:             # <<<<<<<<<<<<<<
@@ -21396,10 +21606,10 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
  *             elif regime == 1:
 */
             }
-            __pyx_L8:;
+            __pyx_L14:;
 
-            /* "lob_engine.pyx":27
- *         for i in range(n_ticks):
+            /* "lob_engine.pyx":40
+ *                 eff_base = base_intensity * 0.4
  *             r = rand() / (<double>RAND_MAX)
  *             if regime == 0:             # <<<<<<<<<<<<<<
  *                 if r < 0.0005:
@@ -21408,7 +21618,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             break;
             case 1:
 
-            /* "lob_engine.pyx":33
+            /* "lob_engine.pyx":46
  *                     regime = 2
  *             elif regime == 1:
  *                 if r < 0.0008:             # <<<<<<<<<<<<<<
@@ -21420,7 +21630,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             if (__pyx_t_12) {
 
 
-              /* "lob_engine.pyx":34
+              /* "lob_engine.pyx":47
  *             elif regime == 1:
  *                 if r < 0.0008:
  *                     regime = 0             # <<<<<<<<<<<<<<
@@ -21429,17 +21639,17 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
               __pyx_v_regime = 0;
 
-              /* "lob_engine.pyx":33
+              /* "lob_engine.pyx":46
  *                     regime = 2
  *             elif regime == 1:
  *                 if r < 0.0008:             # <<<<<<<<<<<<<<
  *                     regime = 0
  *                 elif r < 0.0012:
 */
-              goto __pyx_L9;
+              goto __pyx_L15;
             }
 
-            /* "lob_engine.pyx":35
+            /* "lob_engine.pyx":48
  *                 if r < 0.0008:
  *                     regime = 0
  *                 elif r < 0.0012:             # <<<<<<<<<<<<<<
@@ -21451,7 +21661,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             if (__pyx_t_12) {
 
 
-              /* "lob_engine.pyx":36
+              /* "lob_engine.pyx":49
  *                     regime = 0
  *                 elif r < 0.0012:
  *                     regime = 2             # <<<<<<<<<<<<<<
@@ -21460,7 +21670,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
               __pyx_v_regime = 2;
 
-              /* "lob_engine.pyx":35
+              /* "lob_engine.pyx":48
  *                 if r < 0.0008:
  *                     regime = 0
  *                 elif r < 0.0012:             # <<<<<<<<<<<<<<
@@ -21468,9 +21678,9 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
  *             else:
 */
             }
-            __pyx_L9:;
+            __pyx_L15:;
 
-            /* "lob_engine.pyx":32
+            /* "lob_engine.pyx":45
  *                 elif r < 0.0010:
  *                     regime = 2
  *             elif regime == 1:             # <<<<<<<<<<<<<<
@@ -21480,7 +21690,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             break;
             default:
 
-            /* "lob_engine.pyx":38
+            /* "lob_engine.pyx":51
  *                     regime = 2
  *             else:
  *                 if r < 0.0010:             # <<<<<<<<<<<<<<
@@ -21492,7 +21702,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             if (__pyx_t_12) {
 
 
-              /* "lob_engine.pyx":39
+              /* "lob_engine.pyx":52
  *             else:
  *                 if r < 0.0010:
  *                     regime = 0             # <<<<<<<<<<<<<<
@@ -21501,17 +21711,17 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
               __pyx_v_regime = 0;
 
-              /* "lob_engine.pyx":38
+              /* "lob_engine.pyx":51
  *                     regime = 2
  *             else:
  *                 if r < 0.0010:             # <<<<<<<<<<<<<<
  *                     regime = 0
  *                 elif r < 0.0015:
 */
-              goto __pyx_L10;
+              goto __pyx_L16;
             }
 
-            /* "lob_engine.pyx":40
+            /* "lob_engine.pyx":53
  *                 if r < 0.0010:
  *                     regime = 0
  *                 elif r < 0.0015:             # <<<<<<<<<<<<<<
@@ -21523,7 +21733,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             if (__pyx_t_12) {
 
 
-              /* "lob_engine.pyx":41
+              /* "lob_engine.pyx":54
  *                     regime = 0
  *                 elif r < 0.0015:
  *                     regime = 1             # <<<<<<<<<<<<<<
@@ -21532,7 +21742,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
               __pyx_v_regime = 1;
 
-              /* "lob_engine.pyx":40
+              /* "lob_engine.pyx":53
  *                 if r < 0.0010:
  *                     regime = 0
  *                 elif r < 0.0015:             # <<<<<<<<<<<<<<
@@ -21540,11 +21750,11 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
  * 
 */
             }
-            __pyx_L10:;
+            __pyx_L16:;
             break;
           }
 
-          /* "lob_engine.pyx":43
+          /* "lob_engine.pyx":56
  *                     regime = 1
  * 
  *             if regime == 0:             # <<<<<<<<<<<<<<
@@ -21554,7 +21764,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
           switch (__pyx_v_regime) {
             case 0:
 
-            /* "lob_engine.pyx":44
+            /* "lob_engine.pyx":57
  * 
  *             if regime == 0:
  *                 drift = 0.0             # <<<<<<<<<<<<<<
@@ -21563,7 +21773,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
             __pyx_v_drift = 0.0;
 
-            /* "lob_engine.pyx":45
+            /* "lob_engine.pyx":58
  *             if regime == 0:
  *                 drift = 0.0
  *                 vol = 0.00008             # <<<<<<<<<<<<<<
@@ -21572,7 +21782,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
             __pyx_v_vol = 0.00008;
 
-            /* "lob_engine.pyx":46
+            /* "lob_engine.pyx":59
  *                 drift = 0.0
  *                 vol = 0.00008
  *                 spread_mult = 1.0             # <<<<<<<<<<<<<<
@@ -21581,7 +21791,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
             __pyx_v_spread_mult = 1.0;
 
-            /* "lob_engine.pyx":43
+            /* "lob_engine.pyx":56
  *                     regime = 1
  * 
  *             if regime == 0:             # <<<<<<<<<<<<<<
@@ -21591,7 +21801,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             break;
             case 1:
 
-            /* "lob_engine.pyx":48
+            /* "lob_engine.pyx":61
  *                 spread_mult = 1.0
  *             elif regime == 1:
  *                 drift = 0.000002             # <<<<<<<<<<<<<<
@@ -21600,7 +21810,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
             __pyx_v_drift = 0.000002;
 
-            /* "lob_engine.pyx":49
+            /* "lob_engine.pyx":62
  *             elif regime == 1:
  *                 drift = 0.000002
  *                 vol = 0.00012             # <<<<<<<<<<<<<<
@@ -21609,7 +21819,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
             __pyx_v_vol = 0.00012;
 
-            /* "lob_engine.pyx":50
+            /* "lob_engine.pyx":63
  *                 drift = 0.000002
  *                 vol = 0.00012
  *                 spread_mult = 1.15             # <<<<<<<<<<<<<<
@@ -21618,7 +21828,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
             __pyx_v_spread_mult = 1.15;
 
-            /* "lob_engine.pyx":47
+            /* "lob_engine.pyx":60
  *                 vol = 0.00008
  *                 spread_mult = 1.0
  *             elif regime == 1:             # <<<<<<<<<<<<<<
@@ -21628,7 +21838,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             break;
             default:
 
-            /* "lob_engine.pyx":52
+            /* "lob_engine.pyx":65
  *                 spread_mult = 1.15
  *             else:
  *                 drift = -0.0000003             # <<<<<<<<<<<<<<
@@ -21637,7 +21847,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
             __pyx_v_drift = -0.0000003;
 
-            /* "lob_engine.pyx":53
+            /* "lob_engine.pyx":66
  *             else:
  *                 drift = -0.0000003
  *                 vol = 0.00025             # <<<<<<<<<<<<<<
@@ -21646,28 +21856,58 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
             __pyx_v_vol = 0.00025;
 
-            /* "lob_engine.pyx":54
+            /* "lob_engine.pyx":67
  *                 drift = -0.0000003
  *                 vol = 0.00025
  *                 spread_mult = 2.2             # <<<<<<<<<<<<<<
  * 
- *             u = rand() / (<double>RAND_MAX)
+ *             if not in_session:
 */
             __pyx_v_spread_mult = 2.2;
             break;
           }
 
-          /* "lob_engine.pyx":56
+          /* "lob_engine.pyx":69
  *                 spread_mult = 2.2
  * 
+ *             if not in_session:             # <<<<<<<<<<<<<<
+ *                 spread_mult = spread_mult * 2.0
+ *             u = rand() / (<double>RAND_MAX)
+*/
+          __pyx_t_12 = (!(__pyx_v_in_session != 0));
+
+          if (__pyx_t_12) {
+
+
+            /* "lob_engine.pyx":70
+ * 
+ *             if not in_session:
+ *                 spread_mult = spread_mult * 2.0             # <<<<<<<<<<<<<<
+ *             u = rand() / (<double>RAND_MAX)
+ *             if u < 1e-12:
+*/
+            __pyx_v_spread_mult = (__pyx_v_spread_mult * 2.0);
+
+            /* "lob_engine.pyx":69
+ *                 spread_mult = 2.2
+ * 
+ *             if not in_session:             # <<<<<<<<<<<<<<
+ *                 spread_mult = spread_mult * 2.0
+ *             u = rand() / (<double>RAND_MAX)
+*/
+          }
+
+          /* "lob_engine.pyx":71
+ *             if not in_session:
+ *                 spread_mult = spread_mult * 2.0
  *             u = rand() / (<double>RAND_MAX)             # <<<<<<<<<<<<<<
  *             if u < 1e-12:
  *                 u = 1e-12
 */
           __pyx_v_u = (((double)rand()) / ((double)RAND_MAX));
 
-          /* "lob_engine.pyx":57
- * 
+          /* "lob_engine.pyx":72
+ *                 spread_mult = spread_mult * 2.0
  *             u = rand() / (<double>RAND_MAX)
  *             if u < 1e-12:             # <<<<<<<<<<<<<<
  *                 u = 1e-12
@@ -21678,7 +21918,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
           if (__pyx_t_12) {
 
 
-            /* "lob_engine.pyx":58
+            /* "lob_engine.pyx":73
  *             u = rand() / (<double>RAND_MAX)
  *             if u < 1e-12:
  *                 u = 1e-12             # <<<<<<<<<<<<<<
@@ -21687,8 +21927,8 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
             __pyx_v_u = 1e-12;
 
-            /* "lob_engine.pyx":57
- * 
+            /* "lob_engine.pyx":72
+ *                 spread_mult = spread_mult * 2.0
  *             u = rand() / (<double>RAND_MAX)
  *             if u < 1e-12:             # <<<<<<<<<<<<<<
  *                 u = 1e-12
@@ -21696,7 +21936,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           }
 
-          /* "lob_engine.pyx":59
+          /* "lob_engine.pyx":74
  *             if u < 1e-12:
  *                 u = 1e-12
  *             dt = -log(u) / (lam if lam > 1e-9 else 1e-9)             # <<<<<<<<<<<<<<
@@ -21707,16 +21947,16 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 
           if (__pyx_t_12) {
 
-            __pyx_t_13 = __pyx_v_lam;
+            __pyx_t_15 = __pyx_v_lam;
           } else {
 
-            __pyx_t_13 = 1e-9;
+            __pyx_t_15 = 1e-9;
           }
 
-          __pyx_v_dt = ((-log(__pyx_v_u)) / __pyx_t_13);
+          __pyx_v_dt = ((-log(__pyx_v_u)) / __pyx_t_15);
 
 
-          /* "lob_engine.pyx":60
+          /* "lob_engine.pyx":75
  *                 u = 1e-12
  *             dt = -log(u) / (lam if lam > 1e-9 else 1e-9)
  *             if dt < 0.0001:             # <<<<<<<<<<<<<<
@@ -21728,7 +21968,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
           if (__pyx_t_12) {
 
 
-            /* "lob_engine.pyx":61
+            /* "lob_engine.pyx":76
  *             dt = -log(u) / (lam if lam > 1e-9 else 1e-9)
  *             if dt < 0.0001:
  *                 dt = 0.0001             # <<<<<<<<<<<<<<
@@ -21737,7 +21977,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
             __pyx_v_dt = 0.0001;
 
-            /* "lob_engine.pyx":60
+            /* "lob_engine.pyx":75
  *                 u = 1e-12
  *             dt = -log(u) / (lam if lam > 1e-9 else 1e-9)
  *             if dt < 0.0001:             # <<<<<<<<<<<<<<
@@ -21746,7 +21986,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           }
 
-          /* "lob_engine.pyx":62
+          /* "lob_engine.pyx":77
  *             if dt < 0.0001:
  *                 dt = 0.0001
  *             if dt > 2.0:             # <<<<<<<<<<<<<<
@@ -21758,7 +21998,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
           if (__pyx_t_12) {
 
 
-            /* "lob_engine.pyx":63
+            /* "lob_engine.pyx":78
  *                 dt = 0.0001
  *             if dt > 2.0:
  *                 dt = 2.0             # <<<<<<<<<<<<<<
@@ -21767,7 +22007,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
             __pyx_v_dt = 2.0;
 
-            /* "lob_engine.pyx":62
+            /* "lob_engine.pyx":77
  *             if dt < 0.0001:
  *                 dt = 0.0001
  *             if dt > 2.0:             # <<<<<<<<<<<<<<
@@ -21776,66 +22016,75 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           }
 
-          /* "lob_engine.pyx":64
+          /* "lob_engine.pyx":79
  *             if dt > 2.0:
  *                 dt = 2.0
  *             ts += dt * 1000.0             # <<<<<<<<<<<<<<
  * 
- *             lam = base_intensity + (lam - base_intensity) * exp(-beta * dt)
+ *             lam = eff_base + (lam - eff_base) * exp(-beta * dt)
 */
           __pyx_v_ts = (__pyx_v_ts + (__pyx_v_dt * 1000.0));
 
-          /* "lob_engine.pyx":66
+          /* "lob_engine.pyx":81
  *             ts += dt * 1000.0
  * 
- *             lam = base_intensity + (lam - base_intensity) * exp(-beta * dt)             # <<<<<<<<<<<<<<
- *             if lam < 0.1:
- *                 lam = 0.1
+ *             lam = eff_base + (lam - eff_base) * exp(-beta * dt)             # <<<<<<<<<<<<<<
+ *             if lam < 0.1 * eff_base:
+ *                 lam = 0.1 * eff_base
 */
-          __pyx_v_lam = (__pyx_v_base_intensity + ((__pyx_v_lam - __pyx_v_base_intensity) * exp(((-__pyx_v_beta) * __pyx_v_dt))));
+          __pyx_v_lam = (__pyx_v_eff_base + ((__pyx_v_lam - __pyx_v_eff_base) * exp(((-__pyx_v_beta) * __pyx_v_dt))));
 
-          /* "lob_engine.pyx":67
+          /* "lob_engine.pyx":82
  * 
- *             lam = base_intensity + (lam - base_intensity) * exp(-beta * dt)
- *             if lam < 0.1:             # <<<<<<<<<<<<<<
+ *             lam = eff_base + (lam - eff_base) * exp(-beta * dt)
+ *             if lam < 0.1 * eff_base:             # <<<<<<<<<<<<<<
+ *                 lam = 0.1 * eff_base
  *                 lam = 0.1
- * 
 */
-          __pyx_t_12 = (__pyx_v_lam < 0.1);
+          __pyx_t_12 = (__pyx_v_lam < (0.1 * __pyx_v_eff_base));
 
           if (__pyx_t_12) {
 
 
-            /* "lob_engine.pyx":68
- *             lam = base_intensity + (lam - base_intensity) * exp(-beta * dt)
- *             if lam < 0.1:
+            /* "lob_engine.pyx":83
+ *             lam = eff_base + (lam - eff_base) * exp(-beta * dt)
+ *             if lam < 0.1 * eff_base:
+ *                 lam = 0.1 * eff_base             # <<<<<<<<<<<<<<
+ *                 lam = 0.1
+ * 
+*/
+            __pyx_v_lam = (0.1 * __pyx_v_eff_base);
+
+            /* "lob_engine.pyx":84
+ *             if lam < 0.1 * eff_base:
+ *                 lam = 0.1 * eff_base
  *                 lam = 0.1             # <<<<<<<<<<<<<<
  * 
- *             liq = 1.0 / (1.0 + (lam - base_intensity) * 0.6)
+ *             liq = 1.0 / (1.0 + (lam - eff_base) * 0.6)
 */
             __pyx_v_lam = 0.1;
 
-            /* "lob_engine.pyx":67
+            /* "lob_engine.pyx":82
  * 
- *             lam = base_intensity + (lam - base_intensity) * exp(-beta * dt)
- *             if lam < 0.1:             # <<<<<<<<<<<<<<
+ *             lam = eff_base + (lam - eff_base) * exp(-beta * dt)
+ *             if lam < 0.1 * eff_base:             # <<<<<<<<<<<<<<
+ *                 lam = 0.1 * eff_base
  *                 lam = 0.1
- * 
 */
           }
 
-          /* "lob_engine.pyx":70
+          /* "lob_engine.pyx":86
  *                 lam = 0.1
  * 
- *             liq = 1.0 / (1.0 + (lam - base_intensity) * 0.6)             # <<<<<<<<<<<<<<
+ *             liq = 1.0 / (1.0 + (lam - eff_base) * 0.6)             # <<<<<<<<<<<<<<
  *             if liq < 0.2:
  *                 liq = 0.2
 */
-          __pyx_v_liq = (1.0 / (1.0 + ((__pyx_v_lam - __pyx_v_base_intensity) * 0.6)));
+          __pyx_v_liq = (1.0 / (1.0 + ((__pyx_v_lam - __pyx_v_eff_base) * 0.6)));
 
-          /* "lob_engine.pyx":71
+          /* "lob_engine.pyx":87
  * 
- *             liq = 1.0 / (1.0 + (lam - base_intensity) * 0.6)
+ *             liq = 1.0 / (1.0 + (lam - eff_base) * 0.6)
  *             if liq < 0.2:             # <<<<<<<<<<<<<<
  *                 liq = 0.2
  *             bid_size = (100.0 + (50.0 if regime == 1 else 0.0)) * liq * (0.7 + 0.6 * (rand() / (<double>RAND_MAX)))
@@ -21845,8 +22094,8 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
           if (__pyx_t_12) {
 
 
-            /* "lob_engine.pyx":72
- *             liq = 1.0 / (1.0 + (lam - base_intensity) * 0.6)
+            /* "lob_engine.pyx":88
+ *             liq = 1.0 / (1.0 + (lam - eff_base) * 0.6)
  *             if liq < 0.2:
  *                 liq = 0.2             # <<<<<<<<<<<<<<
  *             bid_size = (100.0 + (50.0 if regime == 1 else 0.0)) * liq * (0.7 + 0.6 * (rand() / (<double>RAND_MAX)))
@@ -21854,16 +22103,16 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
             __pyx_v_liq = 0.2;
 
-            /* "lob_engine.pyx":71
+            /* "lob_engine.pyx":87
  * 
- *             liq = 1.0 / (1.0 + (lam - base_intensity) * 0.6)
+ *             liq = 1.0 / (1.0 + (lam - eff_base) * 0.6)
  *             if liq < 0.2:             # <<<<<<<<<<<<<<
  *                 liq = 0.2
  *             bid_size = (100.0 + (50.0 if regime == 1 else 0.0)) * liq * (0.7 + 0.6 * (rand() / (<double>RAND_MAX)))
 */
           }
 
-          /* "lob_engine.pyx":73
+          /* "lob_engine.pyx":89
  *             if liq < 0.2:
  *                 liq = 0.2
  *             bid_size = (100.0 + (50.0 if regime == 1 else 0.0)) * liq * (0.7 + 0.6 * (rand() / (<double>RAND_MAX)))             # <<<<<<<<<<<<<<
@@ -21874,16 +22123,16 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 
           if (__pyx_t_12) {
 
-            __pyx_t_13 = 50.0;
+            __pyx_t_15 = 50.0;
           } else {
 
-            __pyx_t_13 = 0.0;
+            __pyx_t_15 = 0.0;
           }
 
-          __pyx_v_bid_size = (((100.0 + __pyx_t_13) * __pyx_v_liq) * (0.7 + (0.6 * (((double)rand()) / ((double)RAND_MAX)))));
+          __pyx_v_bid_size = (((100.0 + __pyx_t_15) * __pyx_v_liq) * (0.7 + (0.6 * (((double)rand()) / ((double)RAND_MAX)))));
 
 
-          /* "lob_engine.pyx":74
+          /* "lob_engine.pyx":90
  *                 liq = 0.2
  *             bid_size = (100.0 + (50.0 if regime == 1 else 0.0)) * liq * (0.7 + 0.6 * (rand() / (<double>RAND_MAX)))
  *             ask_size = (100.0 + (50.0 if regime == 2 else 0.0)) * liq * (0.7 + 0.6 * (rand() / (<double>RAND_MAX)))             # <<<<<<<<<<<<<<
@@ -21894,16 +22143,16 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 
           if (__pyx_t_12) {
 
-            __pyx_t_13 = 50.0;
+            __pyx_t_15 = 50.0;
           } else {
 
-            __pyx_t_13 = 0.0;
+            __pyx_t_15 = 0.0;
           }
 
-          __pyx_v_ask_size = (((100.0 + __pyx_t_13) * __pyx_v_liq) * (0.7 + (0.6 * (((double)rand()) / ((double)RAND_MAX)))));
+          __pyx_v_ask_size = (((100.0 + __pyx_t_15) * __pyx_v_liq) * (0.7 + (0.6 * (((double)rand()) / ((double)RAND_MAX)))));
 
 
-          /* "lob_engine.pyx":75
+          /* "lob_engine.pyx":91
  *             bid_size = (100.0 + (50.0 if regime == 1 else 0.0)) * liq * (0.7 + 0.6 * (rand() / (<double>RAND_MAX)))
  *             ask_size = (100.0 + (50.0 if regime == 2 else 0.0)) * liq * (0.7 + 0.6 * (rand() / (<double>RAND_MAX)))
  *             if bid_size < 1.0:             # <<<<<<<<<<<<<<
@@ -21915,7 +22164,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
           if (__pyx_t_12) {
 
 
-            /* "lob_engine.pyx":76
+            /* "lob_engine.pyx":92
  *             ask_size = (100.0 + (50.0 if regime == 2 else 0.0)) * liq * (0.7 + 0.6 * (rand() / (<double>RAND_MAX)))
  *             if bid_size < 1.0:
  *                 bid_size = 1.0             # <<<<<<<<<<<<<<
@@ -21924,7 +22173,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
             __pyx_v_bid_size = 1.0;
 
-            /* "lob_engine.pyx":75
+            /* "lob_engine.pyx":91
  *             bid_size = (100.0 + (50.0 if regime == 1 else 0.0)) * liq * (0.7 + 0.6 * (rand() / (<double>RAND_MAX)))
  *             ask_size = (100.0 + (50.0 if regime == 2 else 0.0)) * liq * (0.7 + 0.6 * (rand() / (<double>RAND_MAX)))
  *             if bid_size < 1.0:             # <<<<<<<<<<<<<<
@@ -21933,7 +22182,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           }
 
-          /* "lob_engine.pyx":77
+          /* "lob_engine.pyx":93
  *             if bid_size < 1.0:
  *                 bid_size = 1.0
  *             if ask_size < 1.0:             # <<<<<<<<<<<<<<
@@ -21945,7 +22194,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
           if (__pyx_t_12) {
 
 
-            /* "lob_engine.pyx":78
+            /* "lob_engine.pyx":94
  *                 bid_size = 1.0
  *             if ask_size < 1.0:
  *                 ask_size = 1.0             # <<<<<<<<<<<<<<
@@ -21954,7 +22203,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
             __pyx_v_ask_size = 1.0;
 
-            /* "lob_engine.pyx":77
+            /* "lob_engine.pyx":93
  *             if bid_size < 1.0:
  *                 bid_size = 1.0
  *             if ask_size < 1.0:             # <<<<<<<<<<<<<<
@@ -21963,7 +22212,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           }
 
-          /* "lob_engine.pyx":79
+          /* "lob_engine.pyx":95
  *             if ask_size < 1.0:
  *                 ask_size = 1.0
  *             obi = (bid_size - ask_size) / (bid_size + ask_size)             # <<<<<<<<<<<<<<
@@ -21972,7 +22221,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           __pyx_v_obi = ((__pyx_v_bid_size - __pyx_v_ask_size) / (__pyx_v_bid_size + __pyx_v_ask_size));
 
-          /* "lob_engine.pyx":81
+          /* "lob_engine.pyx":97
  *             obi = (bid_size - ask_size) / (bid_size + ask_size)
  * 
  *             adj_drift = drift + alpha * obi * 0.000001             # <<<<<<<<<<<<<<
@@ -21981,7 +22230,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           __pyx_v_adj_drift = (__pyx_v_drift + ((__pyx_v_alpha * __pyx_v_obi) * 0.000001));
 
-          /* "lob_engine.pyx":83
+          /* "lob_engine.pyx":99
  *             adj_drift = drift + alpha * obi * 0.000001
  * 
  *             spread = tick_size * (1.0 + (2.0 if regime == 2 else 0.0)) * spread_mult * (1.0 + 0.4 * (lam - base_intensity))             # <<<<<<<<<<<<<<
@@ -21992,16 +22241,16 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 
           if (__pyx_t_12) {
 
-            __pyx_t_13 = 2.0;
+            __pyx_t_15 = 2.0;
           } else {
 
-            __pyx_t_13 = 0.0;
+            __pyx_t_15 = 0.0;
           }
 
-          __pyx_v_spread = (((__pyx_v_tick_size * (1.0 + __pyx_t_13)) * __pyx_v_spread_mult) * (1.0 + (0.4 * (__pyx_v_lam - __pyx_v_base_intensity))));
+          __pyx_v_spread = (((__pyx_v_tick_size * (1.0 + __pyx_t_15)) * __pyx_v_spread_mult) * (1.0 + (0.4 * (__pyx_v_lam - __pyx_v_base_intensity))));
 
 
-          /* "lob_engine.pyx":84
+          /* "lob_engine.pyx":100
  * 
  *             spread = tick_size * (1.0 + (2.0 if regime == 2 else 0.0)) * spread_mult * (1.0 + 0.4 * (lam - base_intensity))
  *             if spread < tick_size:             # <<<<<<<<<<<<<<
@@ -22013,7 +22262,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
           if (__pyx_t_12) {
 
 
-            /* "lob_engine.pyx":85
+            /* "lob_engine.pyx":101
  *             spread = tick_size * (1.0 + (2.0 if regime == 2 else 0.0)) * spread_mult * (1.0 + 0.4 * (lam - base_intensity))
  *             if spread < tick_size:
  *                 spread = tick_size             # <<<<<<<<<<<<<<
@@ -22022,7 +22271,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
             __pyx_v_spread = __pyx_v_tick_size;
 
-            /* "lob_engine.pyx":84
+            /* "lob_engine.pyx":100
  * 
  *             spread = tick_size * (1.0 + (2.0 if regime == 2 else 0.0)) * spread_mult * (1.0 + 0.4 * (lam - base_intensity))
  *             if spread < tick_size:             # <<<<<<<<<<<<<<
@@ -22031,7 +22280,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           }
 
-          /* "lob_engine.pyx":86
+          /* "lob_engine.pyx":102
  *             if spread < tick_size:
  *                 spread = tick_size
  *             half = spread * 0.5             # <<<<<<<<<<<<<<
@@ -22040,7 +22289,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           __pyx_v_half = (__pyx_v_spread * 0.5);
 
-          /* "lob_engine.pyx":88
+          /* "lob_engine.pyx":104
  *             half = spread * 0.5
  * 
  *             mid_price = price             # <<<<<<<<<<<<<<
@@ -22049,7 +22298,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           __pyx_v_mid_price = __pyx_v_price;
 
-          /* "lob_engine.pyx":89
+          /* "lob_engine.pyx":105
  * 
  *             mid_price = price
  *             bid = mid_price - half             # <<<<<<<<<<<<<<
@@ -22058,7 +22307,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           __pyx_v_bid = (__pyx_v_mid_price - __pyx_v_half);
 
-          /* "lob_engine.pyx":90
+          /* "lob_engine.pyx":106
  *             mid_price = price
  *             bid = mid_price - half
  *             ask = mid_price + half             # <<<<<<<<<<<<<<
@@ -22067,7 +22316,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           __pyx_v_ask = (__pyx_v_mid_price + __pyx_v_half);
 
-          /* "lob_engine.pyx":92
+          /* "lob_engine.pyx":108
  *             ask = mid_price + half
  * 
  *             p_buy = 0.5 + 0.35 * obi             # <<<<<<<<<<<<<<
@@ -22076,7 +22325,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           __pyx_v_p_buy = (0.5 + (0.35 * __pyx_v_obi));
 
-          /* "lob_engine.pyx":93
+          /* "lob_engine.pyx":109
  * 
  *             p_buy = 0.5 + 0.35 * obi
  *             if regime == 1:             # <<<<<<<<<<<<<<
@@ -22086,7 +22335,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
           switch (__pyx_v_regime) {
             case 1:
 
-            /* "lob_engine.pyx":94
+            /* "lob_engine.pyx":110
  *             p_buy = 0.5 + 0.35 * obi
  *             if regime == 1:
  *                 p_buy += 0.12             # <<<<<<<<<<<<<<
@@ -22095,7 +22344,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
             __pyx_v_p_buy = (__pyx_v_p_buy + 0.12);
 
-            /* "lob_engine.pyx":93
+            /* "lob_engine.pyx":109
  * 
  *             p_buy = 0.5 + 0.35 * obi
  *             if regime == 1:             # <<<<<<<<<<<<<<
@@ -22105,7 +22354,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             break;
             case 2:
 
-            /* "lob_engine.pyx":96
+            /* "lob_engine.pyx":112
  *                 p_buy += 0.12
  *             elif regime == 2:
  *                 p_buy -= 0.12             # <<<<<<<<<<<<<<
@@ -22114,7 +22363,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
             __pyx_v_p_buy = (__pyx_v_p_buy - 0.12);
 
-            /* "lob_engine.pyx":95
+            /* "lob_engine.pyx":111
  *             if regime == 1:
  *                 p_buy += 0.12
  *             elif regime == 2:             # <<<<<<<<<<<<<<
@@ -22125,7 +22374,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             default: break;
           }
 
-          /* "lob_engine.pyx":97
+          /* "lob_engine.pyx":113
  *             elif regime == 2:
  *                 p_buy -= 0.12
  *             if p_buy < 0.05:             # <<<<<<<<<<<<<<
@@ -22137,7 +22386,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
           if (__pyx_t_12) {
 
 
-            /* "lob_engine.pyx":98
+            /* "lob_engine.pyx":114
  *                 p_buy -= 0.12
  *             if p_buy < 0.05:
  *                 p_buy = 0.05             # <<<<<<<<<<<<<<
@@ -22146,7 +22395,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
             __pyx_v_p_buy = 0.05;
 
-            /* "lob_engine.pyx":97
+            /* "lob_engine.pyx":113
  *             elif regime == 2:
  *                 p_buy -= 0.12
  *             if p_buy < 0.05:             # <<<<<<<<<<<<<<
@@ -22155,7 +22404,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           }
 
-          /* "lob_engine.pyx":99
+          /* "lob_engine.pyx":115
  *             if p_buy < 0.05:
  *                 p_buy = 0.05
  *             if p_buy > 0.95:             # <<<<<<<<<<<<<<
@@ -22167,7 +22416,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
           if (__pyx_t_12) {
 
 
-            /* "lob_engine.pyx":100
+            /* "lob_engine.pyx":116
  *                 p_buy = 0.05
  *             if p_buy > 0.95:
  *                 p_buy = 0.95             # <<<<<<<<<<<<<<
@@ -22176,7 +22425,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
             __pyx_v_p_buy = 0.95;
 
-            /* "lob_engine.pyx":99
+            /* "lob_engine.pyx":115
  *             if p_buy < 0.05:
  *                 p_buy = 0.05
  *             if p_buy > 0.95:             # <<<<<<<<<<<<<<
@@ -22185,7 +22434,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           }
 
-          /* "lob_engine.pyx":102
+          /* "lob_engine.pyx":118
  *                 p_buy = 0.95
  * 
  *             buy_vol = 0.0             # <<<<<<<<<<<<<<
@@ -22194,7 +22443,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           __pyx_v_buy_vol = 0.0;
 
-          /* "lob_engine.pyx":103
+          /* "lob_engine.pyx":119
  * 
  *             buy_vol = 0.0
  *             sell_vol = 0.0             # <<<<<<<<<<<<<<
@@ -22203,7 +22452,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           __pyx_v_sell_vol = 0.0;
 
-          /* "lob_engine.pyx":104
+          /* "lob_engine.pyx":120
  *             buy_vol = 0.0
  *             sell_vol = 0.0
  *             r = rand() / (<double>RAND_MAX)             # <<<<<<<<<<<<<<
@@ -22212,7 +22461,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           __pyx_v_r = (((double)rand()) / ((double)RAND_MAX));
 
-          /* "lob_engine.pyx":105
+          /* "lob_engine.pyx":121
  *             sell_vol = 0.0
  *             r = rand() / (<double>RAND_MAX)
  *             if r < 0.35:             # <<<<<<<<<<<<<<
@@ -22224,7 +22473,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
           if (__pyx_t_12) {
 
 
-            /* "lob_engine.pyx":106
+            /* "lob_engine.pyx":122
  *             r = rand() / (<double>RAND_MAX)
  *             if r < 0.35:
  *                 size = 1.0 + (rand() / (<double>RAND_MAX)) * 5.0             # <<<<<<<<<<<<<<
@@ -22233,7 +22482,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
             __pyx_v_size = (1.0 + ((((double)rand()) / ((double)RAND_MAX)) * 5.0));
 
-            /* "lob_engine.pyx":107
+            /* "lob_engine.pyx":123
  *             if r < 0.35:
  *                 size = 1.0 + (rand() / (<double>RAND_MAX)) * 5.0
  *                 if rand() / (<double>RAND_MAX) < p_buy:             # <<<<<<<<<<<<<<
@@ -22245,7 +22494,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             if (__pyx_t_12) {
 
 
-              /* "lob_engine.pyx":108
+              /* "lob_engine.pyx":124
  *                 size = 1.0 + (rand() / (<double>RAND_MAX)) * 5.0
  *                 if rand() / (<double>RAND_MAX) < p_buy:
  *                     buy_vol = size             # <<<<<<<<<<<<<<
@@ -22254,7 +22503,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
               __pyx_v_buy_vol = __pyx_v_size;
 
-              /* "lob_engine.pyx":109
+              /* "lob_engine.pyx":125
  *                 if rand() / (<double>RAND_MAX) < p_buy:
  *                     buy_vol = size
  *                     mid_impact = (size / (bid_size + ask_size)) * price * vol * 1.0             # <<<<<<<<<<<<<<
@@ -22263,7 +22512,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
               __pyx_v_mid_impact = ((((__pyx_v_size / (__pyx_v_bid_size + __pyx_v_ask_size)) * __pyx_v_price) * __pyx_v_vol) * 1.0);
 
-              /* "lob_engine.pyx":110
+              /* "lob_engine.pyx":126
  *                     buy_vol = size
  *                     mid_impact = (size / (bid_size + ask_size)) * price * vol * 1.0
  *                     price += mid_impact             # <<<<<<<<<<<<<<
@@ -22272,7 +22521,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
               __pyx_v_price = (__pyx_v_price + __pyx_v_mid_impact);
 
-              /* "lob_engine.pyx":111
+              /* "lob_engine.pyx":127
  *                     mid_impact = (size / (bid_size + ask_size)) * price * vol * 1.0
  *                     price += mid_impact
  *                     lam += alpha * size             # <<<<<<<<<<<<<<
@@ -22281,17 +22530,17 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
               __pyx_v_lam = (__pyx_v_lam + (__pyx_v_alpha * __pyx_v_size));
 
-              /* "lob_engine.pyx":107
+              /* "lob_engine.pyx":123
  *             if r < 0.35:
  *                 size = 1.0 + (rand() / (<double>RAND_MAX)) * 5.0
  *                 if rand() / (<double>RAND_MAX) < p_buy:             # <<<<<<<<<<<<<<
  *                     buy_vol = size
  *                     mid_impact = (size / (bid_size + ask_size)) * price * vol * 1.0
 */
-              goto __pyx_L22;
+              goto __pyx_L29;
             }
 
-            /* "lob_engine.pyx":113
+            /* "lob_engine.pyx":129
  *                     lam += alpha * size
  *                 else:
  *                     sell_vol = size             # <<<<<<<<<<<<<<
@@ -22301,7 +22550,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             /*else*/ {
               __pyx_v_sell_vol = __pyx_v_size;
 
-              /* "lob_engine.pyx":114
+              /* "lob_engine.pyx":130
  *                 else:
  *                     sell_vol = size
  *                     mid_impact = (size / (bid_size + ask_size)) * price * vol * 1.0             # <<<<<<<<<<<<<<
@@ -22310,7 +22559,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
               __pyx_v_mid_impact = ((((__pyx_v_size / (__pyx_v_bid_size + __pyx_v_ask_size)) * __pyx_v_price) * __pyx_v_vol) * 1.0);
 
-              /* "lob_engine.pyx":115
+              /* "lob_engine.pyx":131
  *                     sell_vol = size
  *                     mid_impact = (size / (bid_size + ask_size)) * price * vol * 1.0
  *                     price -= mid_impact             # <<<<<<<<<<<<<<
@@ -22319,7 +22568,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
               __pyx_v_price = (__pyx_v_price - __pyx_v_mid_impact);
 
-              /* "lob_engine.pyx":116
+              /* "lob_engine.pyx":132
  *                     mid_impact = (size / (bid_size + ask_size)) * price * vol * 1.0
  *                     price -= mid_impact
  *                     lam += alpha * size             # <<<<<<<<<<<<<<
@@ -22328,9 +22577,9 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
               __pyx_v_lam = (__pyx_v_lam + (__pyx_v_alpha * __pyx_v_size));
             }
-            __pyx_L22:;
+            __pyx_L29:;
 
-            /* "lob_engine.pyx":105
+            /* "lob_engine.pyx":121
  *             sell_vol = 0.0
  *             r = rand() / (<double>RAND_MAX)
  *             if r < 0.35:             # <<<<<<<<<<<<<<
@@ -22339,7 +22588,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           }
 
-          /* "lob_engine.pyx":119
+          /* "lob_engine.pyx":135
  * 
  *             # diffusion
  *             r = rand() / (<double>RAND_MAX)             # <<<<<<<<<<<<<<
@@ -22348,7 +22597,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           __pyx_v_r = (((double)rand()) / ((double)RAND_MAX));
 
-          /* "lob_engine.pyx":120
+          /* "lob_engine.pyx":136
  *             # diffusion
  *             r = rand() / (<double>RAND_MAX)
  *             price += adj_drift * price * dt + (r - 0.5) * 2.0 * price * vol + 0.000005 * (start_price - price)             # <<<<<<<<<<<<<<
@@ -22357,7 +22606,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           __pyx_v_price = (__pyx_v_price + ((((__pyx_v_adj_drift * __pyx_v_price) * __pyx_v_dt) + ((((__pyx_v_r - 0.5) * 2.0) * __pyx_v_price) * __pyx_v_vol)) + (0.000005 * (__pyx_v_start_price - __pyx_v_price))));
 
-          /* "lob_engine.pyx":122
+          /* "lob_engine.pyx":138
  *             price += adj_drift * price * dt + (r - 0.5) * 2.0 * price * vol + 0.000005 * (start_price - price)
  * 
  *             if price < 1.0:             # <<<<<<<<<<<<<<
@@ -22369,7 +22618,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
           if (__pyx_t_12) {
 
 
-            /* "lob_engine.pyx":123
+            /* "lob_engine.pyx":139
  * 
  *             if price < 1.0:
  *                 price = 1.0             # <<<<<<<<<<<<<<
@@ -22378,7 +22627,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
             __pyx_v_price = 1.0;
 
-            /* "lob_engine.pyx":122
+            /* "lob_engine.pyx":138
  *             price += adj_drift * price * dt + (r - 0.5) * 2.0 * price * vol + 0.000005 * (start_price - price)
  * 
  *             if price < 1.0:             # <<<<<<<<<<<<<<
@@ -22387,113 +22636,113 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
 */
           }
 
-          /* "lob_engine.pyx":125
+          /* "lob_engine.pyx":141
  *                 price = 1.0
  * 
  *             v[i, 0] = ts             # <<<<<<<<<<<<<<
  *             v[i, 1] = bid
  *             v[i, 2] = ask
 */
-          __pyx_t_14 = __pyx_v_i;
-          __pyx_t_15 = 0;
-          *((double *) ( /* dim=1 */ (( /* dim=0 */ (__pyx_v_v.data + __pyx_t_14 * __pyx_v_v.strides[0]) ) + __pyx_t_15 * __pyx_v_v.strides[1]) )) = __pyx_v_ts;
+          __pyx_t_16 = __pyx_v_i;
+          __pyx_t_17 = 0;
+          *((double *) ( /* dim=1 */ (( /* dim=0 */ (__pyx_v_v.data + __pyx_t_16 * __pyx_v_v.strides[0]) ) + __pyx_t_17 * __pyx_v_v.strides[1]) )) = __pyx_v_ts;
 
-          /* "lob_engine.pyx":126
+          /* "lob_engine.pyx":142
  * 
  *             v[i, 0] = ts
  *             v[i, 1] = bid             # <<<<<<<<<<<<<<
  *             v[i, 2] = ask
  *             v[i, 3] = price
 */
-          __pyx_t_15 = __pyx_v_i;
-          __pyx_t_14 = 1;
-          *((double *) ( /* dim=1 */ (( /* dim=0 */ (__pyx_v_v.data + __pyx_t_15 * __pyx_v_v.strides[0]) ) + __pyx_t_14 * __pyx_v_v.strides[1]) )) = __pyx_v_bid;
+          __pyx_t_17 = __pyx_v_i;
+          __pyx_t_16 = 1;
+          *((double *) ( /* dim=1 */ (( /* dim=0 */ (__pyx_v_v.data + __pyx_t_17 * __pyx_v_v.strides[0]) ) + __pyx_t_16 * __pyx_v_v.strides[1]) )) = __pyx_v_bid;
 
-          /* "lob_engine.pyx":127
+          /* "lob_engine.pyx":143
  *             v[i, 0] = ts
  *             v[i, 1] = bid
  *             v[i, 2] = ask             # <<<<<<<<<<<<<<
  *             v[i, 3] = price
  *             v[i, 4] = bid_size
 */
-          __pyx_t_14 = __pyx_v_i;
-          __pyx_t_15 = 2;
-          *((double *) ( /* dim=1 */ (( /* dim=0 */ (__pyx_v_v.data + __pyx_t_14 * __pyx_v_v.strides[0]) ) + __pyx_t_15 * __pyx_v_v.strides[1]) )) = __pyx_v_ask;
+          __pyx_t_16 = __pyx_v_i;
+          __pyx_t_17 = 2;
+          *((double *) ( /* dim=1 */ (( /* dim=0 */ (__pyx_v_v.data + __pyx_t_16 * __pyx_v_v.strides[0]) ) + __pyx_t_17 * __pyx_v_v.strides[1]) )) = __pyx_v_ask;
 
-          /* "lob_engine.pyx":128
+          /* "lob_engine.pyx":144
  *             v[i, 1] = bid
  *             v[i, 2] = ask
  *             v[i, 3] = price             # <<<<<<<<<<<<<<
  *             v[i, 4] = bid_size
  *             v[i, 5] = ask_size
 */
-          __pyx_t_15 = __pyx_v_i;
-          __pyx_t_14 = 3;
-          *((double *) ( /* dim=1 */ (( /* dim=0 */ (__pyx_v_v.data + __pyx_t_15 * __pyx_v_v.strides[0]) ) + __pyx_t_14 * __pyx_v_v.strides[1]) )) = __pyx_v_price;
+          __pyx_t_17 = __pyx_v_i;
+          __pyx_t_16 = 3;
+          *((double *) ( /* dim=1 */ (( /* dim=0 */ (__pyx_v_v.data + __pyx_t_17 * __pyx_v_v.strides[0]) ) + __pyx_t_16 * __pyx_v_v.strides[1]) )) = __pyx_v_price;
 
-          /* "lob_engine.pyx":129
+          /* "lob_engine.pyx":145
  *             v[i, 2] = ask
  *             v[i, 3] = price
  *             v[i, 4] = bid_size             # <<<<<<<<<<<<<<
  *             v[i, 5] = ask_size
  *             v[i, 6] = buy_vol
 */
-          __pyx_t_14 = __pyx_v_i;
-          __pyx_t_15 = 4;
-          *((double *) ( /* dim=1 */ (( /* dim=0 */ (__pyx_v_v.data + __pyx_t_14 * __pyx_v_v.strides[0]) ) + __pyx_t_15 * __pyx_v_v.strides[1]) )) = __pyx_v_bid_size;
+          __pyx_t_16 = __pyx_v_i;
+          __pyx_t_17 = 4;
+          *((double *) ( /* dim=1 */ (( /* dim=0 */ (__pyx_v_v.data + __pyx_t_16 * __pyx_v_v.strides[0]) ) + __pyx_t_17 * __pyx_v_v.strides[1]) )) = __pyx_v_bid_size;
 
-          /* "lob_engine.pyx":130
+          /* "lob_engine.pyx":146
  *             v[i, 3] = price
  *             v[i, 4] = bid_size
  *             v[i, 5] = ask_size             # <<<<<<<<<<<<<<
  *             v[i, 6] = buy_vol
  *             v[i, 7] = sell_vol
 */
-          __pyx_t_15 = __pyx_v_i;
-          __pyx_t_14 = 5;
-          *((double *) ( /* dim=1 */ (( /* dim=0 */ (__pyx_v_v.data + __pyx_t_15 * __pyx_v_v.strides[0]) ) + __pyx_t_14 * __pyx_v_v.strides[1]) )) = __pyx_v_ask_size;
+          __pyx_t_17 = __pyx_v_i;
+          __pyx_t_16 = 5;
+          *((double *) ( /* dim=1 */ (( /* dim=0 */ (__pyx_v_v.data + __pyx_t_17 * __pyx_v_v.strides[0]) ) + __pyx_t_16 * __pyx_v_v.strides[1]) )) = __pyx_v_ask_size;
 
-          /* "lob_engine.pyx":131
+          /* "lob_engine.pyx":147
  *             v[i, 4] = bid_size
  *             v[i, 5] = ask_size
  *             v[i, 6] = buy_vol             # <<<<<<<<<<<<<<
  *             v[i, 7] = sell_vol
  *             v[i, 8] = <double>regime
 */
-          __pyx_t_14 = __pyx_v_i;
-          __pyx_t_15 = 6;
-          *((double *) ( /* dim=1 */ (( /* dim=0 */ (__pyx_v_v.data + __pyx_t_14 * __pyx_v_v.strides[0]) ) + __pyx_t_15 * __pyx_v_v.strides[1]) )) = __pyx_v_buy_vol;
+          __pyx_t_16 = __pyx_v_i;
+          __pyx_t_17 = 6;
+          *((double *) ( /* dim=1 */ (( /* dim=0 */ (__pyx_v_v.data + __pyx_t_16 * __pyx_v_v.strides[0]) ) + __pyx_t_17 * __pyx_v_v.strides[1]) )) = __pyx_v_buy_vol;
 
-          /* "lob_engine.pyx":132
+          /* "lob_engine.pyx":148
  *             v[i, 5] = ask_size
  *             v[i, 6] = buy_vol
  *             v[i, 7] = sell_vol             # <<<<<<<<<<<<<<
  *             v[i, 8] = <double>regime
  *     return out
 */
-          __pyx_t_15 = __pyx_v_i;
-          __pyx_t_14 = 7;
-          *((double *) ( /* dim=1 */ (( /* dim=0 */ (__pyx_v_v.data + __pyx_t_15 * __pyx_v_v.strides[0]) ) + __pyx_t_14 * __pyx_v_v.strides[1]) )) = __pyx_v_sell_vol;
+          __pyx_t_17 = __pyx_v_i;
+          __pyx_t_16 = 7;
+          *((double *) ( /* dim=1 */ (( /* dim=0 */ (__pyx_v_v.data + __pyx_t_17 * __pyx_v_v.strides[0]) ) + __pyx_t_16 * __pyx_v_v.strides[1]) )) = __pyx_v_sell_vol;
 
-          /* "lob_engine.pyx":133
+          /* "lob_engine.pyx":149
  *             v[i, 6] = buy_vol
  *             v[i, 7] = sell_vol
  *             v[i, 8] = <double>regime             # <<<<<<<<<<<<<<
  *     return out
 */
-          __pyx_t_14 = __pyx_v_i;
-          __pyx_t_15 = 8;
-          *((double *) ( /* dim=1 */ (( /* dim=0 */ (__pyx_v_v.data + __pyx_t_14 * __pyx_v_v.strides[0]) ) + __pyx_t_15 * __pyx_v_v.strides[1]) )) = ((double)__pyx_v_regime);
+          __pyx_t_16 = __pyx_v_i;
+          __pyx_t_17 = 8;
+          *((double *) ( /* dim=1 */ (( /* dim=0 */ (__pyx_v_v.data + __pyx_t_16 * __pyx_v_v.strides[0]) ) + __pyx_t_17 * __pyx_v_v.strides[1]) )) = ((double)__pyx_v_regime);
         }
 
       }
 
-      /* "lob_engine.pyx":24
+      /* "lob_engine.pyx":28
  *     cdef double mid_impact
  *     srand(12345)
  *     with nogil:             # <<<<<<<<<<<<<<
  *         for i in range(n_ticks):
- *             r = rand() / (<double>RAND_MAX)
+ *             hour = <int>((ts / 3600000.0)) % 24
 */
       /*finally:*/ {
         /*normal exit:*/{
@@ -22505,7 +22754,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
       }
   }
 
-  /* "lob_engine.pyx":134
+  /* "lob_engine.pyx":150
  *             v[i, 7] = sell_vol
  *             v[i, 8] = <double>regime
  *     return out             # <<<<<<<<<<<<<<
@@ -22525,8 +22774,8 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
  * from libc.stdlib cimport rand, srand, RAND_MAX
  * 
  * def generate_synthetic_ticks(long n_ticks, double start_price=150.0, double tick_size=0.01,             # <<<<<<<<<<<<<<
- *                             double base_intensity=1.5, double alpha=0.65, double beta=1.8):
- *     cdef cnp.ndarray[cnp.float64_t, ndim=2] out = np.empty((n_ticks, 9), dtype=np.float64)
+ *                             double base_intensity=1.5, double alpha=0.65, double beta=1.8,
+ *                             int session_start_hour=9, int session_end_hour=16):
 */
 
   /* function exit code */
@@ -22552,6 +22801,9 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
   __pyx_L2:;
   __Pyx_XDECREF((PyObject *)__pyx_v_out);
   __PYX_XCLEAR_MEMVIEW(&__pyx_v_v, 1);
+
+
+
 
 
 
@@ -24309,6 +24561,8 @@ static CYTHON_SMALL_CODE int __pyx_pymod_exec_lob_engine(PyObject *__pyx_pyinit_
   PyObject *__pyx_t_10 = NULL;
   PyObject *__pyx_t_11 = NULL;
   PyObject *__pyx_t_12 = NULL;
+  PyObject *__pyx_t_13 = NULL;
+  PyObject *__pyx_t_14 = NULL;
   int __pyx_lineno = 0;
   const char *__pyx_filename = NULL;
   int __pyx_clineno = 0;
@@ -24909,8 +25163,8 @@ __Pyx_RefNannySetupContext("PyInit_lob_engine", 0);
  * from libc.stdlib cimport rand, srand, RAND_MAX
  * 
  * def generate_synthetic_ticks(long n_ticks, double start_price=150.0, double tick_size=0.01,             # <<<<<<<<<<<<<<
- *                             double base_intensity=1.5, double alpha=0.65, double beta=1.8):
- *     cdef cnp.ndarray[cnp.float64_t, ndim=2] out = np.empty((n_ticks, 9), dtype=np.float64)
+ *                             double base_intensity=1.5, double alpha=0.65, double beta=1.8,
+ *                             int session_start_hour=9, int session_end_hour=16):
 */
   __pyx_t_4 = PyFloat_FromDouble(((double)150.0)); if (unlikely(!__pyx_t_4)) __PYX_ERR(0, 7, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_4);
@@ -24920,9 +25174,9 @@ __Pyx_RefNannySetupContext("PyInit_lob_engine", 0);
   /* "lob_engine.pyx":8
  * 
  * def generate_synthetic_ticks(long n_ticks, double start_price=150.0, double tick_size=0.01,
- *                             double base_intensity=1.5, double alpha=0.65, double beta=1.8):             # <<<<<<<<<<<<<<
+ *                             double base_intensity=1.5, double alpha=0.65, double beta=1.8,             # <<<<<<<<<<<<<<
+ *                             int session_start_hour=9, int session_end_hour=16):
  *     cdef cnp.ndarray[cnp.float64_t, ndim=2] out = np.empty((n_ticks, 9), dtype=np.float64)
- *     cdef double[:, :] v = out
 */
   __pyx_t_9 = PyFloat_FromDouble(((double)1.5)); if (unlikely(!__pyx_t_9)) __PYX_ERR(0, 8, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_9);
@@ -24931,42 +25185,56 @@ __Pyx_RefNannySetupContext("PyInit_lob_engine", 0);
   __pyx_t_11 = PyFloat_FromDouble(((double)1.8)); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 8, __pyx_L1_error)
   __Pyx_GOTREF(__pyx_t_11);
 
+  /* "lob_engine.pyx":9
+ * def generate_synthetic_ticks(long n_ticks, double start_price=150.0, double tick_size=0.01,
+ *                             double base_intensity=1.5, double alpha=0.65, double beta=1.8,
+ *                             int session_start_hour=9, int session_end_hour=16):             # <<<<<<<<<<<<<<
+ *     cdef cnp.ndarray[cnp.float64_t, ndim=2] out = np.empty((n_ticks, 9), dtype=np.float64)
+ *     cdef double[:, :] v = out
+*/
+  __pyx_t_12 = __Pyx_PyLong_From_int(((int)9)); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 9, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_12);
+  __pyx_t_13 = __Pyx_PyLong_From_int(((int)16)); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 9, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_13);
+
   /* "lob_engine.pyx":7
  * from libc.stdlib cimport rand, srand, RAND_MAX
  * 
  * def generate_synthetic_ticks(long n_ticks, double start_price=150.0, double tick_size=0.01,             # <<<<<<<<<<<<<<
- *                             double base_intensity=1.5, double alpha=0.65, double beta=1.8):
- *     cdef cnp.ndarray[cnp.float64_t, ndim=2] out = np.empty((n_ticks, 9), dtype=np.float64)
+ *                             double base_intensity=1.5, double alpha=0.65, double beta=1.8,
+ *                             int session_start_hour=9, int session_end_hour=16):
 */
   {
-    PyObject* __pyx_temp[5] = {__pyx_t_4, __pyx_t_5, __pyx_t_9, __pyx_t_10, __pyx_t_11};
-    __pyx_t_12 = __Pyx_PyTuple_FromArray(__pyx_temp, 5); if (unlikely(!__pyx_t_12)) __PYX_ERR(0, 7, __pyx_L1_error)
-    __Pyx_GOTREF(__pyx_t_12);
+    PyObject* __pyx_temp[7] = {__pyx_t_4, __pyx_t_5, __pyx_t_9, __pyx_t_10, __pyx_t_11, __pyx_t_12, __pyx_t_13};
+    __pyx_t_14 = __Pyx_PyTuple_FromArray(__pyx_temp, 7); if (unlikely(!__pyx_t_14)) __PYX_ERR(0, 7, __pyx_L1_error)
+    __Pyx_GOTREF(__pyx_t_14);
   }
   __Pyx_DECREF(__pyx_t_4); __pyx_t_4 = 0;
   __Pyx_DECREF(__pyx_t_5); __pyx_t_5 = 0;
   __Pyx_DECREF(__pyx_t_9); __pyx_t_9 = 0;
   __Pyx_DECREF(__pyx_t_10); __pyx_t_10 = 0;
   __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
-  __pyx_t_11 = __Pyx_CyFunction_New(&__pyx_mdef_10lob_engine_1generate_synthetic_ticks, 0, __pyx_mstate_global->__pyx_n_u_generate_synthetic_ticks, NULL, __pyx_mstate_global->__pyx_n_u_lob_engine, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[0])); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 7, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_11);
-  #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
-  PyUnstable_Object_EnableDeferredRefcount(__pyx_t_11);
-  #endif
-  __Pyx_CyFunction_SetDefaultsTuple(__pyx_t_11, __pyx_t_12);
   __Pyx_DECREF(__pyx_t_12); __pyx_t_12 = 0;
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_generate_synthetic_ticks, __pyx_t_11) < (0)) __PYX_ERR(0, 7, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
+  __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
+  __pyx_t_13 = __Pyx_CyFunction_New(&__pyx_mdef_10lob_engine_1generate_synthetic_ticks, 0, __pyx_mstate_global->__pyx_n_u_generate_synthetic_ticks, NULL, __pyx_mstate_global->__pyx_n_u_lob_engine, __pyx_mstate_global->__pyx_d, ((PyObject *)__pyx_mstate_global->__pyx_codeobj_tab[0])); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 7, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_13);
+  #if CYTHON_COMPILING_IN_CPYTHON && PY_VERSION_HEX >= 0x030E0000
+  PyUnstable_Object_EnableDeferredRefcount(__pyx_t_13);
+  #endif
+  __Pyx_CyFunction_SetDefaultsTuple(__pyx_t_13, __pyx_t_14);
+  __Pyx_DECREF(__pyx_t_14); __pyx_t_14 = 0;
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_generate_synthetic_ticks, __pyx_t_13) < (0)) __PYX_ERR(0, 7, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
 
   /* "lob_engine.pyx":1
  * import numpy as np             # <<<<<<<<<<<<<<
  * cimport numpy as cnp
  * 
 */
-  __pyx_t_11 = __Pyx_PyDict_NewPresized(0); if (unlikely(!__pyx_t_11)) __PYX_ERR(0, 1, __pyx_L1_error)
-  __Pyx_GOTREF(__pyx_t_11);
-  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_test, __pyx_t_11) < (0)) __PYX_ERR(0, 1, __pyx_L1_error)
-  __Pyx_DECREF(__pyx_t_11); __pyx_t_11 = 0;
+  __pyx_t_13 = __Pyx_PyDict_NewPresized(0); if (unlikely(!__pyx_t_13)) __PYX_ERR(0, 1, __pyx_L1_error)
+  __Pyx_GOTREF(__pyx_t_13);
+  if (PyDict_SetItem(__pyx_mstate_global->__pyx_d, __pyx_mstate_global->__pyx_n_u_test, __pyx_t_13) < (0)) __PYX_ERR(0, 1, __pyx_L1_error)
+  __Pyx_DECREF(__pyx_t_13); __pyx_t_13 = 0;
 
   /*--- Wrapped vars code ---*/
 
@@ -24978,6 +25246,8 @@ __Pyx_RefNannySetupContext("PyInit_lob_engine", 0);
   __Pyx_XDECREF(__pyx_t_10);
   __Pyx_XDECREF(__pyx_t_11);
   __Pyx_XDECREF(__pyx_t_12);
+  __Pyx_XDECREF(__pyx_t_13);
+  __Pyx_XDECREF(__pyx_t_14);
   if (__pyx_m) {
     if (__pyx_mstate->__pyx_d && stringtab_initialized) {
       __Pyx_AddTraceback("init lob_engine", __pyx_clineno, __pyx_lineno, __pyx_filename);
@@ -25077,16 +25347,16 @@ static int __Pyx_InitCachedConstants(__pyx_mstatetype *__pyx_mstate) {
   if (__Pyx_PyTuple_SET_ITEM(__pyx_mstate_global->__pyx_tuple[1], 0, __pyx_mstate_global->__pyx_slice[0]) != (0)) __PYX_ERR(1, 763, __pyx_L1_error);
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_tuple[1]);
 
-  /* "lob_engine.pyx":9
- * def generate_synthetic_ticks(long n_ticks, double start_price=150.0, double tick_size=0.01,
- *                             double base_intensity=1.5, double alpha=0.65, double beta=1.8):
+  /* "lob_engine.pyx":10
+ *                             double base_intensity=1.5, double alpha=0.65, double beta=1.8,
+ *                             int session_start_hour=9, int session_end_hour=16):
  *     cdef cnp.ndarray[cnp.float64_t, ndim=2] out = np.empty((n_ticks, 9), dtype=np.float64)             # <<<<<<<<<<<<<<
  *     cdef double[:, :] v = out
  *     cdef long i
 */
   {
     PyObject* __pyx_temp[1] = {__pyx_mstate_global->__pyx_n_u_dtype};
-    __pyx_mstate_global->__pyx_tuple[2] = __Pyx_PyTuple_FromArray(__pyx_temp, 1); if (unlikely(!__pyx_mstate_global->__pyx_tuple[2])) __PYX_ERR(0, 9, __pyx_L1_error)
+    __pyx_mstate_global->__pyx_tuple[2] = __Pyx_PyTuple_FromArray(__pyx_temp, 1); if (unlikely(!__pyx_mstate_global->__pyx_tuple[2])) __PYX_ERR(0, 10, __pyx_L1_error)
     __Pyx_GOTREF(__pyx_mstate_global->__pyx_tuple[2]);
   }
   __Pyx_GIVEREF(__pyx_mstate_global->__pyx_tuple[2]);
@@ -25150,38 +25420,38 @@ static int __Pyx_InitConstants(__pyx_mstatetype *__pyx_mstate) {
   int __pyx_clineno = 0;
   CYTHON_UNUSED_VAR(__pyx_mstate);
   {
-    const struct { const unsigned int length: 8; } str_length_index[] = {{6},{8},{1},{2},{15},{23},{25},{32},{20},{22},{1},{1},{37},{45},{22},{179},{8},{15},{7},{6},{2},{9},{14},{50},{39},{34},{30},{37},{5},{8},{8},{15},{20},{12},{9},{17},{8},{8},{12},{10},{8},{10},{8},{7},{14},{11},{10},{19},{14},{12},{10},{17},{13},{12},{12},{19},{8},{13},{3},{9},{15},{5},{3},{8},{18},{4},{14},{4},{3},{8},{7},{1},{18},{5},{5},{2},{5},{15},{5},{6},{9},{5},{5},{7},{6},{7},{24},{4},{1},{2},{5},{5},{8},{3},{3},{10},{7},{10},{9},{4},{7},{4},{4},{2},{5},{3},{3},{3},{5},{4},{3},{5},{1},{6},{8},{8},{10},{5},{4},{6},{11},{5},{11},{4},{4},{6},{9},{2},{1},{6},{6},{1},{6},{3},{1}};
-    const struct { const unsigned int length: 11; } bytes_length_index[] = {{1},{1079}};
+    const struct { const unsigned int length: 8; } str_length_index[] = {{6},{8},{1},{2},{15},{23},{25},{32},{20},{22},{1},{1},{37},{45},{22},{179},{8},{15},{7},{6},{2},{9},{14},{50},{39},{34},{30},{37},{5},{8},{8},{15},{20},{12},{9},{17},{8},{8},{12},{10},{8},{10},{8},{7},{14},{11},{10},{19},{14},{12},{10},{17},{13},{12},{12},{19},{8},{13},{3},{9},{15},{5},{3},{8},{18},{4},{14},{4},{3},{8},{7},{1},{18},{5},{5},{2},{5},{15},{8},{5},{6},{9},{5},{5},{7},{6},{7},{24},{4},{4},{1},{2},{10},{5},{5},{8},{3},{3},{10},{7},{10},{9},{4},{7},{4},{4},{2},{5},{3},{3},{3},{5},{4},{3},{5},{1},{6},{8},{8},{16},{18},{10},{5},{4},{6},{11},{5},{11},{4},{4},{6},{9},{2},{1},{6},{6},{1},{6},{3},{1}};
+    const struct { const unsigned int length: 11; } bytes_length_index[] = {{1},{1218}};
     #ifndef CYTHON_COMPRESS_STRINGS
       #define CYTHON_COMPRESS_STRINGS 90
     #endif
-    #if (CYTHON_COMPRESS_STRINGS) == 1 /* compression: zlib (1435 bytes) */
-static const char cstring[] = "x\332\265T\315s\323F\024\047\301M)\204!!\316G\201\266\233\020H\313\207\333\244))\014\323\016\t\241\223\316\224\306IK\231\024\020\253\325\312^,\357*\332\225\261\370\013|\324QG\035}\364\321G\037}\324QG\377\t\374\t}+\305IH\241\323\036\232X\322\333\335\367\361{\277\367\336\"\254\3207M$\314W\224\250\037J\367\320\375_h]x\301\023F_#a\243\373Dp\305*\276\360%\302\334B\026\363\264\342\311m\306\207\007Ry\314\242\3261e$\274\177<\177w\357P\363\207\03770\347B!,%\253p\244\004\362(\266n\013\356\004\250\236\201l\000\310-\336\300\016\263P]X\364\026\242M\027l\301\325\022Y\322q\227l\341)\017\363\245[\250\002\256\206\312\262\212]\n\241\020n2\211\036\013E\221\252\002\023\033\201\252\n\216`\317\242\0163\251\207\025\205h\032\037x\365\264\022G\333\233\333\267W\277_\315\320zT\363&\221\364M\342\000P*5i\246\317\034\005\336U\340RYB[6\n\204\2178\005\\\220\205\013z\307\rT\225r$\251\322\002Z\312r\306\212\tn\2009\343\225\245\003\232X\203j\353G\330\221\264\204-\313\000=J\204\343\3503\301e\t\233\304b\022\233\016\245\\\277+\204\311\\\262\034a\032\224W\030\247%7hr\001\351\331\330w\0242\014\217Z>\241\206\201,?\363\317\005\277\r\3516\030v\340\2240\316\224ap\277\356\006%\203\010\217\226\352`\307\260\347\341\000\331\2309yN\254\356\002\321\307\325\374:V\325\277i\370\031\036\275\306\216#\010\320\213rW\026V\270\364\236\323\274R\232\352\274Id\351\301\356\306\326\326\246\3430W2\271K\367}\312\t\325\355Z:\352\\\303\330\016\232\360<\204\262\031\217iS\355P\3330\016\250\205d!1M\376\221P\241\212)Z\327\033\226\266\201?\333\347D\177\341H\016\255\362$\264T\307\214g_a\371Nv\306q=\377\352\360\206\001<\033\244JIM\372\365|u\340E\213\2721r\311\347.#5\360\260\311\207z\r\245Y\320>\366}\354\014\335\016\353t(\221\254W\217m\320\246^@#\035B\221\307\240\037\312Gv\212J\235\013\223\272b\302\207\216\245\320C\330zeX\036\263\325\260\006\206\351\3336\214\202\343V1\2265\370\031\222\275\241X\006\2340Q:\264\225&\226T?\006\343\212r\311T`R\310\205Y\360\313LL?0\032\302!\304\001u\3202`4\t\230\220\032\021>WYT\013\376\201\235\354\245\241\3457""\023\255\273*\200B\303\220S *\033L\352y\302\263\035\\\221\266#\260\272\263\n\263\016Mw0\361\025\3123-\003`\302`)F\014xj\320O\216\315\230\005\327\014m\352\222\313\374\365\206:\270\356\260\375\243I\201+F\337/u\300\016e\307Di\311\205\213\200\352\253\206\347\3364\323pa\325\271\233\365\2760\031\340\005:\\ -\000\243\232+\334\314\306\363h\205\001nxK\270I$u\034M\005T\345`\024\263F\3278\244\253\257\271\374m\350a\203\262y\371+\017\017\366\256T\002\036\317\047J\303\310\310U\322\207f\202\220\276\013\303D\033p\323\371TB\214\346\257\311\251\233\311\315\315^9\275\262\226\254\375\334\237O\013+\235\205\316\243\356Bw\253\367[\177\246\357%\345\235\264p)\232\037\024\246\303rZ\230\213F\322\302L\210\263\327\333\211S\037\235mM\266\346\323O\316\246g\306[\233\341t\210\303\375t|\",\204\033\241\214\276\214\347\323\361\013\255\327!\211&\323\211\251p%\334\201\343\342gQ9\235\236\r=\330\314\344\311\271\350t\264\374a\205\301\207O\216\274kd\023\032\331\304\347\021>t\371\316\356\340\304\362$N/\274\030\202M1|\220\216O\206\223\341\325\260\014\276\247\242\237\342\325\330k_\352,k%\031.\300\371\204f\343\304\352\"\030\000\310\001\010_\307S\361\303\366hr\343\0360\271\321\335\357\215\364\246{f\177D\233(\310\245\234\241\320\232\213\020\241\030\355\306\205x=\271~\247cvO\350\244\343s\321XD\342\271\366l\347tg\255{\2757\332[\354\221~\261\277\323W\311\356\223\344\311^\262\367<y\3762yYM\252\354?\253_h\005\321h4\237N\\\216\226O\256\246\302\273\321z\364\252}\272}\267\263\336\001\270\332\267\031\217\305f\273\320^o\303\306t\270\027\311x1&\020\356\343\216\354.\365fz^\377J\362\373\323\344\351\263\344\331\213\344\205\231\2304\241,a\265\244\346\344\315`\352\"|\n5\203\000k\321B\364@;\036\321\374\335\200p\370P\030\214\027\303\207\000\347Z\344\305\223\307\372H\233\016\353\233\271\271\320jd\335\221\225\367\235\325`<\243p\366=MyP\354\331PE\337FV|5\336m\237\351\234\353\256t\313\272\021WA\361j\3644\336k{\035h5\335R\305\205\370Z,\333_uV:\177\002\253\327\373\243\375\305\276\231l\227\363\256,^\216\356\304\027\343\345A\361\213h\377""\337*\277\035;u~\3628.M\250\027\317@\273M\2657 \366\305\316w\335\321\356b\327\354\215A\377\024\372\353}\226\374\001%\264\023[\327op\"\333\363\255r\213\350)L\377\037\261\n<\024\316\265\226\377\002\357\360\003&";
-    PyObject *data = __Pyx_DecompressString(cstring, 1435, 1);
+    #if (CYTHON_COMPRESS_STRINGS) == 1 /* compression: zlib (1552 bytes) */
+static const char cstring[] = "x\332\265T\315s\323F\024\207\304M)\204\301I\234\217\362\321*N \245\200\247I\003)\035\006&\t\241\r3m\343\004R&\005\304JZ\331\233\310\273\212vel\246\177\200\217:\352\250\243\216:\372\350\243\217:\352\350?\201?\241o\24581)t\332C\023Kz\273\373>~\357\367\336[\005\t\345\273\206\302\264}\254\213\207\245\037\225\007\277\340\032s\232\273\004\277U\230\251<\320\031\025\244\3422\227+\210\032\212A\034\251xz\233\320\376\001\027\0161\2601\240\2540\347\037\317?\334;\326|\370h\035Q\312\204\2028\047\025\252\010\2468\030\031w\030\265\232J-\005Y\007\220\233\264\216,b(5f\340\333\nn\330`\013\256\026\364\005\031w\301d\216p\020]\270\255T\300U_\231W\221\215!\224\202\032\204+\2772\201\025Q\005&\326\233\242\312\250\002{\006\266\210\206\035$0D\223\370\300\253#\225\250\262\265\261ug\371\207\345\024\255\203%o\\\341\256\246[\000\024sI\232\346\022K\200w\321\2641/)\233\246\322d\256B1\340\202,l\320\0334\020UL\025\216\205\024\224\2054g$\010\243*\230\023ZY8\242\211\324\261\264~\202,\216K\3100T\320\303:\263,y\306(/!M7\010G\232\2051\225\357\212Nx&\031\026\323TL+\204\342\222\335lP\006\351\231\310\265\204\242\252\0166\\\035\253\252b\270\251\177\312\350\035H\267N\220\005\247:\241D\250*ukv\263\244\352\314\301\245\032\330\021\3448\250\251\230\210XYN\244f\003\321\203jn\r\211\352\3374\334\024\217\\#\313b:\320\253d\256\014$P\351#\247Y\245$\325Y\223\360\322\352\316\372\346\346\206e\021\233\023\276\203\017]Lu,\333\265t\322\271\252\272\325l\300\363\030\312\246\376\212\033b\033\233\252zD-$\013\211I\362O\204\n\026D\340\232\3340\244\r\374\231.\325\345\027\216x\337*KBJ5Dh\372e\206k\245g\024\325\262\257\014\257\252\300\263\252W\261~\300\335Z\266:\362\"E\331\030\231\344R\233\350\007\340a\203\366\365\352B\262 }\034\272\310\352\273\355\327\351X\322\323^\035\330\300\r\271\200F:\206\302\007\240\037\313\047v\002s\231\013\341\262b\314\205\216\305\320C\310\330W\r\207\230\242_\003UsM\023F\301\262\253\010\361\003\370\251\234\274\303\2107\251NX\351\330\226k\210c\371\250\204\nL9\021M\rC.\304\200_j\242\271M\265\316,]\267@\035\264T""\030M\035L\364\003\235\271T\244Q\r\370\007v\322\227\204\226\335L\3304U\351\032\327l\321\204\202\303\260c ,\035P\3548\3141-T\341\246\305\220\270\267\0143\017\315w4\371\025LS-\025\340\302\200\t\242\253\360\034@_Yf\225\271\016!\006\000\2019\3440Dp\371\340\206l\004\236\275\336a\013\325,rx2?p\361\310[\247\006\031A3 ]H\311\206\353\001\313\013\210f\276%\377p\215\325\250\235N\004\323\010d\001$\331@e\023\214\016lf\2476\216\203+\004\262\2007\207\373\205c\313\222\004\035\241\201\220\206*1\366\327P@\350\276lG\034\215p: \022)\267\345\365\230\275U9\244\251vf\222\006\203\0106\027\014\036\307\325\205\004\232\026Ep\027\232\020@\2716\014!\256\303\r\351b\016(\032\277\305gn\305\2676:\345\344\352J\274\362\264;\233\\\275\027\241$\267\024\025\243\047\355b{\263\363\254;\325u\342\362v\222\273\354\317\366r\223^9\311\315\370g\223\334\224\207\216^W\374\305$W\360VS\225\367\3713\237\235o\215\265f\223/\316\047\347F[\033\336\244\207\274\303dt\302[\361\347\374m\377\317p),\047\243\227\342K\305\240\030\254&\371k\376np7\034\216o=l\033\235\353\035\047\336|\023\277A\275\301}\2753\331\321\342\237\325X}\003\226\255\303$\0171{\360z\024\026\303\325d4\357\345\274u\217\373\337\004\263\362\374\255\247\373cI~\302[\362\266!t\341\232_N&\247=\0076Syl\306\037\006\314\237T\350}\372\344\304\273$!/\363\317\177\345\243c\227\037\354\366N-\301Xx\213R\266>\212\333\361\306\345\261\244rt\314\033\363\346\2742\304\232\360\177\n\226\003\047\274\034-J%\356\025\341</\013qj5\016\006\000\272\007\302M\377{\337\000z\237\206Z4\034-F\253\321s\250\346j\222\"X\362\236\371\343\022\354\224g\370E\1775E(\255\346!Z\301\337\tr\301Z\260\037\rE\263}\375r\226\304\350\214?\342\353\301L8\rNW\3327:C\235\371\216\336-t\267\273\"\336\331\215w\367\342\275W\361+(_5\256\222\377\254~\251\325\364\207\374\331\264\270\247W\023\336}\177\315\337\017\207\303\373\321Z\004h\245o-\030\t\2640\027\256\205\2601\351\355\371<\230\017t\010\367y\304\333\013\235\251\216\323\275\032?\177\021\277x\031\277|\035\277\326b\r\307\230\304\344 >\260\262>\321d}\276\204r\246\355""\t\\H\307g%\225\337B8t,\364F\013\336c\200s\335w\202\261\201\026\223\246\375\322\247n.\265\352i\343\244\225\377`\325\033M)\234\226\263\360\361\272O{\"-\333\\\260\023\236\213.\264\227\332e\331\243\313\2408\347\277\010\366B\047\202.\224\335V(\006\327\003\036\336\214\226\242?\200\325\033\335\241\356|W\213\267\312Y\303\026\256\370\367\202\361`\261W\370\332?\374\267\312\357G\316\\\034\033\304%\tu\202)\350\274\211p\035b\217Gw\333C\355\371\266\326\031\351h\335\\w\255K\342\337\241\204fl\312\372\365Ne{\261Un\351r\370\223\377G\254\002\017\271\013\255\305\277\000\312\233S\332";
+    PyObject *data = __Pyx_DecompressString(cstring, 1552, 1);
     #define __Pyx_DecompressString_LZSS_UNUSED
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #elif (CYTHON_COMPRESS_STRINGS) > 0 && (CYTHON_COMPRESS_STRINGS) <= 90 /* compression: lzss (1859 bytes) */
-static const char cstring[] = "\377 at 0x o\377bject>.:\377 <Memory\377View of \377<contigu\377ous and gdir%\001\007\rin\021\005\177strided\"\010o or \004\031><(\t\376A\006>?Canno\377t assign\377 to read\177-only m\240\002\375v\242\000Invali\377d mode, \347exp\305\000|\000\047c\047\376t\001\047fortra\237n\047, gH\000%\005s\357hape\222\000 ax\377is Note \373th\207 Cytho\373n \021\000delib\237eratek\000\320\001c\367ter!\001n PE\337P-484\212\"re\376\264!s subcl\366\246\000es\261!buil\373ti\260\000ypes.\377 If you \223ne\224 \303\000p\316\000%\tt\177hen set\200\000\367e \047\357\002atio\377n_typing\355\047\355$iv\242\000o F\377alse.add}_\231 ecoll\266@\376+\000s.abcdi\177sableen\002\001\357gcis\004\003dlo\377b_engine\377.pyxno d\377efault _\377_reduce_\357_ du[\002non\275-\300@vial\033\000c\377init__nu\377mpy._cor\367e.m5\000iarr\177ay fail\316\003\347imp\346 \033\tuma\313th\021\016u\225\002\310Aal\327loc\334  E\003da\207ta.\013\020\244C\366a\323cs\377.ASCIIEl\377lipsisSe\277quence\253\204\001.\276\260\204\007__Pyx\001\000D\377ict_Next\237Ref__\324$\352\000_\355_\251B__\001\005get/item\r\001d0\001\027\000\317func\035\001\030\000st\360\205`)\001\341\0033\001main\336\003\002odulM\002na\315m\002\003ewT\001\345 _c?hecksuT\000\n\001\340?\004\025\001\327@\360 \037\001unp\267ick?\000En \005vyt\300A\230\001qualO\005\304\240E\251Fc\247\204\002\277\001\274Dex\004\314\001\306`_\203\005\322`\262\006\003\006.\007wtes\331@_is\325A\347out\234`\301`adj\277_drift\232E_\377bufferal\277phaask\000\000_\377sizeasyn\317cio.\222`6\003sb\367ase\000\001_int\377ensitybe\276\311\000idbid.\002b\377uy_volcc\357line#\000_tr\373ac0\000ckcou;ntq\002dtd\232!\000\002|\227\001\224\210\003empty\346@\177odeenum\224\206\002\377errorfla\377gsfloat6\3174for\362`\353\206\004ge\265n\272\206\002_\244\000th\334@c\373_t\347 shalf\377iidindex\354\357A\244\000em\314\001lamwliq\240\205\007mem\334\207\001\375m\271\000impact\276\006\001price\347\207\001n\374H\003\361Andimnp~\236\205\002obiobj\310 \365p\262 y2\000kpop>/\002rregi\265\000\003\000\377st""ersell\216\207!set\204\206\004\216\210\002\324!s\311p\343\210\001\000\003_\351\205\001\373`rt\362\000\002_z\002=\000psto\236\001\000ruct\321\001\213Bt\373su\312`ackup\377datevval\367ues\354 xO\320\000\377+\320+E\300Q\330\034\3777\3207J\310!\330\004\3772\260\"\260F\270\"\270\377I\300T\310\026\310r\320\377QR\330\004\032\230!\340\377\004\025\220Q\330\004\030\230\277\001\330\004\026\220a\000\002\360\377\020\000\005\n\210\021\210!\377\330\t\n\330\010\014\210E\377\220\025\220a\220q\330\014\377\020\220\004\220C\220s\230\377(\240!\330\014\017\210w\377\220c\230\021\330\020\023\220\3672\220R\034\000\024\035\230Q\237\330\025\027\220r\022\000\007\002\021_\030\230\003\2301\007\027\340\"\026\351\340T\007\226\001\020\226\001\020\036\2303a\330K\005\t\n\340\020\001\013\230\r\357r\220\022\220\204\000\024\220A\377\330\014\021\220\021\220#\220\375Q\267\000\023\230G\2404\240\337r\250\032\2601\311\001s\220E\"\035\000\020\212!\330\000\002\t\022.\000\376\335\000\340\014\022\220/\240\023\177\240D\250\002\320*:\307 \377C\270q\300\001\300\025\300\327b\310\001\212!t\204 Q\330\364\247\001&\001$\231 \024\230S\240\377\004\240B\320&6\260b\375\270\025\014\330\014\030\230\006\230\377c\240\030\250\027\260\003\260\3777\270&\300\002\300$\300\377c\310\024\310R\310t\320\377SV\320VZ\320Z]\377\320]`\320`h\320h\371i\000,\232Ay\230\002\230!\337\330\020\033\2301\000\013\330\014\377\023\2209\230B\230j\250\377\003\2509\260B\260a\340\376\206\002b\240\006\240b\250\004\367\250B\250\016\000\025\220Z\230\337s\240$\240c\233\000\007\260\377s\270\047\300\026\300r\310\377\034\320UX\320X\\\320\377\\^\320^b\320be\377\320ei\320ik\320k5l\207cb\301`\020\031\217`^\000\2377\230\"\230AU\001\230 \022\273\220*l\000a\330\014\002\004\340\357\014\024\220D\232\000%\230r\303\240\021\275h7\001\253eB\002\017\210iv\324b\332B\014\002\t\340\014\250\204\001\363\014\027\202\204\020\346D\027\220t\230\3773\230d\240#\240S\250\277\010\260\013\2702\270\231@\023\377\2204\220s\230#\230X\377\240Z\250r\260\021\330\024\376\317a\024\"\240%\240s\250""\337)\2602\260[\202@&\310\377\002\310$\310b\320PQ\375\330\314\204\002\024\033\2306\240\022\377\2401\340\024\037\230q\330>\006$\360\006\000\r\021\241\205\t\315!wr\240\026\354`\023\250Cy\000\377\022\2605\270\002\270$\270\367b\300\006\275`\004\310B\310wi\320W\357@f\320f\353A}\340\337\014\r\210Q\210c\202\206\001\303\330\014\000\010\000\023\000)P\005h\230?a\330\004\013\2101";
-    PyObject *data = __Pyx_DecompressString_LZSS(cstring, 1859, 2588);
+    #elif (CYTHON_COMPRESS_STRINGS) > 0 && (CYTHON_COMPRESS_STRINGS) <= 90 /* compression: lzss (2012 bytes) */
+static const char cstring[] = "\377 at 0x o\377bject>.:\377 <Memory\377View of \377<contigu\377ous and gdir%\001\007\rin\021\005\177strided\"\010o or \004\031><(\t\376A\006>?Canno\377t assign\377 to read\177-only m\240\002\375v\242\000Invali\377d mode, \347exp\305\000|\000\047c\047\376t\001\047fortra\237n\047, gH\000%\005s\357hape\222\000 ax\377is Note \373th\207 Cytho\373n \021\000delib\237eratek\000\320\001c\367ter!\001n PE\337P-484\212\"re\376\264!s subcl\366\246\000es\261!buil\373ti\260\000ypes.\377 If you \223ne\224 \303\000p\316\000%\tt\177hen set\200\000\367e \047\357\002atio\377n_typing\355\047\355$iv\242\000o F\377alse.add}_\231 ecoll\266@\376+\000s.abcdi\177sableen\002\001\357gcis\004\003dlo\377b_engine\377.pyxno d\377efault _\377_reduce_\357_ du[\002non\275-\300@vial\033\000c\377init__nu\377mpy._cor\367e.m5\000iarr\177ay fail\316\003\347imp\346 \033\tuma\313th\021\016u\225\002\310Aal\327loc\334  E\003da\207ta.\013\020\244C\366a\323cs\377.ASCIIEl\377lipsisSe\277quence\253\204\001.\276\260\204\007__Pyx\001\000D\377ict_Next\237Ref__\324$\352\000_\355_\251B__\001\005get/item\r\001d0\001\027\000\317func\035\001\030\000st\360\205`)\001\341\0033\001main\336\003\002odulM\002na\315m\002\003ewT\001\345 _c?hecksuT\000\n\001\340?\004\025\001\327@\360 \037\001unp\267ick?\000En \005vyt\300A\230\001qualO\005\304\240E\251Fc\247\204\002\277\001\274Dex\004\314\001\306`_\203\005\322`\262\006\003\006.\007wtes\331@_is\325A\347out\234`\301`adj\277_drift\232E_\377bufferal\277phaask\000\000_\377sizeasyn\317cio.\222`6\003sb\367ase\000\001_int\377ensitybe\276\311\000idbid.\002b\377uy_volcc\357line#\000_tr\373ac0\000ckcou;ntq\002dtd\232!\000\002\274\227\001\224\210\003eff_[\001e\357mpty\356@ode\357enum\234\206\002err\377orflagsf\377loat64fo\271r\372`\363\206\004gen\302\206\002_v\254\000th\344@c_t\357 \377shalfhou\357riid\307@ses\377sioninde\331x\205a\272\000em\342\001la\357mliq\266\205\007mem\372\362\207\001m\317\000impac}t\006\001price\375\207\001\371nV\003\207andimn\375p\264\205\002obiobj\352\336 p\310 y2\000k""po}p/\002rregi\303\000\376\003\000stersel\371l\235!\207\004_end_|\240\001\010\005start\013\0041t\274\206\004\306\210\002\214Asp\233\211\001\000\003\301_\241\206\001)\002-\003\234\002_\000ps{to\001\000ruct\201!\276\303Btsuun\221\001u\377pdatevva\357lues\244@xO\320\377\000+\320+E\300Q\330\377\0347\3207J\310!\330\377\0346\260a\330\0042\260\377\"\260F\270\"\270I\300\377T\310\026\310r\320QR\377\330\004\032\230!\340\004\025\377\220Q\330\004\030\230\001\330\347\004\026\220%\000\000\002\033\2301\337\330\004\024\220A\036\002\360\020\377\000\005\n\210\021\210!\330\377\t\n\330\010\014\210E\220\377\025\220a\220q\330\014\023\377\2207\230#\230R\230|\377\2502\250Q\330\014\017\320\377\017\"\240\"\240A\330\020\377\035\230V\2405\250\003\320\377+>\270d\300%\300r\177\320I`\320`a\340\014\t\377c\300\025\300b\320H_\367\320_`7\000\210q\330\020\372q\000\340\002\000?\250\"\250A\377\330\014\020\220\004\220C\220\337s\230(\240!\034\001w\220\377c\230\021\330\020\023\2202\373\220Rx\000\024\035\230Q\330\317\025\027\220r\022\000\007\002\021\030\323\230\003\261\000\010\026\340\000\027\014\017\351\210W\004\201!\020\201!\020\036\2303a\330K\005\t\n\340\020\001\013:\000\257t\2201\330.\000l\243\022r\363\220\022\033\001\307!\014\021\220\021\357\220#\220Q\307\000\023\230G\377\2404\240r\250\032\2601.\371\001s\220\"\350 \020\205A\212\000\362\002\t\022.\000\355\000\340\014\022\220\337)\2303\230d\334 J\250\377b\260\003\2601\260A\260\271U\313@\247 \017\210t\223 T\373\230\022\374\001\026\220d\230\"\321\230\200@\311@2\001$\265 \024\230\377S\240\004\240B\240j\260\263\002\260\310\",\001Q\330\345\002\014\377\030\230\006\230c\240\030\250\375\027R\0007\270&\300\002\300\377$\300c\310\024\310R\310\377t\320SV\320VZ\320\357Z]\320]\274@h\320h\363i\330\000,\330 y\230\002\230\345!\330B\330\000\013\273`9\230B\377\230j\250\003\2509\260B\367\260a\340\206\002b\240\006\240\277b\250\004\250B\250\016\000\025\377\220Z\230s\240$\240c\376\233\000\007\260s\270\047\300\026\377\300r\310\034\320UX\320\377X\\\320\\^\320^b\377\320be\320ei""\320i\357k\320kl\242cb\230\001\207\330\020\031\252`\232\204\002\211 U\001\001\325\330\277 *l\000a\000\006\340\014\367\024\220D\232\000%\230r\240\341\021\330h7\001\306eB\002\017\210v\264\357b\365B\014\002\t\340\014\256\205\001\014q\027\210\205\001\241\204\014\361D\027\220t\262B\377#\240S\250\010\260\013\270\3732\270\365 \023\2204\220s\377\230#\230X\240Z\250r\357\260\021\330\024\352a\024\"\240\377%\240s\250)\2602\260\375[\202@&\310\002\310$\310\337b\320PQ\330\347\204\002\024\033\377\2306\240\022\2401\340\024\357\037\230q\330\006$\360\006\000s\r\021\274\205\t\315!r\240\026\367`\367\023\250Cy\000\022\2605\270\377\002\270$\270b\300\006\300\377b\310\004\310B\310i\320]W\357@f\320f\353A\340\337\014\337\r\210Q\210c\371\206\001\330\014\360\000\010\000\023\000)P\005h\230a\330\017\004\013\2101";
+    PyObject *data = __Pyx_DecompressString_LZSS(cstring, 2012, 2783);
     #define __Pyx_DecompressString_UNUSED
     if (unlikely(!data)) __PYX_ERR(0, 1, __pyx_L1_error)
     const char* const bytes = __Pyx_PyBytes_AsString(data);
     #if !CYTHON_ASSUME_SAFE_MACROS
     if (likely(bytes)); else { Py_DECREF(data); __PYX_ERR(0, 1, __pyx_L1_error) }
     #endif
-    #else /* compression: none (2588 bytes) */
-static const char bytes[] = " at 0x object>.: <MemoryView of <contiguous and direct><contiguous and indirect><strided and direct or indirect><strided and direct><strided and indirect>>?Cannot assign to read-only memoryviewInvalid mode, expected \047c\047 or \047fortran\047, got Invalid shape in axis Note that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the \047annotation_typing\047 directive to False.add_notecollections.abcdisableenablegcisenabledlob_engine.pyxno default __reduce__ due to non-trivial __cinit__numpy._core.multiarray failed to importnumpy._core.umath failed to importunable to allocate array data.unable to allocate shape and strides.ASCIIEllipsisSequenceView.MemoryView__Pyx_PyDict_NextRef__annotate____class____class_getitem____dict____func____getstate____import____main____module____name____new____pyx_checksum__pyx_state__pyx_type__pyx_unpickle_Enum__pyx_vtable____qualname____reduce____reduce_cython____reduce_ex____set_name____setstate____setstate_cython____test___is_coroutineabcadj_driftallocate_bufferalphaaskask_sizeasyncio.coroutinesbasebase_intensitybetabidbid_sizebuy_volccline_in_tracebackcountdriftdtdtypedtype_is_objectemptyencodeenumerateerrorflagsfloat64formatfortrangenerate_synthetic_tickshalfiidindexitemsitemsizelamliqlob_enginememviewmid_impactmid_pricemoden_ticksnamendimnpnumpyobiobjoutp_buypackpoppricerregimeregistersell_volsetdefaultshapesizespreadspread_multstartstart_pricestepstopstructtick_sizetsuunpackupdatevvaluesvolxO\320\000+\320+E\300Q\330\0347\3207J\310!\330\0042\260\"\260F\270\"\270I\300T\310\026\310r\320QR\330\004\032\230!\340\004\025\220Q\330\004\030\230\001\330\004\026\220a\330\004\026\220a\360\020\000\005\n\210\021\210!\330\t\n\330\010\014\210E\220\025\220a\220q\330\014\020\220\004\220C\220s\230(\240!\330\014\017\210w\220c\230\021\330\020\023\2202\220R\220q\330\024\035\230Q\330\025\027\220r\230\021\330\024\035\230Q\330\021\030\230\003\2301\330\020\023\2202\220R\220q\330""\024\035\230Q\330\025\027\220r\230\021\330\024\035\230Q\340\020\023\2202\220R\220q\330\024\035\230Q\330\025\027\220r\230\021\330\024\035\230Q\340\014\017\210w\220c\230\021\330\020\030\230\001\330\020\026\220a\330\020\036\230a\330\021\030\230\003\2301\330\020\030\230\001\330\020\026\220a\330\020\036\230a\340\020\030\230\001\330\020\026\220a\330\020\036\230a\340\014\020\220\004\220C\220s\230(\240!\330\014\017\210r\220\022\2201\330\020\024\220A\330\014\021\220\021\220#\220Q\220c\230\023\230G\2404\240r\250\032\2601\330\014\017\210s\220\"\220A\330\020\025\220Q\330\014\017\210s\220\"\220A\330\020\025\220Q\330\014\022\220#\220R\220q\340\014\022\220/\240\023\240D\250\002\320*:\270\"\270C\270q\300\001\300\025\300b\310\001\330\014\017\210t\2202\220Q\330\020\026\220a\340\014\022\220$\220c\230\024\230S\240\004\240B\320&6\260b\270\001\330\014\017\210t\2202\220Q\330\020\026\220a\330\014\030\230\006\230c\240\030\250\027\260\003\2607\270&\300\002\300$\300c\310\024\310R\310t\320SV\320VZ\320Z]\320]`\320`h\320hi\330\014\030\230\006\230c\240\030\250\027\260\003\2607\270&\300\002\300$\300c\310\024\310R\310t\320SV\320VZ\320Z]\320]`\320`h\320hi\330\014\017\210y\230\002\230!\330\020\033\2301\330\014\017\210y\230\002\230!\330\020\033\2301\330\014\023\2209\230B\230j\250\003\2509\260B\260a\340\014\030\230\006\230b\240\006\240b\250\004\250B\250a\340\014\025\220Z\230s\240$\240c\250\027\260\007\260s\270\047\300\026\300r\310\034\320UX\320X\\\320\\^\320^b\320be\320ei\320ik\320kl\330\014\017\210w\220b\230\001\330\020\031\230\021\330\014\023\2207\230\"\230A\340\014\030\230\001\330\014\022\220*\230B\230a\330\014\022\220*\230B\230a\340\014\024\220D\230\002\230%\230r\240\021\330\014\017\210w\220c\230\021\330\020\031\230\021\330\021\030\230\003\2301\330\020\031\230\021\330\014\017\210v\220R\220q\330\020\030\230\001\330\014\017\210v\220R\220q\330\020\030\230\001\340\014\026\220a\330\014\027\220q\330\014\020\220\004\220C\220s\230(\240!\330\014\017\210r\220\022\2201\330\020\027\220t\2303\230d\240#\240S""\250\010\260\013\2702\270Q\330\020\023\2204\220s\230#\230X\240Z\250r\260\021\330\024\036\230a\330\024\"\240%\240s\250)\2602\260[\300\002\300&\310\002\310$\310b\320PQ\330\024\035\230Q\330\024\033\2306\240\022\2401\340\024\037\230q\330\024\"\240%\240s\250)\2602\260[\300\002\300&\310\002\310$\310b\320PQ\330\024\035\230Q\330\024\033\2306\240\022\2401\360\006\000\r\021\220\004\220C\220s\230(\240!\330\014\025\220Z\230r\240\026\240r\250\023\250C\250r\260\022\2605\270\002\270$\270b\300\006\300b\310\004\310B\310i\320WZ\320Zf\320fh\320hi\340\014\017\210v\220R\220q\330\020\030\230\001\340\014\r\210Q\210c\220\025\220a\330\014\r\210Q\210c\220\025\220a\330\014\r\210Q\210c\220\025\220a\330\014\r\210Q\210c\220\025\220a\330\014\r\210Q\210c\220\025\220a\330\014\r\210Q\210c\220\025\220a\330\014\r\210Q\210c\220\025\220a\330\014\r\210Q\210c\220\025\220a\330\014\r\210Q\210c\220\025\220h\230a\330\004\013\2101";
+    #else /* compression: none (2783 bytes) */
+static const char bytes[] = " at 0x object>.: <MemoryView of <contiguous and direct><contiguous and indirect><strided and direct or indirect><strided and direct><strided and indirect>>?Cannot assign to read-only memoryviewInvalid mode, expected \047c\047 or \047fortran\047, got Invalid shape in axis Note that Cython is deliberately stricter than PEP-484 and rejects subclasses of builtin types. If you need to pass subclasses then set the \047annotation_typing\047 directive to False.add_notecollections.abcdisableenablegcisenabledlob_engine.pyxno default __reduce__ due to non-trivial __cinit__numpy._core.multiarray failed to importnumpy._core.umath failed to importunable to allocate array data.unable to allocate shape and strides.ASCIIEllipsisSequenceView.MemoryView__Pyx_PyDict_NextRef__annotate____class____class_getitem____dict____func____getstate____import____main____module____name____new____pyx_checksum__pyx_state__pyx_type__pyx_unpickle_Enum__pyx_vtable____qualname____reduce____reduce_cython____reduce_ex____set_name____setstate____setstate_cython____test___is_coroutineabcadj_driftallocate_bufferalphaaskask_sizeasyncio.coroutinesbasebase_intensitybetabidbid_sizebuy_volccline_in_tracebackcountdriftdtdtypedtype_is_objecteff_baseemptyencodeenumerateerrorflagsfloat64formatfortrangenerate_synthetic_tickshalfhouriidin_sessionindexitemsitemsizelamliqlob_enginememviewmid_impactmid_pricemoden_ticksnamendimnpnumpyobiobjoutp_buypackpoppricerregimeregistersell_volsession_end_hoursession_start_hoursetdefaultshapesizespreadspread_multstartstart_pricestepstopstructtick_sizetsuunpackupdatevvaluesvolxO\320\000+\320+E\300Q\330\0347\3207J\310!\330\0346\260a\330\0042\260\"\260F\270\"\270I\300T\310\026\310r\320QR\330\004\032\230!\340\004\025\220Q\330\004\030\230\001\330\004\026\220a\330\004\026\220a\330\004\033\2301\330\004\024\220A\330\004\032\230!\360\020\000\005\n\210\021\210!\330\t\n\330\010\014\210E\220\025\220a\220q\330\014\023\2207\230#\230R\230|\2502\250Q\330\014\017\320\017\"\240\"\240A\330\020\035\230V""\2405\250\003\320+>\270d\300%\300r\320I`\320`a\340\020\035\230V\2405\250\003\320+>\270c\300\025\300b\320H_\320_`\330\014\017\210q\330\020\033\2301\340\020\033\230?\250\"\250A\330\014\020\220\004\220C\220s\230(\240!\330\014\017\210w\220c\230\021\330\020\023\2202\220R\220q\330\024\035\230Q\330\025\027\220r\230\021\330\024\035\230Q\330\021\030\230\003\2301\330\020\023\2202\220R\220q\330\024\035\230Q\330\025\027\220r\230\021\330\024\035\230Q\340\020\023\2202\220R\220q\330\024\035\230Q\330\025\027\220r\230\021\330\024\035\230Q\340\014\017\210w\220c\230\021\330\020\030\230\001\330\020\026\220a\330\020\036\230a\330\021\030\230\003\2301\330\020\030\230\001\330\020\026\220a\330\020\036\230a\340\020\030\230\001\330\020\026\220a\330\020\036\230a\340\014\017\210t\2201\330\020\036\230l\250\"\250A\330\014\020\220\004\220C\220s\230(\240!\330\014\017\210r\220\022\2201\330\020\024\220A\330\014\021\220\021\220#\220Q\220c\230\023\230G\2404\240r\250\032\2601\330\014\017\210s\220\"\220A\330\020\025\220Q\330\014\017\210s\220\"\220A\330\020\025\220Q\330\014\022\220#\220R\220q\340\014\022\220)\2303\230d\240\"\240J\250b\260\003\2601\260A\260U\270\"\270A\330\014\017\210t\2202\220T\230\022\2301\330\020\026\220d\230\"\230A\330\020\026\220a\340\014\022\220$\220c\230\024\230S\240\004\240B\240j\260\002\260!\330\014\017\210t\2202\220Q\330\020\026\220a\330\014\030\230\006\230c\240\030\250\027\260\003\2607\270&\300\002\300$\300c\310\024\310R\310t\320SV\320VZ\320Z]\320]`\320`h\320hi\330\014\030\230\006\230c\240\030\250\027\260\003\2607\270&\300\002\300$\300c\310\024\310R\310t\320SV\320VZ\320Z]\320]`\320`h\320hi\330\014\017\210y\230\002\230!\330\020\033\2301\330\014\017\210y\230\002\230!\330\020\033\2301\330\014\023\2209\230B\230j\250\003\2509\260B\260a\340\014\030\230\006\230b\240\006\240b\250\004\250B\250a\340\014\025\220Z\230s\240$\240c\250\027\260\007\260s\270\047\300\026\300r\310\034\320UX\320X\\\320\\^\320^b\320be\320ei\320ik\320kl\330\014\017\210w\220b\230\001\330\020\031\230\021\330\014\023""\2207\230\"\230A\340\014\030\230\001\330\014\022\220*\230B\230a\330\014\022\220*\230B\230a\340\014\024\220D\230\002\230%\230r\240\021\330\014\017\210w\220c\230\021\330\020\031\230\021\330\021\030\230\003\2301\330\020\031\230\021\330\014\017\210v\220R\220q\330\020\030\230\001\330\014\017\210v\220R\220q\330\020\030\230\001\340\014\026\220a\330\014\027\220q\330\014\020\220\004\220C\220s\230(\240!\330\014\017\210r\220\022\2201\330\020\027\220t\2303\230d\240#\240S\250\010\260\013\2702\270Q\330\020\023\2204\220s\230#\230X\240Z\250r\260\021\330\024\036\230a\330\024\"\240%\240s\250)\2602\260[\300\002\300&\310\002\310$\310b\320PQ\330\024\035\230Q\330\024\033\2306\240\022\2401\340\024\037\230q\330\024\"\240%\240s\250)\2602\260[\300\002\300&\310\002\310$\310b\320PQ\330\024\035\230Q\330\024\033\2306\240\022\2401\360\006\000\r\021\220\004\220C\220s\230(\240!\330\014\025\220Z\230r\240\026\240r\250\023\250C\250r\260\022\2605\270\002\270$\270b\300\006\300b\310\004\310B\310i\320WZ\320Zf\320fh\320hi\340\014\017\210v\220R\220q\330\020\030\230\001\340\014\r\210Q\210c\220\025\220a\330\014\r\210Q\210c\220\025\220a\330\014\r\210Q\210c\220\025\220a\330\014\r\210Q\210c\220\025\220a\330\014\r\210Q\210c\220\025\220a\330\014\r\210Q\210c\220\025\220a\330\014\r\210Q\210c\220\025\220a\330\014\r\210Q\210c\220\025\220a\330\014\r\210Q\210c\220\025\220h\230a\330\004\013\2101";
     PyObject *data = NULL;
     #define __Pyx_DecompressString_UNUSED
     #define __Pyx_DecompressString_LZSS_UNUSED
     #endif
     PyObject **stringtab = __pyx_mstate->__pyx_string_tab;
     Py_ssize_t pos = 0;
-    for (int i = 0; i < 135; i++) {
+    for (int i = 0; i < 140; i++) {
       Py_ssize_t bytes_length = str_length_index[i].length;
       PyObject *string = PyUnicode_DecodeUTF8(bytes + pos, bytes_length, NULL);
       if (likely(string) && i >= 28) PyUnicode_InternInPlace(&string);
@@ -25192,8 +25462,8 @@ static const char bytes[] = " at 0x object>.: <MemoryView of <contiguous and dir
       stringtab[i] = string;
       pos += bytes_length;
     }
-    for (int i = 135; i < 137; i++) {
-      Py_ssize_t bytes_length = bytes_length_index[i-135].length;
+    for (int i = 140; i < 142; i++) {
+      Py_ssize_t bytes_length = bytes_length_index[i-140].length;
       PyObject *string = PyBytes_FromStringAndSize(bytes + pos, bytes_length);
       stringtab[i] = string;
       pos += bytes_length;
@@ -25203,14 +25473,14 @@ static const char bytes[] = " at 0x object>.: <MemoryView of <contiguous and dir
       }
     }
     Py_XDECREF(data);
-    for (Py_ssize_t i = 0; i < 137; i++) {
+    for (Py_ssize_t i = 0; i < 142; i++) {
       if (unlikely(PyObject_Hash(stringtab[i]) == -1)) {
         __PYX_ERR(0, 1, __pyx_L1_error)
       }
     }
     #if CYTHON_IMMORTAL_CONSTANTS
     {
-      PyObject **table = stringtab + 135;
+      PyObject **table = stringtab + 140;
       for (Py_ssize_t i=0; i<2; ++i) {
         #if PY_VERSION_HEX >= 0x030F0000
         PyUnstable_SetImmortal(table[i]);
@@ -25273,7 +25543,7 @@ static const char bytes[] = " at 0x object>.: <MemoryView of <contiguous and dir
 namespace {
 #endif
 typedef struct {
-    unsigned int argcount : 3;
+    unsigned int argcount : 4;
     unsigned int num_posonly_args : 1;
     unsigned int num_kwonly_args : 1;
     unsigned int nlocals : 6;
@@ -25298,9 +25568,9 @@ static int __Pyx_CreateCodeObjects(__pyx_mstatetype *__pyx_mstate) {
   PyObject* tuple_dedup_map = PyDict_New();
   if (unlikely(!tuple_dedup_map)) return -1;
   {
-    const __Pyx_PyCode_New_function_description descr = {6, 0, 0, 34, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 7};
-    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_n_ticks, __pyx_mstate->__pyx_n_u_start_price, __pyx_mstate->__pyx_n_u_tick_size, __pyx_mstate->__pyx_n_u_base_intensity, __pyx_mstate->__pyx_n_u_alpha, __pyx_mstate->__pyx_n_u_beta, __pyx_mstate->__pyx_n_u_out, __pyx_mstate->__pyx_n_u_v, __pyx_mstate->__pyx_n_u_i, __pyx_mstate->__pyx_n_u_ts, __pyx_mstate->__pyx_n_u_price, __pyx_mstate->__pyx_n_u_regime, __pyx_mstate->__pyx_n_u_lam, __pyx_mstate->__pyx_n_u_dt, __pyx_mstate->__pyx_n_u_u, __pyx_mstate->__pyx_n_u_r, __pyx_mstate->__pyx_n_u_drift, __pyx_mstate->__pyx_n_u_vol, __pyx_mstate->__pyx_n_u_spread_mult, __pyx_mstate->__pyx_n_u_liq, __pyx_mstate->__pyx_n_u_bid, __pyx_mstate->__pyx_n_u_ask, __pyx_mstate->__pyx_n_u_half, __pyx_mstate->__pyx_n_u_spread, __pyx_mstate->__pyx_n_u_bid_size, __pyx_mstate->__pyx_n_u_ask_size, __pyx_mstate->__pyx_n_u_obi, __pyx_mstate->__pyx_n_u_p_buy, __pyx_mstate->__pyx_n_u_size, __pyx_mstate->__pyx_n_u_buy_vol, __pyx_mstate->__pyx_n_u_sell_vol, __pyx_mstate->__pyx_n_u_mid_impact, __pyx_mstate->__pyx_n_u_adj_drift, __pyx_mstate->__pyx_n_u_mid_price};
-    __pyx_mstate_global->__pyx_codeobj_tab[0] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_lob_engine_pyx, __pyx_mstate->__pyx_n_u_generate_synthetic_ticks, __pyx_mstate->__pyx_kp_b_iso88591_EQ_77J_2_F_IT_rQR_Q_a_a_E_aq_Cs, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[0])) goto bad;
+    const __Pyx_PyCode_New_function_description descr = {8, 0, 0, 39, (unsigned int)(CO_OPTIMIZED|CO_NEWLOCALS), 7};
+    PyObject* const varnames[] = {__pyx_mstate->__pyx_n_u_n_ticks, __pyx_mstate->__pyx_n_u_start_price, __pyx_mstate->__pyx_n_u_tick_size, __pyx_mstate->__pyx_n_u_base_intensity, __pyx_mstate->__pyx_n_u_alpha, __pyx_mstate->__pyx_n_u_beta, __pyx_mstate->__pyx_n_u_session_start_hour, __pyx_mstate->__pyx_n_u_session_end_hour, __pyx_mstate->__pyx_n_u_out, __pyx_mstate->__pyx_n_u_v, __pyx_mstate->__pyx_n_u_i, __pyx_mstate->__pyx_n_u_ts, __pyx_mstate->__pyx_n_u_price, __pyx_mstate->__pyx_n_u_regime, __pyx_mstate->__pyx_n_u_lam, __pyx_mstate->__pyx_n_u_eff_base, __pyx_mstate->__pyx_n_u_hour, __pyx_mstate->__pyx_n_u_in_session, __pyx_mstate->__pyx_n_u_dt, __pyx_mstate->__pyx_n_u_u, __pyx_mstate->__pyx_n_u_r, __pyx_mstate->__pyx_n_u_drift, __pyx_mstate->__pyx_n_u_vol, __pyx_mstate->__pyx_n_u_spread_mult, __pyx_mstate->__pyx_n_u_liq, __pyx_mstate->__pyx_n_u_bid, __pyx_mstate->__pyx_n_u_ask, __pyx_mstate->__pyx_n_u_half, __pyx_mstate->__pyx_n_u_spread, __pyx_mstate->__pyx_n_u_bid_size, __pyx_mstate->__pyx_n_u_ask_size, __pyx_mstate->__pyx_n_u_obi, __pyx_mstate->__pyx_n_u_p_buy, __pyx_mstate->__pyx_n_u_size, __pyx_mstate->__pyx_n_u_buy_vol, __pyx_mstate->__pyx_n_u_sell_vol, __pyx_mstate->__pyx_n_u_mid_impact, __pyx_mstate->__pyx_n_u_adj_drift, __pyx_mstate->__pyx_n_u_mid_price};
+    __pyx_mstate_global->__pyx_codeobj_tab[0] = __Pyx_PyCode_New(descr, varnames, __pyx_mstate->__pyx_kp_u_lob_engine_pyx, __pyx_mstate->__pyx_n_u_generate_synthetic_ticks, __pyx_mstate->__pyx_kp_b_iso88591_EQ_77J_6a_2_F_IT_rQR_Q_a_a_1_A, tuple_dedup_map); if (unlikely(!__pyx_mstate_global->__pyx_codeobj_tab[0])) goto bad;
   }
   Py_DECREF(tuple_dedup_map);
   return 0;
@@ -33260,192 +33530,6 @@ static CYTHON_INLINE long __Pyx_PyLong_As_long(PyObject *x) {
     }
 }
 
-/* PyObjectVectorcallMethodKwds (used by CIntToPy) */
-#if !CYTHON_VECTORCALL
-static PyObject *__Pyx_Object_VectorcallMethodKwds(PyObject *name, PyObject *const *args, size_t nargsf, PyObject *kwnames) {
-    PyObject *result;
-    PyObject *obj = PyObject_GetAttr(args[0], name);
-    if (unlikely(!obj))
-        return NULL;
-    result = __Pyx_Object_VectorcallKwds(obj, args+1, nargsf-1, kwnames);
-    Py_DECREF(obj);
-    return result;
-}
-#endif
-
-/* CIntToPy */
-static CYTHON_INLINE PyObject* __Pyx_PyLong_From_long(long value) {
-#ifdef __Pyx_HAS_GCC_DIAGNOSTIC
-#pragma GCC diagnostic push
-#pragma GCC diagnostic ignored "-Wconversion"
-#endif
-    const long neg_one = (long) -1, const_zero = (long) 0;
-#ifdef __Pyx_HAS_GCC_DIAGNOSTIC
-#pragma GCC diagnostic pop
-#endif
-    const int is_unsigned = neg_one > const_zero;
-    if (is_unsigned) {
-        if (sizeof(long) < sizeof(long)) {
-            return PyLong_FromLong((long) value);
-        } else if (sizeof(long) <= sizeof(unsigned long)) {
-            return PyLong_FromUnsignedLong((unsigned long) value);
-#if !CYTHON_COMPILING_IN_PYPY
-        } else if (sizeof(long) <= sizeof(unsigned PY_LONG_LONG)) {
-            return PyLong_FromUnsignedLongLong((unsigned PY_LONG_LONG) value);
-#endif
-        }
-    } else {
-        if (sizeof(long) <= sizeof(long)) {
-            return PyLong_FromLong((long) value);
-        } else if (sizeof(long) <= sizeof(PY_LONG_LONG)) {
-            return PyLong_FromLongLong((PY_LONG_LONG) value);
-        }
-    }
-    {
-        unsigned char *bytes = (unsigned char *)&value;
-#if !CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX >= 0x030d00A4
-        if (is_unsigned) {
-            return PyLong_FromUnsignedNativeBytes(bytes, sizeof(value), -1);
-        } else {
-            return PyLong_FromNativeBytes(bytes, sizeof(value), -1);
-        }
-#elif !CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX < 0x030d0000
-        int one = 1; int little = (int)*(unsigned char *)&one;
-        return _PyLong_FromByteArray(bytes, sizeof(long),
-                                     little, !is_unsigned);
-#else
-        int one = 1; int little = (int)*(unsigned char *)&one;
-        PyObject *result = NULL, *kwds = NULL;
-        PyObject *py_bytes = NULL, *order_str = NULL, *from_bytes_str = NULL;;
-        py_bytes = PyBytes_FromStringAndSize((char*)bytes, sizeof(long));
-        if (!py_bytes) goto limited_bad;
-        from_bytes_str = PyUnicode_FromStringAndSize("from_bytes", 10);
-        if (!from_bytes_str) goto limited_bad;
-        order_str = PyUnicode_FromString(little ? "little" : "big");
-        if (!order_str) goto limited_bad;
-        {
-            PyObject *args[] = { (PyObject*)&PyLong_Type, py_bytes, order_str, Py_True };
-            if (!is_unsigned) {
-                PyObject *signed_str = PyUnicode_FromStringAndSize("signed", 6);
-                if (!signed_str) goto limited_bad;
-#if CYTHON_VECTORCALL
-                kwds = PyTuple_Pack(1, signed_str);
-#else
-                {
-                    PyObject *keys[] = {signed_str};
-                    PyObject *values[] = {Py_True};
-                    kwds = __Pyx_MakeKwargDict(keys, values, 1);
-                }
-#endif
-                Py_DECREF(signed_str);
-                if (unlikely(!kwds)) goto limited_bad;
-            }
-            result = __Pyx_Object_VectorcallMethodKwds(from_bytes_str, args, 3 | __Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET, kwds);
-        }
-        limited_bad:
-        Py_XDECREF(kwds);
-        Py_XDECREF(order_str);
-        Py_XDECREF(py_bytes);
-        Py_XDECREF(from_bytes_str);
-        return result;
-#endif
-    }
-}
-
-/* PyObjectCallMethod1 (used by UpdateUnpickledDict) */
-static CYTHON_INLINE PyObject* __Pyx_PyObject_CallMethod1(PyObject* obj, PyObject* method_name, PyObject* arg) {
-#if CYTHON_VECTORCALL && (__PYX_LIMITED_VERSION_HEX >= 0x030C0000 || !CYTHON_COMPILING_IN_LIMITED_API)
-    PyObject *args[2] = {obj, arg};
-    return PyObject_VectorcallMethod(method_name, args, 2 | PY_VECTORCALL_ARGUMENTS_OFFSET, NULL);
-#elif CYTHON_COMPILING_IN_LIMITED_API
-    return PyObject_CallMethodObjArgs(obj, method_name, arg, NULL);
-#else
-    return PyObject_CallMethodOneArg(obj, method_name, arg);
-#endif
-}
-
-/* UpdateUnpickledDict */
-static int __Pyx__UpdateUnpickledDict(PyObject *obj, PyObject *state, Py_ssize_t index) {
-    PyObject *state_dict = __Pyx_PySequence_ITEM(state, index);
-    if (unlikely(!state_dict)) {
-        return -1;
-    }
-    int non_empty = PyObject_IsTrue(state_dict);
-    if (non_empty == 0) {
-        Py_DECREF(state_dict);
-        return 0;
-    } else if (unlikely(non_empty == -1)) {
-        return -1;
-    }
-    PyObject *dict;
-    #if CYTHON_COMPILING_IN_LIMITED_API && __PYX_LIMITED_VERSION_HEX < 0x030A0000
-    dict = PyObject_GetAttrString(obj, "__dict__");
-    #else
-    dict = PyObject_GenericGetDict(obj, NULL);
-    #endif
-    if (unlikely(!dict)) {
-        Py_DECREF(state_dict);
-        return -1;
-    }
-    int result;
-    if (likely(PyDict_CheckExact(dict))) {
-        result = PyDict_Update(dict, state_dict);
-    } else {
-        PyObject *obj_result = __Pyx_PyObject_CallMethod1(dict, __pyx_mstate_global->__pyx_n_u_update, state_dict);
-        if (likely(obj_result)) {
-            Py_DECREF(obj_result);
-            result = 0;
-        } else {
-            result = -1;
-        }
-    }
-    Py_DECREF(state_dict);
-    Py_DECREF(dict);
-    return result;
-}
-static int __Pyx_UpdateUnpickledDict(PyObject *obj, PyObject *state, Py_ssize_t index) {
-    Py_ssize_t state_size = __Pyx_PyTuple_GET_SIZE(state);
-    #if !CYTHON_ASSUME_SAFE_SIZE
-    if (unlikely(state_size == -1)) return -1;
-    #endif
-    if (state_size <= index) {
-        return 0;
-    }
-    return __Pyx__UpdateUnpickledDict(obj, state, index);
-}
-
-/* CheckUnpickleChecksumError (used by CheckUnpickleChecksum) */
-static void __Pyx_RaiseUnpickleChecksumError(long checksum, long checksum1, long checksum2, long checksum3, const char *members) {
-    PyObject *pickle_module = PyImport_ImportModule("pickle");
-    if (unlikely(!pickle_module)) return;
-    PyObject *pickle_error = PyObject_GetAttrString(pickle_module, "PickleError");
-    Py_DECREF(pickle_module);
-    if (unlikely(!pickle_error)) return;
-    if (checksum2 == checksum1) {
-        PyErr_Format(pickle_error, "Incompatible checksums (0x%x vs (0x%x) = (%s))",
-            checksum, checksum1, members);
-    } else if (checksum3 == checksum2) {
-        PyErr_Format(pickle_error, "Incompatible checksums (0x%x vs (0x%x, 0x%x) = (%s))",
-            checksum, checksum1, checksum2, members);
-    } else {
-        PyErr_Format(pickle_error, "Incompatible checksums (0x%x vs (0x%x, 0x%x, 0x%x) = (%s))",
-            checksum, checksum1, checksum2, checksum3, members);
-    }
-    Py_DECREF(pickle_error);
-}
-
-/* CheckUnpickleChecksum */
-static int __Pyx_CheckUnpickleChecksum(long checksum, long checksum1, long checksum2, long checksum3, const char *members) {
-    int found = 0;
-    found |= checksum1 == checksum;
-    found |= checksum2 == checksum;
-    found |= checksum3 == checksum;
-    if (likely(found))
-        return 0;
-    __Pyx_RaiseUnpickleChecksumError(checksum, checksum1, checksum2, checksum3, members);
-    return -1;
-}
-
 /* CIntFromPy */
 static int __Pyx_LargePyLong___Pyx_PyLong_As_int(PyObject *x);
 static int __Pyx_raise_neg_overflow___Pyx_PyLong_As_int(void) {
@@ -33747,6 +33831,19 @@ static CYTHON_INLINE int __Pyx_PyLong_As_int(PyObject *x) {
     }
 }
 
+/* PyObjectVectorcallMethodKwds (used by CIntToPy) */
+#if !CYTHON_VECTORCALL
+static PyObject *__Pyx_Object_VectorcallMethodKwds(PyObject *name, PyObject *const *args, size_t nargsf, PyObject *kwnames) {
+    PyObject *result;
+    PyObject *obj = PyObject_GetAttr(args[0], name);
+    if (unlikely(!obj))
+        return NULL;
+    result = __Pyx_Object_VectorcallKwds(obj, args+1, nargsf-1, kwnames);
+    Py_DECREF(obj);
+    return result;
+}
+#endif
+
 /* CIntToPy */
 static CYTHON_INLINE PyObject* __Pyx_PyLong_From_int(int value) {
 #ifdef __Pyx_HAS_GCC_DIAGNOSTIC
@@ -33824,6 +33921,179 @@ static CYTHON_INLINE PyObject* __Pyx_PyLong_From_int(int value) {
         return result;
 #endif
     }
+}
+
+/* CIntToPy */
+static CYTHON_INLINE PyObject* __Pyx_PyLong_From_long(long value) {
+#ifdef __Pyx_HAS_GCC_DIAGNOSTIC
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wconversion"
+#endif
+    const long neg_one = (long) -1, const_zero = (long) 0;
+#ifdef __Pyx_HAS_GCC_DIAGNOSTIC
+#pragma GCC diagnostic pop
+#endif
+    const int is_unsigned = neg_one > const_zero;
+    if (is_unsigned) {
+        if (sizeof(long) < sizeof(long)) {
+            return PyLong_FromLong((long) value);
+        } else if (sizeof(long) <= sizeof(unsigned long)) {
+            return PyLong_FromUnsignedLong((unsigned long) value);
+#if !CYTHON_COMPILING_IN_PYPY
+        } else if (sizeof(long) <= sizeof(unsigned PY_LONG_LONG)) {
+            return PyLong_FromUnsignedLongLong((unsigned PY_LONG_LONG) value);
+#endif
+        }
+    } else {
+        if (sizeof(long) <= sizeof(long)) {
+            return PyLong_FromLong((long) value);
+        } else if (sizeof(long) <= sizeof(PY_LONG_LONG)) {
+            return PyLong_FromLongLong((PY_LONG_LONG) value);
+        }
+    }
+    {
+        unsigned char *bytes = (unsigned char *)&value;
+#if !CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX >= 0x030d00A4
+        if (is_unsigned) {
+            return PyLong_FromUnsignedNativeBytes(bytes, sizeof(value), -1);
+        } else {
+            return PyLong_FromNativeBytes(bytes, sizeof(value), -1);
+        }
+#elif !CYTHON_COMPILING_IN_LIMITED_API && PY_VERSION_HEX < 0x030d0000
+        int one = 1; int little = (int)*(unsigned char *)&one;
+        return _PyLong_FromByteArray(bytes, sizeof(long),
+                                     little, !is_unsigned);
+#else
+        int one = 1; int little = (int)*(unsigned char *)&one;
+        PyObject *result = NULL, *kwds = NULL;
+        PyObject *py_bytes = NULL, *order_str = NULL, *from_bytes_str = NULL;;
+        py_bytes = PyBytes_FromStringAndSize((char*)bytes, sizeof(long));
+        if (!py_bytes) goto limited_bad;
+        from_bytes_str = PyUnicode_FromStringAndSize("from_bytes", 10);
+        if (!from_bytes_str) goto limited_bad;
+        order_str = PyUnicode_FromString(little ? "little" : "big");
+        if (!order_str) goto limited_bad;
+        {
+            PyObject *args[] = { (PyObject*)&PyLong_Type, py_bytes, order_str, Py_True };
+            if (!is_unsigned) {
+                PyObject *signed_str = PyUnicode_FromStringAndSize("signed", 6);
+                if (!signed_str) goto limited_bad;
+#if CYTHON_VECTORCALL
+                kwds = PyTuple_Pack(1, signed_str);
+#else
+                {
+                    PyObject *keys[] = {signed_str};
+                    PyObject *values[] = {Py_True};
+                    kwds = __Pyx_MakeKwargDict(keys, values, 1);
+                }
+#endif
+                Py_DECREF(signed_str);
+                if (unlikely(!kwds)) goto limited_bad;
+            }
+            result = __Pyx_Object_VectorcallMethodKwds(from_bytes_str, args, 3 | __Pyx_PY_VECTORCALL_ARGUMENTS_OFFSET, kwds);
+        }
+        limited_bad:
+        Py_XDECREF(kwds);
+        Py_XDECREF(order_str);
+        Py_XDECREF(py_bytes);
+        Py_XDECREF(from_bytes_str);
+        return result;
+#endif
+    }
+}
+
+/* PyObjectCallMethod1 (used by UpdateUnpickledDict) */
+static CYTHON_INLINE PyObject* __Pyx_PyObject_CallMethod1(PyObject* obj, PyObject* method_name, PyObject* arg) {
+#if CYTHON_VECTORCALL && (__PYX_LIMITED_VERSION_HEX >= 0x030C0000 || !CYTHON_COMPILING_IN_LIMITED_API)
+    PyObject *args[2] = {obj, arg};
+    return PyObject_VectorcallMethod(method_name, args, 2 | PY_VECTORCALL_ARGUMENTS_OFFSET, NULL);
+#elif CYTHON_COMPILING_IN_LIMITED_API
+    return PyObject_CallMethodObjArgs(obj, method_name, arg, NULL);
+#else
+    return PyObject_CallMethodOneArg(obj, method_name, arg);
+#endif
+}
+
+/* UpdateUnpickledDict */
+static int __Pyx__UpdateUnpickledDict(PyObject *obj, PyObject *state, Py_ssize_t index) {
+    PyObject *state_dict = __Pyx_PySequence_ITEM(state, index);
+    if (unlikely(!state_dict)) {
+        return -1;
+    }
+    int non_empty = PyObject_IsTrue(state_dict);
+    if (non_empty == 0) {
+        Py_DECREF(state_dict);
+        return 0;
+    } else if (unlikely(non_empty == -1)) {
+        return -1;
+    }
+    PyObject *dict;
+    #if CYTHON_COMPILING_IN_LIMITED_API && __PYX_LIMITED_VERSION_HEX < 0x030A0000
+    dict = PyObject_GetAttrString(obj, "__dict__");
+    #else
+    dict = PyObject_GenericGetDict(obj, NULL);
+    #endif
+    if (unlikely(!dict)) {
+        Py_DECREF(state_dict);
+        return -1;
+    }
+    int result;
+    if (likely(PyDict_CheckExact(dict))) {
+        result = PyDict_Update(dict, state_dict);
+    } else {
+        PyObject *obj_result = __Pyx_PyObject_CallMethod1(dict, __pyx_mstate_global->__pyx_n_u_update, state_dict);
+        if (likely(obj_result)) {
+            Py_DECREF(obj_result);
+            result = 0;
+        } else {
+            result = -1;
+        }
+    }
+    Py_DECREF(state_dict);
+    Py_DECREF(dict);
+    return result;
+}
+static int __Pyx_UpdateUnpickledDict(PyObject *obj, PyObject *state, Py_ssize_t index) {
+    Py_ssize_t state_size = __Pyx_PyTuple_GET_SIZE(state);
+    #if !CYTHON_ASSUME_SAFE_SIZE
+    if (unlikely(state_size == -1)) return -1;
+    #endif
+    if (state_size <= index) {
+        return 0;
+    }
+    return __Pyx__UpdateUnpickledDict(obj, state, index);
+}
+
+/* CheckUnpickleChecksumError (used by CheckUnpickleChecksum) */
+static void __Pyx_RaiseUnpickleChecksumError(long checksum, long checksum1, long checksum2, long checksum3, const char *members) {
+    PyObject *pickle_module = PyImport_ImportModule("pickle");
+    if (unlikely(!pickle_module)) return;
+    PyObject *pickle_error = PyObject_GetAttrString(pickle_module, "PickleError");
+    Py_DECREF(pickle_module);
+    if (unlikely(!pickle_error)) return;
+    if (checksum2 == checksum1) {
+        PyErr_Format(pickle_error, "Incompatible checksums (0x%x vs (0x%x) = (%s))",
+            checksum, checksum1, members);
+    } else if (checksum3 == checksum2) {
+        PyErr_Format(pickle_error, "Incompatible checksums (0x%x vs (0x%x, 0x%x) = (%s))",
+            checksum, checksum1, checksum2, members);
+    } else {
+        PyErr_Format(pickle_error, "Incompatible checksums (0x%x vs (0x%x, 0x%x, 0x%x) = (%s))",
+            checksum, checksum1, checksum2, checksum3, members);
+    }
+    Py_DECREF(pickle_error);
+}
+
+/* CheckUnpickleChecksum */
+static int __Pyx_CheckUnpickleChecksum(long checksum, long checksum1, long checksum2, long checksum3, const char *members) {
+    int found = 0;
+    found |= checksum1 == checksum;
+    found |= checksum2 == checksum;
+    found |= checksum3 == checksum;
+    if (likely(found))
+        return 0;
+    __Pyx_RaiseUnpickleChecksumError(checksum, checksum1, checksum2, checksum3, members);
+    return -1;
 }
 
 /* CIntFromPy */

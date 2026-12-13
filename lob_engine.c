@@ -21532,7 +21532,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
  *                 eff_base = base_intensity * 0.4
  *             r = rand() / (<double>RAND_MAX)             # <<<<<<<<<<<<<<
  *             if regime == 0:
- *                 if r < 0.0005:
+ *                 if r < 0.0007:
 */
           __pyx_v_r = (((double)rand()) / ((double)RAND_MAX));
 
@@ -21540,7 +21540,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
  *                 eff_base = base_intensity * 0.4
  *             r = rand() / (<double>RAND_MAX)
  *             if regime == 0:             # <<<<<<<<<<<<<<
- *                 if r < 0.0005:
+ *                 if r < 0.0007:
  *                     regime = 1
 */
           switch (__pyx_v_regime) {
@@ -21549,20 +21549,20 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             /* "lob_engine.pyx":41
  *             r = rand() / (<double>RAND_MAX)
  *             if regime == 0:
- *                 if r < 0.0005:             # <<<<<<<<<<<<<<
+ *                 if r < 0.0007:             # <<<<<<<<<<<<<<
  *                     regime = 1
- *                 elif r < 0.0010:
+ *                 elif r < 0.0014:
 */
-            __pyx_t_12 = (__pyx_v_r < 0.0005);
+            __pyx_t_12 = (__pyx_v_r < 0.0007);
 
             if (__pyx_t_12) {
 
 
               /* "lob_engine.pyx":42
  *             if regime == 0:
- *                 if r < 0.0005:
+ *                 if r < 0.0007:
  *                     regime = 1             # <<<<<<<<<<<<<<
- *                 elif r < 0.0010:
+ *                 elif r < 0.0014:
  *                     regime = 2
 */
               __pyx_v_regime = 1;
@@ -21570,38 +21570,38 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
               /* "lob_engine.pyx":41
  *             r = rand() / (<double>RAND_MAX)
  *             if regime == 0:
- *                 if r < 0.0005:             # <<<<<<<<<<<<<<
+ *                 if r < 0.0007:             # <<<<<<<<<<<<<<
  *                     regime = 1
- *                 elif r < 0.0010:
+ *                 elif r < 0.0014:
 */
               goto __pyx_L14;
             }
 
             /* "lob_engine.pyx":43
- *                 if r < 0.0005:
+ *                 if r < 0.0007:
  *                     regime = 1
- *                 elif r < 0.0010:             # <<<<<<<<<<<<<<
+ *                 elif r < 0.0014:             # <<<<<<<<<<<<<<
  *                     regime = 2
  *             elif regime == 1:
 */
-            __pyx_t_12 = (__pyx_v_r < 0.0010);
+            __pyx_t_12 = (__pyx_v_r < 0.0014);
 
             if (__pyx_t_12) {
 
 
               /* "lob_engine.pyx":44
  *                     regime = 1
- *                 elif r < 0.0010:
+ *                 elif r < 0.0014:
  *                     regime = 2             # <<<<<<<<<<<<<<
  *             elif regime == 1:
- *                 if r < 0.0008:
+ *                 if r < 0.0010:
 */
               __pyx_v_regime = 2;
 
               /* "lob_engine.pyx":43
- *                 if r < 0.0005:
+ *                 if r < 0.0007:
  *                     regime = 1
- *                 elif r < 0.0010:             # <<<<<<<<<<<<<<
+ *                 elif r < 0.0014:             # <<<<<<<<<<<<<<
  *                     regime = 2
  *             elif regime == 1:
 */
@@ -21612,7 +21612,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
  *                 eff_base = base_intensity * 0.4
  *             r = rand() / (<double>RAND_MAX)
  *             if regime == 0:             # <<<<<<<<<<<<<<
- *                 if r < 0.0005:
+ *                 if r < 0.0007:
  *                     regime = 1
 */
             break;
@@ -21621,20 +21621,20 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             /* "lob_engine.pyx":46
  *                     regime = 2
  *             elif regime == 1:
- *                 if r < 0.0008:             # <<<<<<<<<<<<<<
+ *                 if r < 0.0010:             # <<<<<<<<<<<<<<
  *                     regime = 0
- *                 elif r < 0.0012:
+ *                 elif r < 0.0018:
 */
-            __pyx_t_12 = (__pyx_v_r < 0.0008);
+            __pyx_t_12 = (__pyx_v_r < 0.0010);
 
             if (__pyx_t_12) {
 
 
               /* "lob_engine.pyx":47
  *             elif regime == 1:
- *                 if r < 0.0008:
+ *                 if r < 0.0010:
  *                     regime = 0             # <<<<<<<<<<<<<<
- *                 elif r < 0.0012:
+ *                 elif r < 0.0018:
  *                     regime = 2
 */
               __pyx_v_regime = 0;
@@ -21642,28 +21642,28 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
               /* "lob_engine.pyx":46
  *                     regime = 2
  *             elif regime == 1:
- *                 if r < 0.0008:             # <<<<<<<<<<<<<<
+ *                 if r < 0.0010:             # <<<<<<<<<<<<<<
  *                     regime = 0
- *                 elif r < 0.0012:
+ *                 elif r < 0.0018:
 */
               goto __pyx_L15;
             }
 
             /* "lob_engine.pyx":48
- *                 if r < 0.0008:
+ *                 if r < 0.0010:
  *                     regime = 0
- *                 elif r < 0.0012:             # <<<<<<<<<<<<<<
+ *                 elif r < 0.0018:             # <<<<<<<<<<<<<<
  *                     regime = 2
  *             else:
 */
-            __pyx_t_12 = (__pyx_v_r < 0.0012);
+            __pyx_t_12 = (__pyx_v_r < 0.0018);
 
             if (__pyx_t_12) {
 
 
               /* "lob_engine.pyx":49
  *                     regime = 0
- *                 elif r < 0.0012:
+ *                 elif r < 0.0018:
  *                     regime = 2             # <<<<<<<<<<<<<<
  *             else:
  *                 if r < 0.0010:
@@ -21671,9 +21671,9 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
               __pyx_v_regime = 2;
 
               /* "lob_engine.pyx":48
- *                 if r < 0.0008:
+ *                 if r < 0.0010:
  *                     regime = 0
- *                 elif r < 0.0012:             # <<<<<<<<<<<<<<
+ *                 elif r < 0.0018:             # <<<<<<<<<<<<<<
  *                     regime = 2
  *             else:
 */
@@ -21681,10 +21681,10 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             __pyx_L15:;
 
             /* "lob_engine.pyx":45
- *                 elif r < 0.0010:
+ *                 elif r < 0.0014:
  *                     regime = 2
  *             elif regime == 1:             # <<<<<<<<<<<<<<
- *                 if r < 0.0008:
+ *                 if r < 0.0010:
  *                     regime = 0
 */
             break;
@@ -21695,7 +21695,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
  *             else:
  *                 if r < 0.0010:             # <<<<<<<<<<<<<<
  *                     regime = 0
- *                 elif r < 0.0015:
+ *                 elif r < 0.0018:
 */
             __pyx_t_12 = (__pyx_v_r < 0.0010);
 
@@ -21706,7 +21706,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
  *             else:
  *                 if r < 0.0010:
  *                     regime = 0             # <<<<<<<<<<<<<<
- *                 elif r < 0.0015:
+ *                 elif r < 0.0018:
  *                     regime = 1
 */
               __pyx_v_regime = 0;
@@ -21716,7 +21716,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
  *             else:
  *                 if r < 0.0010:             # <<<<<<<<<<<<<<
  *                     regime = 0
- *                 elif r < 0.0015:
+ *                 elif r < 0.0018:
 */
               goto __pyx_L16;
             }
@@ -21724,18 +21724,18 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             /* "lob_engine.pyx":53
  *                 if r < 0.0010:
  *                     regime = 0
- *                 elif r < 0.0015:             # <<<<<<<<<<<<<<
+ *                 elif r < 0.0018:             # <<<<<<<<<<<<<<
  *                     regime = 1
  * 
 */
-            __pyx_t_12 = (__pyx_v_r < 0.0015);
+            __pyx_t_12 = (__pyx_v_r < 0.0018);
 
             if (__pyx_t_12) {
 
 
               /* "lob_engine.pyx":54
  *                     regime = 0
- *                 elif r < 0.0015:
+ *                 elif r < 0.0018:
  *                     regime = 1             # <<<<<<<<<<<<<<
  * 
  *             if regime == 0:
@@ -21745,7 +21745,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
               /* "lob_engine.pyx":53
  *                 if r < 0.0010:
  *                     regime = 0
- *                 elif r < 0.0015:             # <<<<<<<<<<<<<<
+ *                 elif r < 0.0018:             # <<<<<<<<<<<<<<
  *                     regime = 1
  * 
 */
@@ -21787,7 +21787,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
  *                 vol = 0.00008
  *                 spread_mult = 1.0             # <<<<<<<<<<<<<<
  *             elif regime == 1:
- *                 drift = 0.000002
+ *                 drift = 0.000003
 */
             __pyx_v_spread_mult = 1.0;
 
@@ -21804,15 +21804,15 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             /* "lob_engine.pyx":61
  *                 spread_mult = 1.0
  *             elif regime == 1:
- *                 drift = 0.000002             # <<<<<<<<<<<<<<
+ *                 drift = 0.000003             # <<<<<<<<<<<<<<
  *                 vol = 0.00012
  *                 spread_mult = 1.15
 */
-            __pyx_v_drift = 0.000002;
+            __pyx_v_drift = 0.000003;
 
             /* "lob_engine.pyx":62
  *             elif regime == 1:
- *                 drift = 0.000002
+ *                 drift = 0.000003
  *                 vol = 0.00012             # <<<<<<<<<<<<<<
  *                 spread_mult = 1.15
  *             else:
@@ -21820,11 +21820,11 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             __pyx_v_vol = 0.00012;
 
             /* "lob_engine.pyx":63
- *                 drift = 0.000002
+ *                 drift = 0.000003
  *                 vol = 0.00012
  *                 spread_mult = 1.15             # <<<<<<<<<<<<<<
  *             else:
- *                 drift = -0.0000003
+ *                 drift = -0.000003
 */
             __pyx_v_spread_mult = 1.15;
 
@@ -21832,7 +21832,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
  *                 vol = 0.00008
  *                 spread_mult = 1.0
  *             elif regime == 1:             # <<<<<<<<<<<<<<
- *                 drift = 0.000002
+ *                 drift = 0.000003
  *                 vol = 0.00012
 */
             break;
@@ -21841,15 +21841,15 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             /* "lob_engine.pyx":65
  *                 spread_mult = 1.15
  *             else:
- *                 drift = -0.0000003             # <<<<<<<<<<<<<<
+ *                 drift = -0.000003             # <<<<<<<<<<<<<<
  *                 vol = 0.00025
  *                 spread_mult = 2.2
 */
-            __pyx_v_drift = -0.0000003;
+            __pyx_v_drift = -0.000003;
 
             /* "lob_engine.pyx":66
  *             else:
- *                 drift = -0.0000003
+ *                 drift = -0.000003
  *                 vol = 0.00025             # <<<<<<<<<<<<<<
  *                 spread_mult = 2.2
  * 
@@ -21857,7 +21857,7 @@ static PyObject *__pyx_pf_10lob_engine_generate_synthetic_ticks(CYTHON_UNUSED Py
             __pyx_v_vol = 0.00025;
 
             /* "lob_engine.pyx":67
- *                 drift = -0.0000003
+ *                 drift = -0.000003
  *                 vol = 0.00025
  *                 spread_mult = 2.2             # <<<<<<<<<<<<<<
  * 

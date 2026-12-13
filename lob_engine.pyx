@@ -38,19 +38,19 @@ def generate_synthetic_ticks(long n_ticks, double start_price=150.0, double tick
                 eff_base = base_intensity * 0.4
             r = rand() / (<double>RAND_MAX)
             if regime == 0:
-                if r < 0.0005:
+                if r < 0.0007:
                     regime = 1
-                elif r < 0.0010:
+                elif r < 0.0014:
                     regime = 2
             elif regime == 1:
-                if r < 0.0008:
+                if r < 0.0010:
                     regime = 0
-                elif r < 0.0012:
+                elif r < 0.0018:
                     regime = 2
             else:
                 if r < 0.0010:
                     regime = 0
-                elif r < 0.0015:
+                elif r < 0.0018:
                     regime = 1
 
             if regime == 0:
@@ -58,11 +58,11 @@ def generate_synthetic_ticks(long n_ticks, double start_price=150.0, double tick
                 vol = 0.00008
                 spread_mult = 1.0
             elif regime == 1:
-                drift = 0.000002
+                drift = 0.000003
                 vol = 0.00012
                 spread_mult = 1.15
             else:
-                drift = -0.0000003
+                drift = -0.000003
                 vol = 0.00025
                 spread_mult = 2.2
 

@@ -29,7 +29,7 @@ best_trades_overall = None
 for asset_name, profile in ASSET_PROFILES.items():
     print(f"\n=== Asset: {asset_name} ===")
     tfs = list(BASE_TIMEFRAMES) + EXTRA_TFS.get(asset_name, [])
-    n_ticks = 1_000_000
+    n_ticks = 8_000_000
     print(f"Generating {n_ticks:,} ticks...")
     t0 = time.time()
     ticks = generate_synthetic_ticks(
@@ -83,15 +83,17 @@ for asset_name, profile in ASSET_PROFILES.items():
                     best_overall = metrics
                     best_trades_overall = trades
 
-leaderboard = pd.DataFrame(rows).sort_values("sharpe_ratio", ascending=False).reset_index(drop=True)
+leaderboard = pd.DataFrame(rows).sort_values("oos_sharpe", ascending=False).reset_index(drop=True)
 leaderboard.to_csv(os.path.join(OUT, "leaderboard_summary.csv"), index=False)
 
 # best by asset
 best_by_asset = []
 for asset_name in ASSET_PROFILES:
-    sub = leaderboard[leaderboard["asset"] == asset_name]
+    sub = leaderboard[(leaderboard["asset"] == asset_name) & (leaderboard["total_trades"] >= 15) & (leaderboard["oos_return_pct"] > 0)]
+    if len(sub) == 0:
+        sub = leaderboard[leaderboard["asset"] == asset_name]
     if len(sub):
-        best_by_asset.append(sub.iloc[0].to_dict())
+        best_by_asset.append(sub.sort_values("oos_sharpe", ascending=False).iloc[0].to_dict())
 best_by_asset_df = pd.DataFrame(best_by_asset)
 best_by_asset_df.to_csv(os.path.join(OUT, "best_by_asset.csv"), index=False)
 

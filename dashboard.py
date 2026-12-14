@@ -33,6 +33,8 @@ from strategies.macd_delta_cross import MACDOrderFlowCross
 from strategies.supertrend_scalp import SuperTrendScalp
 from strategies.keltner_breakout import KeltnerChannelBreakout
 from live_feed_bridge import fetch_live_feed
+import indicators
+import json
 
 STRATEGY_MAP = {
     "OBIMomentum": OBIMomentum,
@@ -52,6 +54,31 @@ STRATEGY_MAP = {
 STRATEGIES = list(STRATEGY_MAP.keys())
 TIMEFRAMES = ["15s", "1min", "5min", "15min"]
 ASSETS = list(ASSET_PROFILES.keys())
+
+
+
+
+LAYOUT_PATH = "config/chart_layout.json"
+
+def load_layout():
+    if os.path.exists(LAYOUT_PATH):
+        try:
+            with open(LAYOUT_PATH) as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {
+        "chart_style": "Candlesticks",
+        "overlays": ["EMA 9", "EMA 21", "Causal VWAP"],
+        "lower": ["CVD + Delta Bars"],
+        "markers": True,
+        "lookback": 500,
+    }
+
+def save_layout(layout):
+    os.makedirs("config", exist_ok=True)
+    with open(LAYOUT_PATH, "w") as f:
+        json.dump(layout, f, indent=2)
 
 
 def load_csv(path):
@@ -150,6 +177,119 @@ def build_equity_chart(bars, trades):
     return fig
 
 
+def build_advanced_chart(bars, trades, layout):
+    style = layout.get("chart_style", "Candlesticks")
+    overlays = layout.get("overlays", [])
+    lowers = layout.get("lower", [])
+    markers = layout.get("markers", True)
+    lookback = int(layout.get("lookback", 500))
+    bars = bars.tail(lookback).copy()
+
+    n_lower = min(len(lowers), 3)
+    rows = 1 + n_lower
+    heights = [0.65] + [0.35 / max(n_lower, 1)] * n_lower if n_lower else [1.0]
+    fig = make_subplots(rows=rows, cols=1, shared_xaxes=True, vertical_spacing=0.04, row_heights=heights)
+
+    if style == "Heikin-Ashi":
+        ho, hh, hl, hc = indicators.heikin_ashi(bars)
+        fig.add_trace(go.Candlestick(x=bars.index, open=ho, high=hh, low=hl, close=hc, name="Heikin-Ashi"), row=1, col=1)
+    elif style == "OHLC Bars":
+        fig.add_trace(go.Ohlc(x=bars.index, open=bars["open"], high=bars["high"], low=bars["low"], close=bars["close"], name="OHLC"), row=1, col=1)
+    else:
+        fig.add_trace(go.Candlestick(x=bars.index, open=bars["open"], high=bars["high"], low=bars["low"], close=bars["close"], name="Candles"), row=1, col=1)
+
+    for name in overlays:
+        if name == "EMA 9":
+            fig.add_trace(go.Scatter(x=bars.index, y=indicators.ema_9(bars), name="EMA 9", line=dict(width=1)), row=1, col=1)
+        elif name == "EMA 21":
+            fig.add_trace(go.Scatter(x=bars.index, y=indicators.ema_21(bars), name="EMA 21", line=dict(width=1)), row=1, col=1)
+        elif name == "EMA 50":
+            fig.add_trace(go.Scatter(x=bars.index, y=indicators.ema_50(bars), name="EMA 50", line=dict(width=1)), row=1, col=1)
+        elif name == "EMA 200":
+            fig.add_trace(go.Scatter(x=bars.index, y=indicators.ema_200(bars), name="EMA 200", line=dict(width=1)), row=1, col=1)
+        elif name == "Causal VWAP":
+            fig.add_trace(go.Scatter(x=bars.index, y=indicators.causal_vwap(bars), name="VWAP", line=dict(width=1, dash="dot")), row=1, col=1)
+        elif name == "VWAP +/- 2 SD Bands":
+            upper, lower = indicators.vwap_bands(bars)
+            fig.add_trace(go.Scatter(x=bars.index, y=upper, name="VWAP +2SD", line=dict(width=1, dash="dot")), row=1, col=1)
+            fig.add_trace(go.Scatter(x=bars.index, y=lower, name="VWAP -2SD", line=dict(width=1, dash="dot")), row=1, col=1)
+        elif name == "Bollinger Bands (20, 2.0)":
+            upper, mid, lower = indicators.bollinger_bands(bars)
+            fig.add_trace(go.Scatter(x=bars.index, y=upper, name="BB Upper", line=dict(width=1)), row=1, col=1)
+            fig.add_trace(go.Scatter(x=bars.index, y=mid, name="BB Mid", line=dict(width=1, dash="dot")), row=1, col=1)
+            fig.add_trace(go.Scatter(x=bars.index, y=lower, name="BB Lower", line=dict(width=1)), row=1, col=1)
+        elif name == "Keltner Channels (20, 1.5)":
+            upper, mid, lower = indicators.keltner_channels(bars)
+            fig.add_trace(go.Scatter(x=bars.index, y=upper, name="KC Upper", line=dict(width=1)), row=1, col=1)
+            fig.add_trace(go.Scatter(x=bars.index, y=mid, name="KC Mid", line=dict(width=1, dash="dot")), row=1, col=1)
+            fig.add_trace(go.Scatter(x=bars.index, y=lower, name="KC Lower", line=dict(width=1)), row=1, col=1)
+        elif name == "SuperTrend (10, 3.0)":
+            st_line, direction = indicators.supertrend(bars)
+            fig.add_trace(go.Scatter(x=bars.index, y=st_line, name="SuperTrend", line=dict(width=1.5)), row=1, col=1)
+        elif name == "Donchian Channels (20)":
+            upper, mid, lower = indicators.donchian_channels(bars)
+            fig.add_trace(go.Scatter(x=bars.index, y=upper, name="DC Upper", line=dict(width=1)), row=1, col=1)
+            fig.add_trace(go.Scatter(x=bars.index, y=mid, name="DC Mid", line=dict(width=1, dash="dot")), row=1, col=1)
+            fig.add_trace(go.Scatter(x=bars.index, y=lower, name="DC Lower", line=dict(width=1)), row=1, col=1)
+        elif name == "Ichimoku Cloud":
+            cloud = indicators.ichimoku_cloud(bars)
+            fig.add_trace(go.Scatter(x=bars.index, y=cloud["tenkan"], name="Tenkan", line=dict(width=1)), row=1, col=1)
+            fig.add_trace(go.Scatter(x=bars.index, y=cloud["kijun"], name="Kijun", line=dict(width=1)), row=1, col=1)
+            fig.add_trace(go.Scatter(x=bars.index, y=cloud["span_a"], name="Span A", line=dict(width=1)), row=1, col=1)
+            fig.add_trace(go.Scatter(x=bars.index, y=cloud["span_b"], name="Span B", line=dict(width=1)), row=1, col=1)
+        elif name == "Bid/Ask Spread Envelope":
+            ask_env, bid_env, bid, ask = indicators.spread_envelope(bars)
+            fig.add_trace(go.Scatter(x=bars.index, y=ask_env, name="Ask Env", line=dict(width=1)), row=1, col=1)
+            fig.add_trace(go.Scatter(x=bars.index, y=bid_env, name="Bid Env", line=dict(width=1)), row=1, col=1)
+
+    if markers and trades is not None and not trades.empty:
+        visible_start = bars.index[0]
+        for _, trade in trades.iterrows():
+            if pd.to_datetime(trade["entry_time"]) < visible_start:
+                continue
+            side = str(trade["side"]).lower()
+            color = "lime" if side == "long" else "red"
+            symbol = "triangle-up" if side == "long" else "triangle-down"
+            fig.add_trace(go.Scatter(x=[trade["entry_time"]], y=[trade["entry_price"]], mode="markers",
+                                     marker=dict(symbol=symbol, color=color, size=10), showlegend=False), row=1, col=1)
+            fig.add_trace(go.Scatter(x=[trade["exit_time"]], y=[trade["exit_price"]], mode="markers",
+                                     marker=dict(symbol="x", color="yellow", size=8), showlegend=False), row=1, col=1)
+            if pd.notna(trade.get("stop_loss", np.nan)):
+                fig.add_trace(go.Scatter(x=[trade["entry_time"]], y=[trade["stop_loss"]], mode="markers",
+                                         marker=dict(symbol="line-ew", color="orange", size=8), showlegend=False), row=1, col=1)
+            if pd.notna(trade.get("take_profit", np.nan)):
+                fig.add_trace(go.Scatter(x=[trade["entry_time"]], y=[trade["take_profit"]], mode="markers",
+                                         marker=dict(symbol="line-ew", color="cyan", size=8), showlegend=False), row=1, col=1)
+
+    for i, lower_name in enumerate(lowers[:3], start=2):
+        if lower_name == "CVD + Delta Bars":
+            fig.add_trace(go.Bar(x=bars.index, y=bars["delta"], name="Delta", marker_color="rgba(120,120,120,0.5)"), row=i, col=1)
+            fig.add_trace(go.Scatter(x=bars.index, y=indicators.cvd(bars), name="CVD", line=dict(color="cyan", width=1.5)), row=i, col=1)
+        elif lower_name == "RSI (14)":
+            rsi_vals = indicators.rsi(bars)
+            fig.add_trace(go.Scatter(x=bars.index, y=rsi_vals, name="RSI", line=dict(color="violet", width=1.5)), row=i, col=1)
+            fig.add_hline(y=70, line_dash="dot", line_color="gray", row=i, col=1)
+            fig.add_hline(y=30, line_dash="dot", line_color="gray", row=i, col=1)
+        elif lower_name == "MACD (12, 26, 9)":
+            macd_line, signal_line, hist = indicators.macd(bars)
+            fig.add_trace(go.Bar(x=bars.index, y=hist, name="MACD Hist", marker_color="rgba(120,120,120,0.5)"), row=i, col=1)
+            fig.add_trace(go.Scatter(x=bars.index, y=macd_line, name="MACD", line=dict(color="cyan", width=1.5)), row=i, col=1)
+            fig.add_trace(go.Scatter(x=bars.index, y=signal_line, name="Signal", line=dict(color="orange", width=1.5)), row=i, col=1)
+        elif lower_name == "Stochastic RSI":
+            k, d = indicators.stochastic_rsi(bars)
+            fig.add_trace(go.Scatter(x=bars.index, y=k, name="Stoch K", line=dict(color="cyan", width=1.5)), row=i, col=1)
+            fig.add_trace(go.Scatter(x=bars.index, y=d, name="Stoch D", line=dict(color="orange", width=1.5)), row=i, col=1)
+        elif lower_name == "Chaikin Money Flow (CMF 20)":
+            fig.add_trace(go.Scatter(x=bars.index, y=indicators.chaikin_money_flow(bars), name="CMF", line=dict(color="lime", width=1.5)), row=i, col=1)
+        elif lower_name == "ADX (14)":
+            fig.add_trace(go.Scatter(x=bars.index, y=indicators.adx(bars), name="ADX", line=dict(color="magenta", width=1.5)), row=i, col=1)
+        elif lower_name == "Order Book Imbalance (OBI)":
+            fig.add_trace(go.Scatter(x=bars.index, y=indicators.order_book_imbalance(bars), name="OBI", line=dict(color="yellow", width=1.5)), row=i, col=1)
+
+    fig.update_layout(height=750, template="plotly_dark", xaxis_rangeslider_visible=False, margin=dict(l=20, r=20, t=30, b=20))
+    return fig
+
+
 def main():
     st.title("Tick-Gen Quant Lab")
 
@@ -227,7 +367,17 @@ def main():
             kpi_cols[4].metric("OOS Sharpe", f"{metrics.get('oos_sharpe', 0):.2f}")
             kpi_cols[5].metric("Max DD %", f"{metrics.get('max_drawdown_pct', 0):.2f}")
             kpi_cols[6].metric("Total Trades", int(metrics.get("total_trades", 0)))
-            st.plotly_chart(build_trade_chart(bars, trades), use_container_width=True)
+            layout = load_layout()
+            with st.expander("Chart Layout & Indicators", expanded=True):
+                c1, c2, c3 = st.columns(3)
+                layout["chart_style"] = c1.selectbox("Chart Style", ["Candlesticks", "Heikin-Ashi", "OHLC Bars"], index=["Candlesticks", "Heikin-Ashi", "OHLC Bars"].index(layout.get("chart_style", "Candlesticks")))
+                layout["overlays"] = c2.multiselect("Price Overlays", indicators.PRICE_OVERLAYS, default=layout.get("overlays", []))
+                layout["lower"] = c3.multiselect("Lower Subplots", indicators.LOWER_INDICATORS, default=layout.get("lower", []))
+                c4, c5 = st.columns(2)
+                layout["markers"] = c4.checkbox("Execution & Risk Markers", value=layout.get("markers", True))
+                layout["lookback"] = c5.slider("Bar Lookback", 200, 2500, int(layout.get("lookback", 500)), step=100)
+                save_layout(layout)
+            st.plotly_chart(build_advanced_chart(bars, trades, layout), use_container_width=True)
             st.plotly_chart(build_equity_chart(bars, trades), use_container_width=True)
         else:
             st.info("Run a batch backtest first.")

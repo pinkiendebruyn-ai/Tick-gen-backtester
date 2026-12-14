@@ -81,6 +81,22 @@ def save_layout(layout):
         json.dump(layout, f, indent=2)
 
 
+PARAM_SPECS = {
+    "OBIMomentum": [("adx_threshold", "ADX Threshold", 10, 40, 1, 20), ("cmf_threshold", "CMF Threshold", 0.01, 0.2, 0.01, 0.05), ("obi_threshold", "OBI Threshold", 0.05, 0.3, 0.05, 0.1)],
+    "VWAPReversion": [("atr_ext", "ATR Extension", 1.0, 4.0, 0.1, 2.0), ("rsi_low", "RSI Low", 20, 40, 1, 28), ("rsi_high", "RSI High", 60, 80, 1, 72)],
+    "CVDDivergence": [("pivot_lookback", "Pivot Lookback", 5, 20, 1, 10)],
+    "OpeningRangeBreakout": [("vol_mult", "Volume Multiplier", 1.0, 2.0, 0.1, 1.3), ("or_minutes", "OR Minutes", 15, 60, 5, 30)],
+    "UTBotATR": [("key_value", "Key Value", 1.0, 4.0, 0.1, 2.0), ("atr_period", "ATR Period", 5, 20, 1, 10)],
+    "SqueezeMomentum": [("bb_std", "BB Std", 1.5, 3.0, 0.1, 2.0), ("kc_mult", "KC Mult", 1.0, 2.5, 0.1, 1.5)],
+    "LiquiditySweepReversal": [("swing_lookback", "Swing Lookback", 10, 40, 1, 20), ("delta_mult", "Delta Mult", 1.0, 3.0, 0.1, 1.5)],
+    "EMARibbonPullback": [("adx_threshold", "ADX Threshold", 10, 40, 1, 20), ("rsi_pullback", "RSI Pullback", 40, 60, 1, 52), ("rsi_short", "RSI Short", 40, 60, 1, 48)],
+    "BollingerMeanReversion": [("bb_std", "BB Std", 1.5, 3.5, 0.1, 2.5), ("adx_max", "ADX Max", 15, 35, 1, 22)],
+    "MACDOrderFlowCross": [("fast_ema", "Fast EMA", 8, 16, 1, 12), ("slow_ema", "Slow EMA", 20, 30, 1, 26), ("signal_ema", "Signal EMA", 5, 12, 1, 9), ("obi_threshold", "OBI Threshold", 0.05, 0.3, 0.05, 0.1)],
+    "SuperTrendScalp": [("atr_period", "ATR Period", 5, 20, 1, 10), ("multiplier", "Multiplier", 2.0, 5.0, 0.1, 3.0)],
+    "KeltnerChannelBreakout": [("kc_mult", "KC Mult", 1.5, 3.0, 0.1, 2.0), ("vol_mult", "Vol Mult", 1.0, 2.0, 0.1, 1.3)],
+}
+
+
 def load_csv(path):
     if os.path.exists(path):
         try:
@@ -333,6 +349,7 @@ def main():
         st.session_state["batch_results"] = pd.DataFrame(results)
         st.session_state["batch_runs"] = runs
         st.session_state["batch_timeframe"] = timeframe
+        st.session_state["batch_leverage"] = leverage
         progress.empty()
 
     tab1, tab2, tab3, tab4, tab5 = st.tabs(["Batch Matrix", "Deep-Dive Inspector", "Paper Trading", "Strategy Harvester", "User Guide & Manual"])
@@ -359,6 +376,70 @@ def main():
             metrics = run["metrics"]
             trades = run["trades"]
             bars = run["bars"]
+            asset_name = selected.split(" | ")[0]
+            strategy_name = selected.split(" | ")[1]
+            profile = ASSET_PROFILES[asset_name]
+            timeframe = metrics.get("timeframe", st.session_state.get("batch_timeframe", "1min"))
+            leverage = float(metrics.get("leverage", st.session_state.get("batch_leverage", 1.0)))
+
+            # Live tuner
+            with st.expander("Live Strategy & Risk Parameter Tuner", expanded=False):
+                sl_mult = st.slider("Stop-Loss (ATR Multiplier)", 0.5, 5.0, 1.5, 0.1, key=f"sl_{selected}")
+                tp_mult = st.slider("Take-Profit (ATR Multiplier)", 0.5, 8.0, 2.5, 0.1, key=f"tp_{selected}")
+                risk_pct = st.slider("Risk Per Trade (%)", 0.25, 5.0, 1.0, 0.25, key=f"risk_{selected}")
+                cost_gate = st.slider("Spread-to-ATR Cost Gate", 0.10, 0.60, 0.25, 0.05, key=f"gate_{selected}")
+                tuned_params = {}
+                for key, label, mn, mx, step, default in PARAM_SPECS.get(strategy_name, []):
+                    tuned_params[key] = st.slider(label, mn, mx, default, step, key=f"{selected}_{key}")
+                if st.button("Save Tuned Config as Asset Champion", key=f"save_{selected}"):
+                    champions = {}
+                    if os.path.exists("config/champions.json"):
+                        try:
+                            with open("config/champions.json") as f:
+                                champions = json.load(f)
+                        except Exception:
+                            champions = {}
+                    champions[asset_name] = {
+                        "asset": asset_name,
+                        "strategy": strategy_name,
+                        "timeframe": timeframe,
+                        "leverage": leverage,
+                        "session_hours": list(profile["session_hours"]),
+                        "commission_per_unit": profile["commission_per_unit"],
+                        "slippage_ticks": profile["slippage_ticks"],
+                        "overnight_swap_pct": profile["overnight_swap_pct"],
+                        "risk_per_trade": risk_pct / 100.0,
+                        "params": {**tuned_params, "sl_atr_mult": sl_mult, "tp_atr_mult": tp_mult, "cost_gate_ratio": cost_gate},
+                    }
+                    os.makedirs("config", exist_ok=True)
+                    with open("config/champions.json", "w") as f:
+                        json.dump(champions, f, indent=2)
+                    st.success("Saved tuned champion config.")
+
+            # Recompute on cached bars
+            if strategy_name == "OpeningRangeBreakout":
+                strategy = STRATEGY_MAP[strategy_name](session_start_hour=profile["session_hours"][0], params=tuned_params)
+            else:
+                strategy = STRATEGY_MAP[strategy_name](params=tuned_params)
+            tuned_metrics, tuned_trades = run_backtest(
+                bars,
+                strategy,
+                timeframe=timeframe,
+                leverage=leverage,
+                commission_per_unit=profile["commission_per_unit"],
+                slippage_ticks=profile["slippage_ticks"],
+                risk_per_trade=risk_pct / 100.0,
+                initial_capital=100000.0,
+                asset=asset_name,
+                session_hours=profile["session_hours"],
+                overnight_swap_pct=profile["overnight_swap_pct"],
+                sl_atr_mult=sl_mult,
+                tp_atr_mult=tp_mult,
+                cost_gate_ratio=cost_gate,
+            )
+            metrics = tuned_metrics
+            trades = tuned_trades
+
             kpi_cols = st.columns(7)
             kpi_cols[0].metric("Net Return %", f"{metrics.get('net_return_pct', 0):.2f}")
             kpi_cols[1].metric("OOS Return %", f"{metrics.get('oos_return_pct', 0):.2f}")
@@ -367,15 +448,16 @@ def main():
             kpi_cols[4].metric("OOS Sharpe", f"{metrics.get('oos_sharpe', 0):.2f}")
             kpi_cols[5].metric("Max DD %", f"{metrics.get('max_drawdown_pct', 0):.2f}")
             kpi_cols[6].metric("Total Trades", int(metrics.get("total_trades", 0)))
+
             layout = load_layout()
             with st.expander("Chart Layout & Indicators", expanded=True):
                 c1, c2, c3 = st.columns(3)
-                layout["chart_style"] = c1.selectbox("Chart Style", ["Candlesticks", "Heikin-Ashi", "OHLC Bars"], index=["Candlesticks", "Heikin-Ashi", "OHLC Bars"].index(layout.get("chart_style", "Candlesticks")))
-                layout["overlays"] = c2.multiselect("Price Overlays", indicators.PRICE_OVERLAYS, default=layout.get("overlays", []))
-                layout["lower"] = c3.multiselect("Lower Subplots", indicators.LOWER_INDICATORS, default=layout.get("lower", []))
+                layout["chart_style"] = c1.selectbox("Chart Style", ["Candlesticks", "Heikin-Ashi", "OHLC Bars"], index=["Candlesticks", "Heikin-Ashi", "OHLC Bars"].index(layout.get("chart_style", "Candlesticks")), key=f"style_{selected}")
+                layout["overlays"] = c2.multiselect("Price Overlays", indicators.PRICE_OVERLAYS, default=layout.get("overlays", []), key=f"overlays_{selected}")
+                layout["lower"] = c3.multiselect("Lower Subplots", indicators.LOWER_INDICATORS, default=layout.get("lower", []), key=f"lower_{selected}")
                 c4, c5 = st.columns(2)
-                layout["markers"] = c4.checkbox("Execution & Risk Markers", value=layout.get("markers", True))
-                layout["lookback"] = c5.slider("Bar Lookback", 200, 2500, int(layout.get("lookback", 500)), step=100)
+                layout["markers"] = c4.checkbox("Execution & Risk Markers", value=layout.get("markers", True), key=f"markers_{selected}")
+                layout["lookback"] = c5.slider("Bar Lookback", 200, 2500, int(layout.get("lookback", 500)), step=100, key=f"lookback_{selected}")
                 save_layout(layout)
             st.plotly_chart(build_advanced_chart(bars, trades, layout), use_container_width=True)
             st.plotly_chart(build_equity_chart(bars, trades), use_container_width=True)

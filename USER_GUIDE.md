@@ -74,3 +74,7 @@ Key metrics:
 - `packages.txt` contains `build-essential` and `gcc` for Cython compilation.
 - Run locally with `streamlit run dashboard.py` or `launch_dashboard.bat` on Windows.
 - GitHub Actions runs the benchmark and paper-trading smoke test.
+
+## Live Parameter Tuner
+
+Tab 2 includes a **Live Strategy & Risk Parameter Tuner**. Adjust Stop-Loss, Take-Profit, Risk Per Trade, Spread-to-ATR Cost Gate, and strategy-specific indicators. The chart, KPIs, and IS/OOS equity curve recalculate instantly on cached bars. Use **Save Tuned Config as Asset Champion** to store the setup in `config/champions.json`. Always verify the OOS Sharpe before trusting a tuned configuration.

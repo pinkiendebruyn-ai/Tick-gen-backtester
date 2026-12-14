@@ -32,6 +32,7 @@ from strategies.bollinger_keltner_fade import BollingerMeanReversion
 from strategies.macd_delta_cross import MACDOrderFlowCross
 from strategies.supertrend_scalp import SuperTrendScalp
 from strategies.keltner_breakout import KeltnerChannelBreakout
+from live_feed_bridge import fetch_live_feed
 
 STRATEGY_MAP = {
     "OBIMomentum": OBIMomentum,
@@ -232,7 +233,19 @@ def main():
             st.info("Run a batch backtest first.")
 
     with tab3:
-        asset_pt = st.selectbox("Paper Asset", ASSETS, key="pt_asset")
+        st.subheader("Live Feed Presets")
+        live_asset = st.selectbox("Live Feed Preset", ["BTCUSDT_PERP", "USDZAR_FX", "JSE_TOP40"], index=0, key="live_asset")
+        st.caption("BTCUSDT_PERP uses Binance Futures WebSocket aggTrade/bookTicker; USDZAR_FX and JSE_TOP40 use yfinance 1m fallback.")
+        if st.button("Fetch 15s Live Feed Snapshot"):
+            with st.spinner("Fetching live feed..."):
+                try:
+                    frame = fetch_live_feed(live_asset, duration_seconds=15.0)
+                    st.write(frame.tail(20))
+                    st.success(f"Fetched {len(frame)} live ticks for {live_asset}")
+                except Exception as exc:
+                    st.error(str(exc))
+
+        asset_pt = st.selectbox("Paper Asset", ASSETS, key="pt_asset", index=ASSETS.index(live_asset) if live_asset in ASSETS else 0)
         strategy_pt = st.selectbox("Paper Strategy", STRATEGIES, key="pt_strategy")
         if st.button("Run 30-Min Paper Session"):
             with st.spinner("Running paper session..."):

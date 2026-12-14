@@ -46,7 +46,7 @@ for asset_name, profile in ASSET_PROFILES.items():
 
     bars_by_tf = {}
     for tf in tfs:
-        bars_by_tf[tf] = aggregate_ticks_to_bars(ticks, tf)
+        bars_by_tf[tf] = aggregate_ticks_to_bars(ticks, tf, session_start_hour=profile["session_hours"][0])
 
     if asset_name == "NQ_FUTURES" and "1min" in bars_by_tf:
         sample = bars_by_tf["1min"].tail(5000)
@@ -77,7 +77,7 @@ for asset_name, profile in ASSET_PROFILES.items():
                     overnight_swap_pct=profile["overnight_swap_pct"],
                 )
                 rows.append(metrics)
-                key = metrics["sharpe_ratio"]
+                key = metrics["oos_sharpe"]
                 if best_overall_key is None or key > best_overall_key:
                     best_overall_key = key
                     best_overall = metrics
@@ -93,7 +93,7 @@ for asset_name in ASSET_PROFILES:
     if len(sub) == 0:
         sub = leaderboard[leaderboard["asset"] == asset_name]
     if len(sub):
-        best_by_asset.append(sub.sort_values("oos_sharpe", ascending=False).iloc[0].to_dict())
+        best_by_asset.append(sub.sort_values(["oos_sharpe", "oos_return_pct"], ascending=False).iloc[0].to_dict())
 best_by_asset_df = pd.DataFrame(best_by_asset)
 best_by_asset_df.to_csv(os.path.join(OUT, "best_by_asset.csv"), index=False)
 

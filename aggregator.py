@@ -43,7 +43,7 @@ def _adx(high, low, close, period=14):
     return adx
 
 
-def aggregate_ticks_to_bars(tick_array: np.ndarray, timeframe: str = "1min") -> pd.DataFrame:
+def aggregate_ticks_to_bars(tick_array: np.ndarray, timeframe: str = "1min", session_start_hour: int = 9) -> pd.DataFrame:
     df = pd.DataFrame(tick_array, columns=COLS)
     df["timestamp"] = pd.to_datetime(df["timestamp_ms"], unit="ms")
     df["spread"] = df["ask"] - df["bid"]
@@ -71,11 +71,11 @@ def aggregate_ticks_to_bars(tick_array: np.ndarray, timeframe: str = "1min") -> 
     agg["delta"] = agg["buy_vol"] - agg["sell_vol"]
     agg["cvd"] = agg["delta"].cumsum()
 
-    # session vwap
+    # session vwap (causal cumulative, resets at session_start_hour)
     vol = agg["volume"].replace(0, np.nan)
     pv = agg["close"] * agg["volume"]
-    day = agg.index.date
-    agg["vwap"] = (pv.groupby(day).cumsum()) / (agg["volume"].groupby(day).cumsum().replace(0, np.nan))
+    session_day = (agg.index - pd.Timedelta(hours=session_start_hour)).date
+    agg["vwap"] = (pv.groupby(session_day).cumsum()) / (agg["volume"].groupby(session_day).cumsum().replace(0, np.nan))
 
     agg["ema_9"] = agg["close"].ewm(span=9, adjust=False).mean()
     agg["ema_21"] = agg["close"].ewm(span=21, adjust=False).mean()

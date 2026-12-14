@@ -1,0 +1,46 @@
+{
+  "NQ_FUTURES": {
+    "asset": "NQ_FUTURES",
+    "strategy": "OBIMomentum",
+    "timeframe": "15s",
+    "leverage": 1.0,
+    "session_hours": [9, 16],
+    "commission_per_unit": 0.15,
+    "slippage_ticks": 0.25,
+    "overnight_swap_pct": 0.0,
+    "risk_per_trade": 0.01
+  },
+  "BTCUSDT_PERP": {
+    "asset": "BTCUSDT_PERP",
+    "strategy": "OBIMomentum",
+    "timeframe": "15s",
+    "leverage": 5.0,
+    "session_hours": [0, 24],
+    "commission_per_unit": 0.0004,
+    "slippage_ticks": 1.0,
+    "overnight_swap_pct": 0.0003,
+    "risk_per_trade": 0.01
+  },
+  "EURUSD_FX": {
+    "asset": "EURUSD_FX",
+    "strategy": "VWAPReversion",
+    "timeframe": "1min",
+    "leverage": 1.0,
+    "session_hours": [7, 17],
+    "commission_per_unit": 0.00003,
+    "slippage_ticks": 0.00005,
+    "overnight_swap_pct": 0.00015,
+    "risk_per_trade": 0.01
+  },
+  "SPY_ETF": {
+    "asset": "SPY_ETF",
+    "strategy": "VWAPReversion",
+    "timeframe": "1min",
+    "leverage": 1.0,
+    "session_hours": [9, 16],
+    "commission_per_unit": 0.002,
+    "slippage_ticks": 0.01,
+    "overnight_swap_pct": 0.0,
+    "risk_per_trade": 0.01
+  }
+}

@@ -27,6 +27,11 @@ from strategies.orb_breakout import OpeningRangeBreakout
 from strategies.ut_bot_atr import UTBotATR
 from strategies.squeeze_momentum import SqueezeMomentum
 from strategies.liquidity_sweep import LiquiditySweepReversal
+from strategies.ema_ribbon_pullback import EMARibbonPullback
+from strategies.bollinger_keltner_fade import BollingerMeanReversion
+from strategies.macd_delta_cross import MACDOrderFlowCross
+from strategies.supertrend_scalp import SuperTrendScalp
+from strategies.keltner_breakout import KeltnerChannelBreakout
 
 STRATEGY_MAP = {
     "OBIMomentum": OBIMomentum,
@@ -36,10 +41,16 @@ STRATEGY_MAP = {
     "UTBotATR": UTBotATR,
     "SqueezeMomentum": SqueezeMomentum,
     "LiquiditySweepReversal": LiquiditySweepReversal,
+    "EMARibbonPullback": EMARibbonPullback,
+    "BollingerMeanReversion": BollingerMeanReversion,
+    "MACDOrderFlowCross": MACDOrderFlowCross,
+    "SuperTrendScalp": SuperTrendScalp,
+    "KeltnerChannelBreakout": KeltnerChannelBreakout,
 }
 
 STRATEGIES = list(STRATEGY_MAP.keys())
 TIMEFRAMES = ["15s", "1min", "5min", "15min"]
+ASSETS = list(ASSET_PROFILES.keys())
 
 
 def load_csv(path):
@@ -87,14 +98,7 @@ def run_backtest_job(asset, strategy_name, timeframe, leverage, n_ticks):
 def build_trade_chart(bars, trades):
     fig = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.05, row_heights=[0.7, 0.3])
     fig.add_trace(
-        go.Candlestick(
-            x=bars.index,
-            open=bars["open"],
-            high=bars["high"],
-            low=bars["low"],
-            close=bars["close"],
-            name="Price",
-        ),
+        go.Candlestick(x=bars.index, open=bars["open"], high=bars["high"], low=bars["low"], close=bars["close"], name="Price"),
         row=1,
         col=1,
     )
@@ -108,59 +112,39 @@ def build_trade_chart(bars, trades):
             color = "lime" if side == "long" else "red"
             symbol = "triangle-up" if side == "long" else "triangle-down"
             fig.add_trace(
-                go.Scatter(
-                    x=[trade["entry_time"]],
-                    y=[trade["entry_price"]],
-                    mode="markers",
-                    marker=dict(symbol=symbol, color=color, size=10),
-                    name="Entry",
-                    showlegend=False,
-                ),
+                go.Scatter(x=[trade["entry_time"]], y=[trade["entry_price"]], mode="markers",
+                           marker=dict(symbol=symbol, color=color, size=10), showlegend=False),
                 row=1,
                 col=1,
             )
             fig.add_trace(
-                go.Scatter(
-                    x=[trade["exit_time"]],
-                    y=[trade["exit_price"]],
-                    mode="markers",
-                    marker=dict(symbol="x", color="yellow", size=8),
-                    name="Exit",
-                    showlegend=False,
-                ),
+                go.Scatter(x=[trade["exit_time"]], y=[trade["exit_price"]], mode="markers",
+                           marker=dict(symbol="x", color="yellow", size=8), showlegend=False),
                 row=1,
                 col=1,
             )
 
-    fig.add_trace(
-        go.Bar(x=bars.index, y=bars["delta"], name="Buy/Sell Delta", marker_color="rgba(120,120,120,0.5)"),
-        row=2,
-        col=1,
-    )
+    fig.add_trace(go.Bar(x=bars.index, y=bars["delta"], name="Buy/Sell Delta", marker_color="rgba(120,120,120,0.5)"), row=2, col=1)
     fig.add_trace(go.Scatter(x=bars.index, y=bars["cvd"], name="CVD", line=dict(color="cyan", width=1.5)), row=2, col=1)
-
     fig.update_layout(height=650, template="plotly_dark", xaxis_rangeslider_visible=False, margin=dict(l=20, r=20, t=30, b=20))
     return fig
 
 
-def build_equity_chart(bars, trades, split_ratio=0.7):
+def build_equity_chart(bars, trades):
     fig = go.Figure()
     benchmark = 100000.0 * bars["close"] / float(bars["close"].iloc[0])
     fig.add_trace(go.Scatter(x=bars.index, y=benchmark, name="Buy & Hold", line=dict(color="gray", dash="dash")))
-
     strategy_equity = pd.Series(100000.0, index=bars.index)
     if trades is not None and not trades.empty:
         for trade in trades.itertuples(index=False):
             strategy_equity.loc[pd.to_datetime(trade.exit_time):] = float(trade.capital_after)
     strategy_equity = strategy_equity.ffill()
     fig.add_trace(go.Scatter(x=bars.index, y=strategy_equity, name="Strategy Equity", line=dict(color="lime")))
-
-    split_idx = int(len(bars) * split_ratio)
+    split_idx = int(len(bars) * 0.7)
     if split_idx < len(bars):
         split_time = bars.index[split_idx]
         fig.add_vline(x=split_time, line_dash="dash", line_color="orange")
         fig.add_annotation(x=split_time, y=1.0, yref="paper", text="70/30 Split", showarrow=False, font=dict(color="orange"))
-
     fig.update_layout(height=350, template="plotly_dark", margin=dict(l=20, r=20, t=30, b=20))
     return fig
 
@@ -170,29 +154,70 @@ def main():
 
     with st.sidebar:
         st.header("Controls")
-        asset = st.selectbox("Asset Profile", list(ASSET_PROFILES.keys()))
-        strategy_name = st.selectbox("Strategy", STRATEGIES)
+        select_all_assets = st.checkbox("Select All 14 Assets")
+        default_assets = ["NQ_FUTURES", "BTCUSDT_PERP", "USDZAR_FX", "JSE_TOP40"]
+        assets = st.multiselect("Assets", ASSETS, default=ASSETS if select_all_assets else default_assets)
+        select_all_strategies = st.checkbox("Select All 12 Strategies")
+        default_strategies = ["OBIMomentum", "VWAPReversion", "EMARibbonPullback", "SuperTrendScalp"]
+        strategies = st.multiselect("Strategies", STRATEGIES, default=STRATEGIES if select_all_strategies else default_strategies)
         timeframe = st.selectbox("Timeframe", TIMEFRAMES)
         leverage = st.selectbox("Leverage", [1.0, 2.0, 5.0])
-        n_ticks = st.slider("n_ticks", 500000, 5000000, 1500000, step=100000)
-        run_button = st.button("Generate Ticks & Run Backtest")
+        n_ticks = st.slider("Ticks per Asset", 500000, 5000000, 1500000, step=100000)
+        run_batch = st.button("Run Batch Backtest")
 
-    if run_button:
-        with st.spinner("Generating ticks and running backtest..."):
-            metrics, trades, bars = run_backtest_job(asset, strategy_name, timeframe, leverage, n_ticks)
-        st.session_state["metrics"] = metrics
-        st.session_state["trades"] = trades
-        st.session_state["bars"] = bars
-        st.session_state["asset"] = asset
-        st.session_state["strategy"] = strategy_name
+    if run_batch:
+        combos = [(a, s) for a in assets for s in strategies]
+        progress = st.progress(0, text="Running batch backtest...")
+        results = []
+        runs = {}
+        for i, (asset, strategy_name) in enumerate(combos):
+            try:
+                metrics, trades, bars = run_backtest_job(asset, strategy_name, timeframe, leverage, n_ticks)
+                row = {
+                    "asset": asset,
+                    "strategy": strategy_name,
+                    "net_return_pct": metrics.get("net_return_pct", 0),
+                    "oos_return_pct": metrics.get("oos_return_pct", 0),
+                    "oos_sharpe": metrics.get("oos_sharpe", 0),
+                    "profit_factor": metrics.get("profit_factor", 0),
+                    "win_rate_pct": metrics.get("win_rate_pct", 0),
+                    "max_drawdown_pct": metrics.get("max_drawdown_pct", 0),
+                    "total_trades": metrics.get("total_trades", 0),
+                }
+                results.append(row)
+                runs[f"{asset} | {strategy_name}"] = {"metrics": metrics, "trades": trades, "bars": bars}
+            except Exception as exc:
+                st.warning(f"{asset} / {strategy_name} failed: {exc}")
+            progress.progress((i + 1) / max(len(combos), 1), text=f"{i + 1}/{len(combos)} complete")
+        st.session_state["batch_results"] = pd.DataFrame(results)
+        st.session_state["batch_runs"] = runs
+        st.session_state["batch_timeframe"] = timeframe
+        progress.empty()
 
-    tab1, tab2, tab3 = st.tabs(["Chart & Trades", "Leaderboard", "Paper Trading"])
+    tab1, tab2, tab3 = st.tabs(["Batch Matrix", "Deep-Dive Inspector", "Paper Trading"])
 
     with tab1:
-        metrics = st.session_state.get("metrics")
-        trades = st.session_state.get("trades")
-        bars = st.session_state.get("bars")
-        if metrics is not None and bars is not None:
+        results_df = st.session_state.get("batch_results")
+        if results_df is not None and not results_df.empty:
+            st.dataframe(results_df.style.background_gradient(subset=["oos_sharpe"], cmap="RdYlGn"), use_container_width=True)
+            try:
+                pivot = results_df.pivot(index="asset", columns="strategy", values="oos_return_pct")
+                fig = go.Figure(data=go.Heatmap(z=pivot.values, x=pivot.columns, y=pivot.index, colorscale="RdYlGn"))
+                fig.update_layout(title="Asset vs Strategy OOS Return Heatmap", template="plotly_dark", height=500)
+                st.plotly_chart(fig, use_container_width=True)
+            except Exception:
+                pass
+        else:
+            st.info("Run a batch backtest from the sidebar.")
+
+    with tab2:
+        runs = st.session_state.get("batch_runs", {})
+        if runs:
+            selected = st.selectbox("Completed Run", list(runs.keys()))
+            run = runs[selected]
+            metrics = run["metrics"]
+            trades = run["trades"]
+            bars = run["bars"]
             kpi_cols = st.columns(7)
             kpi_cols[0].metric("Net Return %", f"{metrics.get('net_return_pct', 0):.2f}")
             kpi_cols[1].metric("OOS Return %", f"{metrics.get('oos_return_pct', 0):.2f}")
@@ -201,27 +226,21 @@ def main():
             kpi_cols[4].metric("OOS Sharpe", f"{metrics.get('oos_sharpe', 0):.2f}")
             kpi_cols[5].metric("Max DD %", f"{metrics.get('max_drawdown_pct', 0):.2f}")
             kpi_cols[6].metric("Total Trades", int(metrics.get("total_trades", 0)))
-
             st.plotly_chart(build_trade_chart(bars, trades), use_container_width=True)
             st.plotly_chart(build_equity_chart(bars, trades), use_container_width=True)
         else:
-            st.info("Run a backtest from the sidebar to view charts.")
-
-    with tab2:
-        best = load_csv("output/best_by_asset.csv")
-        leaderboard = load_csv("output/leaderboard_summary.csv")
-        if not best.empty:
-            st.subheader("Best by Asset")
-            st.dataframe(best.style.background_gradient(subset=["oos_sharpe"], cmap="RdYlGn"), use_container_width=True)
-        if not leaderboard.empty:
-            st.subheader("Leaderboard")
-            st.dataframe(leaderboard.style.background_gradient(subset=["oos_sharpe"], cmap="RdYlGn"), use_container_width=True)
-        if st.button("Run Full Multi-Asset Benchmark"):
-            with st.spinner("Running benchmark..."):
-                subprocess.run([sys.executable, "run_benchmark.py", "--ticks", "1000000"], check=True)
-            st.rerun()
+            st.info("Run a batch backtest first.")
 
     with tab3:
+        asset_pt = st.selectbox("Paper Asset", ASSETS, key="pt_asset")
+        strategy_pt = st.selectbox("Paper Strategy", STRATEGIES, key="pt_strategy")
+        if st.button("Run 30-Min Paper Session"):
+            with st.spinner("Running paper session..."):
+                subprocess.run(
+                    [sys.executable, "live_paper_runner.py", "--asset", asset_pt, "--strategy", strategy_pt, "--hours", "0.5", "--sleep", "0"],
+                    check=True,
+                )
+            st.rerun()
         paper = load_csv("output/paper_trading_log.csv")
         if not paper.empty:
             st.dataframe(paper.tail(100), use_container_width=True)
@@ -232,10 +251,6 @@ def main():
                 st.plotly_chart(fig, use_container_width=True)
         else:
             st.info("No paper trading log found yet.")
-        if st.button("Run 30-Min Paper Session"):
-            with st.spinner("Running paper session..."):
-                subprocess.run([sys.executable, "live_paper_runner.py", "--hours", "0.5", "--sleep", "0"], check=True)
-            st.rerun()
 
 
 if __name__ == "__main__":

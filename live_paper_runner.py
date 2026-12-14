@@ -17,6 +17,11 @@ from strategies.orb_breakout import OpeningRangeBreakout
 from strategies.ut_bot_atr import UTBotATR
 from strategies.squeeze_momentum import SqueezeMomentum
 from strategies.liquidity_sweep import LiquiditySweepReversal
+from strategies.ema_ribbon_pullback import EMARibbonPullback
+from strategies.bollinger_keltner_fade import BollingerMeanReversion
+from strategies.macd_delta_cross import MACDOrderFlowCross
+from strategies.supertrend_scalp import SuperTrendScalp
+from strategies.keltner_breakout import KeltnerChannelBreakout
 
 STRATEGY_MAP = {
     "OBIMomentum": OBIMomentum,
@@ -26,6 +31,11 @@ STRATEGY_MAP = {
     "UTBotATR": UTBotATR,
     "SqueezeMomentum": SqueezeMomentum,
     "LiquiditySweepReversal": LiquiditySweepReversal,
+    "EMARibbonPullback": EMARibbonPullback,
+    "BollingerMeanReversion": BollingerMeanReversion,
+    "MACDOrderFlowCross": MACDOrderFlowCross,
+    "SuperTrendScalp": SuperTrendScalp,
+    "KeltnerChannelBreakout": KeltnerChannelBreakout,
 }
 
 OUT_CSV = os.path.join("output", "paper_trading_log.csv")
@@ -34,6 +44,7 @@ OUT_CSV = os.path.join("output", "paper_trading_log.csv")
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--asset", default="NQ_FUTURES")
+    parser.add_argument("--strategy", default=None)
     parser.add_argument("--hours", type=float, default=2.0)
     parser.add_argument("--chunk-seconds", type=float, default=5.0)
     parser.add_argument("--sleep", type=float, default=0.0)
@@ -44,12 +55,14 @@ def main():
         champions = json.load(f)
     if args.asset not in champions:
         raise SystemExit(f"Unknown asset {args.asset}")
-    champ = champions[args.asset]
+    champ = dict(champions[args.asset])
+    if args.strategy is not None:
+        champ["strategy"] = args.strategy
     profile = ASSET_PROFILES[args.asset]
 
     strategy_cls = STRATEGY_MAP[champ["strategy"]]
     if champ["strategy"] == "OpeningRangeBreakout":
-        strategy = strategy_cls(session_start_hour=champ["session_hours"][0])
+        strategy = strategy_cls(session_start_hour=profile["session_hours"][0])
     else:
         strategy = strategy_cls()
 

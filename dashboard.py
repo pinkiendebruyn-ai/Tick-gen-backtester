@@ -335,7 +335,7 @@ def main():
         st.session_state["batch_timeframe"] = timeframe
         progress.empty()
 
-    tab1, tab2, tab3 = st.tabs(["Batch Matrix", "Deep-Dive Inspector", "Paper Trading"])
+    tab1, tab2, tab3, tab4, tab5 = st.tabs(["Batch Matrix", "Deep-Dive Inspector", "Paper Trading", "Strategy Harvester", "User Guide & Manual"])
 
     with tab1:
         results_df = st.session_state.get("batch_results")
@@ -414,6 +414,38 @@ def main():
                 st.plotly_chart(fig, use_container_width=True)
         else:
             st.info("No paper trading log found yet.")
+
+
+    with tab4:
+        st.subheader("Strategy Harvester & Rule Compiler")
+        st.write("Registered strategies:")
+        st.code("\n".join(STRATEGIES))
+        selected = st.multiselect("Harvest Strategies", STRATEGIES, default=STRATEGIES[:4])
+        if st.button("Compile Rule Summary"):
+            lines = []
+            for name in selected:
+                cls = STRATEGY_MAP[name]
+                lines.append(f"{name}: {cls.__module__}.{cls.__name__}")
+            st.text_area("Compiled Rules", "\n".join(lines), height=200)
+
+    with tab5:
+        st.subheader("User Guide & Manual")
+        guide_path = "USER_GUIDE.md"
+        if os.path.exists(guide_path):
+            text = open(guide_path).read()
+            sections = []
+            current = "Introduction"
+            chunks = {current: []}
+            for line in text.splitlines():
+                if line.startswith("## "):
+                    current = line[3:].strip()
+                    chunks[current] = []
+                chunks.setdefault(current, []).append(line)
+            section_names = list(chunks.keys())
+            selected_section = st.selectbox("Section", section_names)
+            st.markdown("\n".join(chunks[selected_section]))
+        else:
+            st.info("USER_GUIDE.md not found.")
 
 
 if __name__ == "__main__":

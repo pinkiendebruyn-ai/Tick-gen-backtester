@@ -78,3 +78,7 @@ Key metrics:
 ## Live Parameter Tuner
 
 Tab 2 includes a **Live Strategy & Risk Parameter Tuner**. Adjust Stop-Loss, Take-Profit, Risk Per Trade, Spread-to-ATR Cost Gate, and strategy-specific indicators. The chart, KPIs, and IS/OOS equity curve recalculate instantly on cached bars. Use **Save Tuned Config as Asset Champion** to store the setup in `config/champions.json`. Always verify the OOS Sharpe before trusting a tuned configuration.
+
+## Walk-Forward Grid & Bayesian Optimizer
+
+Tab 2 includes an **Auto-Optimize Parameters** section. Choose Bayesian (Optuna TPE) or Grid Search, run up to 150 trials, and inspect the Top 10 table and Parameter Landscape plot. The optimizer uses a 70/30 walk-forward split and rejects trials with fewer than 10 OOS trades or OOS drawdown above 25%. Prefer broad, stable plateaus over isolated OOS Sharpe spikes to avoid curve fitting. Apply or save the best parameter set directly.

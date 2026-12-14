@@ -35,6 +35,7 @@ from strategies.keltner_breakout import KeltnerChannelBreakout
 from live_feed_bridge import fetch_live_feed
 import indicators
 import json
+from optimizer import run_parameter_optimization
 
 STRATEGY_MAP = {
     "OBIMomentum": OBIMomentum,
@@ -415,6 +416,83 @@ def main():
                     with open("config/champions.json", "w") as f:
                         json.dump(champions, f, indent=2)
                     st.success("Saved tuned champion config.")
+
+            # Auto-optimizer
+            with st.expander("Auto-Optimize Parameters (Walk-Forward Grid / Bayesian)", expanded=False):
+                method = st.radio("Optimization Method", ["Bayesian (Optuna TPE)", "Grid Search"], key=f"method_{selected}", horizontal=True)
+                max_trials = st.slider("Max Trials", 20, 150, 50, 5, key=f"trials_{selected}")
+                if st.button("Run Walk-Forward Auto-Optimizer", key=f"opt_{selected}"):
+                    progress = st.progress(0, text="Optimizing...")
+                    def cb(current, total):
+                        progress.progress(current / max(total, 1), text=f"Trial {current}/{total}")
+                    opt_df, opt_best = run_parameter_optimization(
+                        bars,
+                        strategy_name,
+                        asset_name,
+                        timeframe,
+                        leverage,
+                        profile,
+                        method=method,
+                        max_trials=max_trials,
+                        cost_gate_ratio=cost_gate,
+                        risk_per_trade=risk_pct / 100.0,
+                        progress_callback=cb,
+                    )
+                    st.session_state[f"opt_df_{selected}"] = opt_df
+                    st.session_state[f"opt_best_{selected}"] = opt_best
+                    progress.empty()
+                opt_df = st.session_state.get(f"opt_df_{selected}")
+                opt_best = st.session_state.get(f"opt_best_{selected}")
+                if opt_df is not None and not opt_df.empty:
+                    st.dataframe(opt_df.head(10), use_container_width=True)
+                    try:
+                        import plotly.express as px
+                        fig = px.scatter(
+                            opt_df,
+                            x="sl_atr_mult",
+                            y="tp_atr_mult",
+                            color="oos_sharpe",
+                            size="oos_return_pct",
+                            hover_data=["robustness_score", "oos_trades"],
+                            title="Parameter Landscape",
+                        )
+                        fig.update_layout(template="plotly_dark")
+                        st.plotly_chart(fig, use_container_width=True)
+                    except Exception:
+                        pass
+                    c1, c2 = st.columns(2)
+                    if c1.button("Apply Best Params to Live Chart", key=f"apply_{selected}"):
+                        best = opt_best
+                        st.session_state[f"sl_{selected}"] = float(best.get("sl_atr_mult", sl_mult))
+                        st.session_state[f"tp_{selected}"] = float(best.get("tp_atr_mult", tp_mult))
+                        for key, value in best.items():
+                            if key not in ("sl_atr_mult", "tp_atr_mult") and f"{selected}_{key}" in st.session_state:
+                                st.session_state[f"{selected}_{key}"] = value
+                        st.rerun()
+                    if c2.button("Save Best Params as Asset Champion", key=f"saveopt_{selected}"):
+                        champions = {}
+                        if os.path.exists("config/champions.json"):
+                            try:
+                                with open("config/champions.json") as f:
+                                    champions = json.load(f)
+                            except Exception:
+                                champions = {}
+                        champions[asset_name] = {
+                            "asset": asset_name,
+                            "strategy": strategy_name,
+                            "timeframe": timeframe,
+                            "leverage": leverage,
+                            "session_hours": list(profile["session_hours"]),
+                            "commission_per_unit": profile["commission_per_unit"],
+                            "slippage_ticks": profile["slippage_ticks"],
+                            "overnight_swap_pct": profile["overnight_swap_pct"],
+                            "risk_per_trade": risk_pct / 100.0,
+                            "params": opt_best,
+                        }
+                        os.makedirs("config", exist_ok=True)
+                        with open("config/champions.json", "w") as f:
+                            json.dump(champions, f, indent=2)
+                        st.success("Saved optimized champion config.")
 
             # Recompute on cached bars
             if strategy_name == "OpeningRangeBreakout":

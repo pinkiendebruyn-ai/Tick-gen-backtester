@@ -177,10 +177,10 @@ def _simulate(work, leverage, commission_per_unit, slippage_ticks,
 
     eq_df = pd.DataFrame(equity_records, columns=["ts", "equity"]).set_index("ts")
     if len(eq_df) > 1:
-        daily_eq = eq_df["equity"].resample("1D").last().dropna()
-        rets = daily_eq.pct_change().dropna()
+        hourly_eq = eq_df["equity"].resample("1h").last().dropna()
+        rets = hourly_eq.pct_change().dropna()
         if len(rets) > 1 and float(rets.std(ddof=1)) > 0:
-            sharpe = float(rets.mean() / rets.std(ddof=1) * np.sqrt(252))
+            sharpe = float(rets.mean() / rets.std(ddof=1) * np.sqrt(8760))
         else:
             sharpe = 0.0
     else:

@@ -1,4 +1,5 @@
 import time
+import argparse
 import os
 import numpy as np
 import pandas as pd
@@ -18,6 +19,11 @@ from strategies.liquidity_sweep import LiquiditySweepReversal
 OUT = "output"
 os.makedirs(OUT, exist_ok=True)
 
+import argparse
+_parser = argparse.ArgumentParser()
+_parser.add_argument("--ticks", type=int, default=8_000_000)
+_args = _parser.parse_args()
+
 BASE_TIMEFRAMES = ["1min", "5min", "15min"]
 EXTRA_TFS = {"NQ_FUTURES": ["15s"], "BTCUSDT_PERP": ["15s"]}
 
@@ -29,7 +35,7 @@ best_trades_overall = None
 for asset_name, profile in ASSET_PROFILES.items():
     print(f"\n=== Asset: {asset_name} ===")
     tfs = list(BASE_TIMEFRAMES) + EXTRA_TFS.get(asset_name, [])
-    n_ticks = 8_000_000
+    n_ticks = _args.ticks
     print(f"Generating {n_ticks:,} ticks...")
     t0 = time.time()
     ticks = generate_synthetic_ticks(

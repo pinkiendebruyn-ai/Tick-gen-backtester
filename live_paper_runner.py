@@ -65,6 +65,7 @@ def main():
         session_start_hour=profile["session_hours"][0],
         session_end_hour=profile["session_hours"][1],
     )
+    ticks[:, 0] = ticks[:, 0] + float(int(time.time() * 1000))
 
     os.makedirs("output", exist_ok=True)
     f = open(OUT_CSV, "w", newline="")
